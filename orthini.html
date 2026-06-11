@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orthini Case Study — Gabriel Glasser</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    @keyframes ripple {
+      from { transform: scale(0); opacity: 1; }
+      to   { transform: scale(3); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo"><span class="nav__logo-text">Gabriel Glasser</span></a>
+    <ul class="nav__links">
+      <li><a href="work.html">Work</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button class="nav__toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<nav class="nav__mobile">
+  <a href="work.html">Work</a>
+  <a href="about.html">About</a>
+</nav>
+
+<main class="page">
+  <!-- HERO -->
+  <header class="case-hero">
+    <div class="container">
+      <h1 class="case-hero__title fade-in">Orthini</h1>
+      <div class="case-hero__meta fade-in">
+        <div class="meta-item">
+          <div class="meta-item__label">Role</div>
+          <div class="meta-item__value">Product Designer</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-item__label">Timeline</div>
+          <div class="meta-item__value">12 weeks (MVP), ongoing</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-item__label">Tools</div>
+          <div class="meta-item__value">Figma</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-item__label">Prototype</div>
+          <div class="meta-item__value">
+            <a href="#" target="_blank" rel="noopener">Patient App ↗</a>
+            &nbsp;·&nbsp;
+            <a href="#" target="_blank" rel="noopener">Surgeon's Portal ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- COVER IMAGE -->
+  <div class="container">
+    <div class="img-placeholder img-placeholder--tall fade-in">
+      <span class="img-placeholder__icon">🖼</span>
+      <span class="img-placeholder__label">Cover image</span>
+      <span class="img-placeholder__desc">orthini-cover.jpg — full-width hero shot</span>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="case-body">
+    <div class="container container--narrow">
+
+      <!-- BACKGROUND -->
+      <section class="case-section fade-in">
+        <div class="case-section__label">Background</div>
+        <h2 class="case-section__heading">The recovery problem nobody solves</h2>
+        <p>Approximately 800,000 Americans undergo knee replacement annually, yet 56–64% fail to adhere to prescribed physical therapy during recovery, resulting in persistent pain, limited mobility, and potential need for revision surgery.</p>
+        <blockquote>"It's that it hurts. Moving a recently replaced knee joint is painful, and without accountability, it's easy to rationalize skipping it."</blockquote>
+        <p>Orthini's answer is a fabric sleeve with positional sensors (Knee Coach) paired with pressure-sensing insoles. Data flows via Bluetooth into a patient mobile app and a surgeon's portal — giving patients guided support and giving providers real-time visibility.</p>
+      </section>
+
+      <!-- PROBLEM & SOLUTION -->
+      <section class="case-section fade-in">
+        <div class="case-section__label">Problem & Solution</div>
+        <div class="two-col">
+          <div>
+            <h3 class="case-section__subheading" style="margin-top:0">Problem</h3>
+            <p>Knee replacement patients need to perform consistent, painful, and unfamiliar daily exercises over a long recovery — with no day-to-day surgeon accountability.</p>
+          </div>
+          <div>
+            <h3 class="case-section__subheading" style="margin-top:0">Solution</h3>
+            <p>A mobile-first guided exercise app with structured guidance, real-time wearable feedback, progress tracking, and a connected surgeon portal for provider visibility.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESEARCH -->
+      <section class="case-section fade-in">
+        <div class="case-section__label">Research</div>
+        <h2 class="case-section__heading">User interviews</h2>
+        <p>I interviewed 4 physical therapy participants. An acknowledged limitation: due to timeline constraints, participants were not specifically knee replacement patients.</p>
+        <blockquote>"Patients need affirmation that things are getting better. To see progress."</blockquote>
+        <p>The central finding: pain — not forgetting or time constraints — was the primary adherence barrier. Users experiencing significant pain questioned the process and their provider's judgment, leading to discontinued compliance.</p>
+
+        <h3 class="case-section__subheading">Competitive analysis</h3>
+        <ul>
+          <li><strong>Curovate</strong> — clean app with limited range-of-motion measurement</li>
+          <li><strong>KinexCONNECT</strong> — CPM device-dependent; research efficacy questioned</li>
+          <li><strong>Sword Health</strong> — polished but aimed at preventative employer/insurer health, not post-surgery recovery</li>
+        </ul>
+
+        <h3 class="case-section__subheading">Personas</h3>
+        <div class="persona-grid">
+          <div class="persona-card">
+            <div class="persona-card__name">Chris</div>
+            <div class="persona-card__role">Motivated patient</div>
+            <p>Needs confidence in correct form and reassurance that his doctor is watching his progress.</p>
+          </div>
+          <div class="persona-card">
+            <div class="persona-card__name">Janice</div>
+            <div class="persona-card__role">Surgery-anxious patient</div>
+            <p>Inactive prior to surgery, anxious throughout recovery. Requires consistent reassurance and support.</p>
+          </div>
+        </div>
+
+        <div class="img-placeholder mt-8">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">Research artifacts</span>
+          <span class="img-placeholder__desc">orthini-research.jpg — interview notes, affinity map, competitive analysis</span>
+        </div>
+      </section>
+
+      <!-- KEY INSIGHT -->
+      <section class="case-section fade-in">
+        <div class="case-section__label">Key Insight</div>
+        <h2 class="case-section__heading">"How do you build an encouraging experience for someone in pain who doesn't want to do the task your app requires?"</h2>
+        <p>The answer: make progress visible throughout recovery stages via a predictable pain arc visualization. When patients understand that pain follows a known curve — and can see where they are on it — they're more likely to persist.</p>
+
+        <div class="img-placeholder mt-8">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">Customer journey map</span>
+          <span class="img-placeholder__desc">orthini-journey.jpg — critical moment: first days at home post-surgery</span>
+        </div>
+      </section>
+
+      <!-- IDEATION -->
+      <section class="case-section fade-in">
+        <div class="case-section__label">Ideation</div>
+        <h2 class="case-section__heading">Defining what to build</h2>
+
+        <h3 class="case-section__subheading">Point-of-view statements</h3>
+        <ul class="feature-list">
+          <li>Help patients feel encouraged to do painful PT</li>
+          <li>Create an intuitive, learnable experience for 50–70 year-olds</li>
+          <li>Include progress tracking as a core motivational tool</li>
+        </ul>
+
+        <h3 class="case-section__subheading">MVP must-haves</h3>
+        <ul class="feature-list">
+          <li>Wearable connection indicators</li>
+          <li>Daily reminder notifications</li>
+          <li>Pain survey post-session</li>
+          <li>Guided exercises with real-time feedback</li>
+          <li>Progress tracking with pain arc visualization</li>
+        </ul>
+
+        <h3 class="case-section__subheading">Later phase</h3>
+        <ul class="feature-list">
+          <li>Gamification</li>
+          <li>Surgeon direct messaging</li>
+          <li>Battery indicators for wearable</li>
+        </ul>
+      </section>
+
+      <!-- SOLUTION DEFINITION -->
+      <section class="case-section fade-in">
+        <div class="case-section__label">Solution Definition</div>
+        <h2 class="case-section__heading">Brand &amp; visual identity</h2>
+        <p>Brand values: focus, perseverance, encouragement, simplicity, motion.</p>
+        <p>The logo is a circle with clockwise-progressing sections — evoking momentum and a horizon of hope. The color palette anchors around a primary blue with supporting green and purple accents.</p>
+
+        <div class="img-placeholder mt-8">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">Brand identity</span>
+          <span class="img-placeholder__desc">orthini-brand.jpg — logo, color palette, typography</span>
+        </div>
+
+        <div class="img-placeholder">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">Mid-fidelity wireframes</span>
+          <span class="img-placeholder__desc">orthini-mid-fi.jpg — home screen, exercise flow, progress view</span>
+        </div>
+      </section>
+
+      <!-- TESTING -->
+      <section class="case-section fade-in">
+        <div class="case-section__label">Testing</div>
+        <h2 class="case-section__heading">Two rounds of usability testing</h2>
+
+        <h3 class="case-section__subheading">Mid-fidelity (5 participants)</h3>
+        <div class="test-grid">
+          <div class="test-card test-card--pass">
+            <div class="test-card__label">What worked</div>
+            <ul>
+              <li>Both task flows completed without major failures</li>
+              <li>App structure understood quickly</li>
+            </ul>
+          </div>
+          <div class="test-card test-card--fail">
+            <div class="test-card__label">What failed</div>
+            <ul>
+              <li>"Recovery Forecast" section went unnoticed; name misunderstood as range-of-motion, not pain</li>
+              <li>"+" icon misread as "add" rather than "begin"</li>
+            </ul>
+          </div>
+        </div>
+        <p class="mt-6">Decision: rebuilt the home screen with clearer navigation and progress visuals upfront.</p>
+
+        <h3 class="case-section__subheading">High-fidelity (5 participants)</h3>
+        <div class="test-grid">
+          <div class="test-card test-card--pass">
+            <div class="test-card__label">What worked</div>
+            <ul>
+              <li>Both task flows completed successfully</li>
+              <li>Progress page found immediately</li>
+              <li>Exercise flow well-received</li>
+            </ul>
+          </div>
+          <div class="test-card test-card--fail">
+            <div class="test-card__label">Iterated on</div>
+            <ul>
+              <li>Progress bar not immediately understood</li>
+              <li>Daily PT symbols too small and grey</li>
+              <li>Activity/Recovery toggle hard to notice</li>
+              <li>Week/Month toggle resembled an on/off switch</li>
+              <li>"Begin" button confusion while waiting for wearable connection</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="img-placeholder mt-8 img-placeholder--tall">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">High-fidelity screens</span>
+          <span class="img-placeholder__desc">orthini-hifi.jpg — final patient app + surgeon's portal screens</span>
+        </div>
+      </section>
+
+      <!-- KEY LEARNINGS -->
+      <section class="case-section fade-in">
+        <div class="case-section__label">Key Learnings</div>
+        <h2 class="case-section__heading">Designing for emotional state, not task completion</h2>
+        <p>The critical distinction in this project: designing for task completion versus designing for emotional state. With pain, fear, and uncertainty present, emotional context drove design decisions rather than typical task optimization.</p>
+        <p>Research revealed that non-compliance was emotional, not habitual — which shifted the product's focus to exercise mode, progress tracking, and a supportive interface tone, rather than reminder systems.</p>
+
+        <div class="mt-8">
+          <a href="#" class="btn btn--primary" target="_blank" rel="noopener">
+            View Patient App Prototype <span class="btn__icon" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <a href="mailto:gabrielgglasser@gmail.com" class="footer__email">gabrielgglasser@gmail.com</a>
+        <div class="footer__social">
+          <a href="https://www.linkedin.com/in/gabriel-glasser-343a94193/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg class="icon-linkedin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect x="2" y="9" width="4" height="12"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

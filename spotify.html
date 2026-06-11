@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify Odyssey Case Study — Gabriel Glasser</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    @keyframes ripple {
+      from { transform: scale(0); opacity: 1; }
+      to   { transform: scale(3); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo"><span class="nav__logo-text">Gabriel Glasser</span></a>
+    <ul class="nav__links">
+      <li><a href="work.html">Work</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button class="nav__toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<nav class="nav__mobile">
+  <a href="work.html">Work</a>
+  <a href="about.html">About</a>
+</nav>
+
+<main class="page">
+  <header class="case-hero">
+    <div class="container">
+      <h1 class="case-hero__title fade-in">Spotify Odyssey</h1>
+      <div class="case-hero__meta fade-in">
+        <div class="meta-item">
+          <div class="meta-item__label">Role</div>
+          <div class="meta-item__value">Product Designer</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-item__label">Timeline</div>
+          <div class="meta-item__value">10 weeks</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-item__label">Tools</div>
+          <div class="meta-item__value">Figma, Claude</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-item__label">Prototype</div>
+          <div class="meta-item__value"><a href="#" target="_blank" rel="noopener">View in Figma ↗</a></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="img-placeholder img-placeholder--tall fade-in">
+      <span class="img-placeholder__icon">🖼</span>
+      <span class="img-placeholder__label">Cover image</span>
+      <span class="img-placeholder__desc">spotify-cover.jpg — full-width hero shot</span>
+    </div>
+  </div>
+
+  <div class="case-body">
+    <div class="container container--narrow">
+
+      <!-- BACKGROUND -->
+      <section class="case-section fade-in">
+        <div class="case-section__label">Background</div>
+        <h2 class="case-section__heading">Music discovery as identity, not algorithm</h2>
+        <p>I started from personal frustration with Spotify's discovery experience. The platform serves casual listeners well — but leaves a gap for people who think of music discovery as something meaningful: an identity, a practice, a conversation.</p>
+        <p><strong>Problem statement:</strong> Dedicated music listeners need a way to discover new music on Spotify that feels intentional and context-driven — not like something that happened to them.</p>
+        <p><strong>Solution:</strong> A scheduled, AI-guided listening session built around a prompt the user writes, enriched with contextual artist information.</p>
+      </section>
+
+      <!-- RESEARCH -->
+      <section class="case-section fade-in">
+        <div class="case-section__label">Research</div>
+        <h2 class="case-section__heading">User interviews (5 participants)</h2>
+        <p>I interviewed participants with varying levels of music engagement. The key finding: users wanted intentional seeking behavior, not passive algorithm delivery.</p>
+        <p>A secondary pattern: participants regularly sought external context — Wikipedia, YouTube, music journalism — to understand the artists and records they were discovering. They were doing the work Spotify could be doing for them.</p>
+
+        <div class="img-placeholder mt-8">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">Research artifacts</span>
+          <span class="img-placeholder__desc">spotify-research.jpg — interview notes, insight synthesis</span>
+        </div>
+      </section>
+
+      <!-- PERSONA -->
+      <section class="case-section fade-in">
+        <div class="case-section__label">Persona</div>
+        <h2 class="case-section__heading">Designing for Ricardo</h2>
+        <div class="persona-grid">
+          <div class="persona-card">
+            <div class="persona-card__name">Ricardo</div>
+            <div class="persona-card__role">Musician, 32 — primary target</div>
+            <p>Discovery is central to his creative identity. He treats finding new music like research — intentional, curious, contextual. Spotify's algorithmic suggestions feel accidental, not earned.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- IDEATION -->
+      <section class="case-section fade-in">
+        <div class="case-section__label">Ideation</div>
+        <h2 class="case-section__heading">The 80/20 design constraint</h2>
+        <p>Working within an existing product means working within an existing design language. I set a deliberate constraint: <strong>80% Spotify native design, 20% new elements.</strong> This would make Odyssey feel native rather than bolted on — and force every new element to earn its place.</p>
+
+        <h3 class="case-section__subheading">The core definition question</h3>
+        <p>Before designing anything, I had to answer: is this a playlist, a live radio show, or something else entirely?</p>
+        <p>The answer: a <em>scheduled, prompt-driven journey</em> — distinct from passive playlists and distinct from live radio. The user writes a prompt, Odyssey builds a session around it, and the session happens at a time they choose.</p>
+
+        <div class="img-placeholder mt-8">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">Ideation artifacts</span>
+          <span class="img-placeholder__desc">spotify-ideation.jpg — HMW questions, concept sketches, feature mapping</span>
+        </div>
+      </section>
+
+      <!-- BRAND -->
+      <section class="case-section fade-in">
+        <div class="case-section__label">Brand Identity</div>
+        <h2 class="case-section__heading">Odyssey Gold</h2>
+        <p>I introduced a single new color — Odyssey Gold — to signal distinction within Spotify's black and green palette. The color was chosen to evoke exploration, sincerity, and excitement. It appears sparingly: enough to mark Odyssey as something special, not enough to break Spotify's visual grammar.</p>
+
+        <div class="img-placeholder mt-8">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">Brand identity</span>
+          <span class="img-placeholder__desc">spotify-brand.jpg — Odyssey Gold, typography, iconography within Spotify system</span>
+        </div>
+      </section>
+
+      <!-- TESTING -->
+      <section class="case-section fade-in">
+        <div class="case-section__label">Testing</div>
+        <h2 class="case-section__heading">Two rounds, 5 participants each</h2>
+        <p>Task flows tested: setting up a new Odyssey session, and enjoying a session with feedback controls.</p>
+
+        <div class="test-grid">
+          <div class="test-card test-card--pass">
+            <div class="test-card__label">What worked</div>
+            <ul>
+              <li>Prompt-based setup felt natural and engaging</li>
+              <li>Contextual artist info well-received</li>
+              <li>Visual integration into Spotify felt native</li>
+            </ul>
+          </div>
+          <div class="test-card test-card--fail">
+            <div class="test-card__label">Iterated on</div>
+            <ul>
+              <li>One participant preferred immediate playlists over the scheduled format — retained scheduled format, as it's definitional to Odyssey</li>
+              <li>Session timing UI needed clarification</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="img-placeholder mt-8 img-placeholder--tall">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">High-fidelity screens</span>
+          <span class="img-placeholder__desc">spotify-hifi.jpg — Odyssey setup flow, session player, artist context panels</span>
+        </div>
+      </section>
+
+      <!-- LEARNINGS -->
+      <section class="case-section fade-in">
+        <div class="case-section__label">Key Learnings</div>
+        <h2 class="case-section__heading">Four things this project taught me</h2>
+        <ul class="feature-list">
+          <li>Precise feature definition before high-fidelity work avoids expensive rework — "what kind of thing is this?" is a design question</li>
+          <li>Designing within constraints (the 80/20 rule) increases productivity and coherence, not just compliance</li>
+          <li>Creating engagement while encouraging users to <em>wait</em> is a genuinely hard UX problem worth more exploration</li>
+          <li>3D rendering in Figma is difficult — some visual ideas require prototyping in dedicated tools</li>
+        </ul>
+
+        <div class="mt-8">
+          <a href="#" class="btn btn--primary" target="_blank" rel="noopener">
+            View Prototype <span class="btn__icon" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <a href="mailto:gabrielgglasser@gmail.com" class="footer__email">gabrielgglasser@gmail.com</a>
+        <div class="footer__social">
+          <a href="https://www.linkedin.com/in/gabriel-glasser-343a94193/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg class="icon-linkedin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect x="2" y="9" width="4" height="12"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

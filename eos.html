@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eos Case Study — Gabriel Glasser</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    @keyframes ripple {
+      from { transform: scale(0); opacity: 1; }
+      to   { transform: scale(3); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo"><span class="nav__logo-text">Gabriel Glasser</span></a>
+    <ul class="nav__links">
+      <li><a href="work.html">Work</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button class="nav__toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<nav class="nav__mobile">
+  <a href="work.html">Work</a>
+  <a href="about.html">About</a>
+</nav>
+
+<main class="page">
+  <header class="case-hero">
+    <div class="container">
+      <h1 class="case-hero__title fade-in">Eos</h1>
+      <div class="case-hero__meta fade-in">
+        <div class="meta-item">
+          <div class="meta-item__label">Role</div>
+          <div class="meta-item__value">Product Designer</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-item__label">Timeline</div>
+          <div class="meta-item__value">8 weeks</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-item__label">Tools</div>
+          <div class="meta-item__value">Figma</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-item__label">Prototype</div>
+          <div class="meta-item__value">
+            <a href="https://www.figma.com/proto/Mxc5escNPJ472jgJ9Ghouj/Eos---high-fidelity-wireframes?node-id=349-4951&t=Pz1odfTCL5nGKo0v-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A434" target="_blank" rel="noopener">View in Figma ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="img-placeholder img-placeholder--tall fade-in">
+      <span class="img-placeholder__icon">🖼</span>
+      <span class="img-placeholder__label">Cover image</span>
+      <span class="img-placeholder__desc">eos-cover.jpg — full-width hero shot</span>
+    </div>
+  </div>
+
+  <div class="case-body">
+    <div class="container container--narrow">
+
+      <!-- BACKGROUND -->
+      <section class="case-section fade-in">
+        <div class="case-section__label">Background</div>
+        <h2 class="case-section__heading">Sub-orbital travel. Familiar booking.</h2>
+        <p>Eos is a fictional airline operating sub-orbital aircraft — enabling intercontinental travel at dramatically increased speeds. Europe or Asia in under 2 hours. The project: a mobile-first, responsive web experience for search, booking, and online check-in.</p>
+        <div class="two-col mt-8">
+          <div>
+            <h3 class="case-section__subheading" style="margin-top:0">Problem</h3>
+            <p>Business travelers require booking experiences that meet their existing expectations while communicating Eos' competitive advantages.</p>
+          </div>
+          <div>
+            <h3 class="case-section__subheading" style="margin-top:0">Solution</h3>
+            <p>A streamlined booking and check-in flow built on familiar mental models, with Eos' narrative communicated through landing page design and visual identity — not within the checkout process.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESEARCH -->
+      <section class="case-section fade-in">
+        <div class="case-section__label">Research</div>
+        <h2 class="case-section__heading">User interviews (5 frequent / business travelers)</h2>
+        <p>My initial assumption was that participants would express anxiety or skepticism about sub-orbital flight. The opposite happened.</p>
+        <blockquote>"If the airline is operational, they must have passed a rigorous vetting process by the FAA. I trust it."</blockquote>
+        <blockquote>"Europe or Asia in under 2 hours? That feels amazing and futuristic."</blockquote>
+        <p>The real frustrations that surfaced unprompted were industry-wide booking problems, not aircraft concerns:</p>
+        <ul class="feature-list">
+          <li>Being quoted one price, then considerably more after seats and baggage are added</li>
+          <li>Online check-in prompts for international flights, then inability to complete check-in</li>
+          <li>Vague flight change notifications</li>
+        </ul>
+
+        <h3 class="case-section__subheading">Competitive analysis</h3>
+        <p>Reviewed Delta, United, American Airlines, Boom Supersonic, and Spike Aerospace. Delta's search experience was the strongest execution — airport autofill, clean filter controls, expandable checkout sections. American Airlines was notable for confusing upsells and visually identical outbound/return screens. Supersonic competitors lacked established booking experiences entirely.</p>
+
+        <div class="img-placeholder mt-8">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">Research artifacts</span>
+          <span class="img-placeholder__desc">eos-research.jpg — interview notes, competitive analysis matrix</span>
+        </div>
+      </section>
+
+      <!-- PERSONAS -->
+      <section class="case-section fade-in">
+        <div class="case-section__label">Personas</div>
+        <h2 class="case-section__heading">Three business travelers with shared expectations</h2>
+        <div class="persona-grid">
+          <div class="persona-card">
+            <div class="persona-card__name">May</div>
+            <div class="persona-card__role">Middle-class business traveler</div>
+            <p>6 flights per year. Prioritizes safety and value. Needs to trust the airline before anything else.</p>
+          </div>
+          <div class="persona-card">
+            <div class="persona-card__name">Jodie</div>
+            <div class="persona-card__role">Efficiency-focused traveler</div>
+            <p>Trusts FAA vetting. Wants the fastest possible path from search to confirmation.</p>
+          </div>
+          <div class="persona-card">
+            <div class="persona-card__name">Brett</div>
+            <div class="persona-card__role">Pragmatic frequent flyer</div>
+            <p>Privacy-conscious, dislikes deceptive pricing. Will abandon a booking if the price changes unexpectedly.</p>
+          </div>
+        </div>
+        <p class="mt-6">All three shared one expectation: the booking process should work exactly as they anticipated.</p>
+      </section>
+
+      <!-- IDEATION -->
+      <section class="case-section fade-in">
+        <div class="case-section__label">Ideation</div>
+        <h2 class="case-section__heading">The key design decision</h2>
+        <p>Mid-fidelity testing revealed that a tour-like sequence created confusion. Participants expected standard booking conventions. The decision: follow the conventional booking sequence exactly, and let the landing page and visual design carry Eos' differentiation.</p>
+
+        <h3 class="case-section__subheading">Booking flow</h3>
+        <p>Search → select flight → choose seat type → review details and price → enter traveler info → pay. Pricing is visible before personal information is requested.</p>
+
+        <h3 class="case-section__subheading">Check-in flow</h3>
+        <p>SMS notification → link opens mobile site → confirm booking → confirm baggage → done. No information re-entry required.</p>
+
+        <div class="img-placeholder mt-8">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">User flows</span>
+          <span class="img-placeholder__desc">eos-flows.jpg — booking and check-in task flows</span>
+        </div>
+      </section>
+
+      <!-- BRAND -->
+      <section class="case-section fade-in">
+        <div class="case-section__label">Brand Design</div>
+        <h2 class="case-section__heading">Authority and trust through visual identity</h2>
+        <p>Primary color: deep navy — conveying authority and trust. Typography balanced a "space travel" aesthetic with the readability demands of a booking interface. The brand story lives in the landing page hierarchy, spacing, and visual design — not within the checkout.</p>
+
+        <div class="img-placeholder mt-8">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">Brand identity</span>
+          <span class="img-placeholder__desc">eos-brand.jpg — color palette, wordmark, typography system, brand examples</span>
+        </div>
+
+        <div class="img-placeholder">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">UI component library</span>
+          <span class="img-placeholder__desc">eos-components.jpg — components reflecting sleek brand identity</span>
+        </div>
+      </section>
+
+      <!-- WIREFRAMES -->
+      <section class="case-section fade-in">
+        <div class="case-section__label">Wireframes</div>
+        <h2 class="case-section__heading">Low → mid → high fidelity</h2>
+        <p>Progression: low-fi sketches established structure; mid-fidelity established hierarchy; high-fidelity introduced visual differentiation through spacing, typography weight, and individual screen character.</p>
+        <p>Both mobile and desktop designs were built, with multiple variations at key decision points.</p>
+
+        <div class="img-placeholder mt-8">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">Wireframe progression</span>
+          <span class="img-placeholder__desc">eos-wireframes.jpg — low/mid/high fidelity comparison</span>
+        </div>
+      </section>
+
+      <!-- TESTING -->
+      <section class="case-section fade-in">
+        <div class="case-section__label">Testing</div>
+        <h2 class="case-section__heading">Two rounds, 5 participants each</h2>
+
+        <h3 class="case-section__subheading">Mid-fidelity round</h3>
+        <div class="test-grid">
+          <div class="test-card test-card--pass">
+            <div class="test-card__label">What worked</div>
+            <ul>
+              <li>Genuine participant interest in the product concept</li>
+              <li>Check-in flow worked without notable issues</li>
+            </ul>
+          </div>
+          <div class="test-card test-card--fail">
+            <div class="test-card__label">Iterated on</div>
+            <ul>
+              <li>Price appeared too late in the flow</li>
+              <li>Safety content mid-checkout increased concern rather than reducing it</li>
+              <li>Speed/altitude metrics underperformed as differentiators</li>
+              <li>"Be the first" tagline read as truncated text</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="case-section__subheading">High-fidelity round</h3>
+        <div class="test-grid">
+          <div class="test-card test-card--pass">
+            <div class="test-card__label">What worked</div>
+            <ul>
+              <li>All 5 participants completed both tasks without difficulty</li>
+              <li>Booking sequence felt natural and expected</li>
+              <li>Visual design received positive feedback</li>
+            </ul>
+          </div>
+          <div class="test-card test-card--fail">
+            <div class="test-card__label">Iterated on</div>
+            <ul>
+              <li>Departure/return screens appeared nearly identical</li>
+              <li>Price visibility dropped after selection screen</li>
+              <li>Amenities applicability was unclear</li>
+              <li>Check-in meal language implied immediate food selection</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="case-section__subheading">Iterations made</h3>
+        <ul class="feature-list">
+          <li>Rebuilt booking sequence to match standard airline order</li>
+          <li>Replaced slide-to-progress with standard button</li>
+          <li>Moved safety content outside the booking flow entirely</li>
+          <li>Reframed messaging around time savings vs. technical specs</li>
+          <li>Combined departure and return flight details onto one screen</li>
+          <li>Maintained price visibility throughout the entire flow</li>
+          <li>Updated meal copy for check-in timing clarity</li>
+        </ul>
+
+        <div class="img-placeholder mt-8 img-placeholder--tall">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">High-fidelity screens — mobile</span>
+          <span class="img-placeholder__desc">eos-hifi-mobile.jpg — landing page through payment confirmation and check-in</span>
+        </div>
+
+        <div class="img-placeholder">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">High-fidelity screens — desktop</span>
+          <span class="img-placeholder__desc">eos-hifi-desktop.jpg — three key screens rendered responsive for desktop</span>
+        </div>
+      </section>
+
+      <!-- LEARNINGS -->
+      <section class="case-section fade-in">
+        <div class="case-section__label">Key Learnings</div>
+        <h2 class="case-section__heading">Novel products require minimal novel interactions</h2>
+        <p>My initial assumption was that fear or skepticism about sub-orbital travel would drive the research. What emerged instead was excitement. Safety messaging placed inside the booking flow created unnecessary friction — it raised questions at exactly the moment users wanted to confirm their decision.</p>
+        <p>People book flights with deeply familiar routines. Disrupting these patterns creates confusion, not premium experiences. The product's novelty should live in what the airline does — not in how the booking works.</p>
+        <p>The final lesson: visual design hierarchy and typography, applied with a disciplined willingness to break from grid conventions, can meaningfully differentiate individual screens even within a conventional flow.</p>
+
+        <div class="mt-8">
+          <a
+            href="https://www.figma.com/proto/Mxc5escNPJ472jgJ9Ghouj/Eos---high-fidelity-wireframes?node-id=349-4951&t=Pz1odfTCL5nGKo0v-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A434"
+            class="btn btn--primary"
+            target="_blank"
+            rel="noopener"
+          >
+            View Prototype <span class="btn__icon" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <a href="mailto:gabrielgglasser@gmail.com" class="footer__email">gabrielgglasser@gmail.com</a>
+        <div class="footer__social">
+          <a href="https://www.linkedin.com/in/gabriel-glasser-343a94193/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg class="icon-linkedin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect x="2" y="9" width="4" height="12"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabriel Glasser — Product Designer</title>
+  <meta name="description" content="Gabriel Glasser is a product designer focused on creating intuitive software experiences that connect people to new ways of living." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Ripple keyframe (inline so it works globally) */
+    @keyframes ripple {
+      from { transform: scale(0); opacity: 1; }
+      to   { transform: scale(3); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">
+      <!-- Replace with your actual logo image: <img src="images/logo.png" alt="Gabriel Glasser"> -->
+      <span class="nav__logo-text">Gabriel Glasser</span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="work.html">Work</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button class="nav__toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<nav class="nav__mobile" aria-label="Mobile navigation">
+  <a href="work.html">Work</a>
+  <a href="about.html">About</a>
+</nav>
+
+<!-- PAGE -->
+<main class="page">
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero__text fade-in">
+        Gabriel Glasser is a product designer focused on creating intuitive software experiences that connect people to new ways of living.
+      </h1>
+    </div>
+  </section>
+
+  <section class="projects">
+    <div class="container">
+      <div class="projects__grid">
+
+        <!-- Orthini -->
+        <a href="orthini.html" class="project-tile fade-in">
+          <div class="project-tile__image-wrap">
+            <!-- Replace with: <img src="images/orthini-cover.jpg" alt="Orthini project cover"> -->
+            <div class="project-tile__placeholder">
+              <span>Image placeholder — orthini-cover.jpg</span>
+            </div>
+          </div>
+          <div class="project-tile__body">
+            <span class="project-tile__title">Orthini</span>
+            <span class="project-tile__desc">A mobile app for knee replacement patients.</span>
+          </div>
+          <span class="project-tile__overlay"></span>
+          <span class="project-tile__arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <!-- BelongHere -->
+        <a href="belonghere.html" class="project-tile fade-in">
+          <div class="project-tile__image-wrap">
+            <div class="project-tile__placeholder">
+              <span>Image placeholder — belonghere-cover.jpg</span>
+            </div>
+          </div>
+          <div class="project-tile__body">
+            <span class="project-tile__title">BelongHere</span>
+            <span class="project-tile__desc">A social connection service for immigrants.</span>
+          </div>
+          <span class="project-tile__overlay"></span>
+          <span class="project-tile__arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <!-- Spotify Odyssey -->
+        <a href="spotify.html" class="project-tile fade-in">
+          <div class="project-tile__image-wrap">
+            <div class="project-tile__placeholder">
+              <span>Image placeholder — spotify-cover.jpg</span>
+            </div>
+          </div>
+          <div class="project-tile__body">
+            <span class="project-tile__title">Odyssey (Spotify)</span>
+            <span class="project-tile__desc">A new feature concept for Spotify.</span>
+          </div>
+          <span class="project-tile__overlay"></span>
+          <span class="project-tile__arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <!-- Eos -->
+        <a href="eos.html" class="project-tile fade-in">
+          <div class="project-tile__image-wrap">
+            <div class="project-tile__placeholder">
+              <span>Image placeholder — eos-cover.jpg</span>
+            </div>
+          </div>
+          <div class="project-tile__body">
+            <span class="project-tile__title">Eos</span>
+            <span class="project-tile__desc">Flight search, booking, and check-in for a fictional airline.</span>
+          </div>
+          <span class="project-tile__overlay"></span>
+          <span class="project-tile__arrow" aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <a href="mailto:gabrielgglasser@gmail.com" class="footer__email">gabrielgglasser@gmail.com</a>
+        <div class="footer__social">
+          <a href="https://www.linkedin.com/in/gabriel-glasser-343a94193/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg class="icon-linkedin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect x="2" y="9" width="4" height="12"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
