@@ -1,5 +1,5 @@
 // ============================================================
-// NAVIGATION
+// NAVIGATION — mobile toggle
 // ============================================================
 
 const toggle = document.querySelector('.nav__toggle');
@@ -7,66 +7,79 @@ const mobileNav = document.querySelector('.nav__mobile');
 
 if (toggle && mobileNav) {
   toggle.addEventListener('click', () => {
-    const open = toggle.classList.toggle('open');
-    mobileNav.classList.toggle('open', open);
-    document.body.style.overflow = open ? 'hidden' : '';
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!isOpen));
+    toggle.classList.toggle('open', !isOpen);
+    mobileNav.classList.toggle('open', !isOpen);
+    mobileNav.setAttribute('aria-hidden', String(isOpen));
+    document.body.style.overflow = isOpen ? '' : 'hidden';
   });
 
-  // Close on link click
   mobileNav.querySelectorAll('a').forEach(a => {
     a.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', 'false');
       toggle.classList.remove('open');
       mobileNav.classList.remove('open');
+      mobileNav.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
     });
   });
 }
 
-// Active nav link
-const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
+// Active nav link highlight
+const path = window.location.pathname;
 document.querySelectorAll('.nav__links a').forEach(a => {
-  const href = a.getAttribute('href').replace(/\/$/, '') || '/';
-  if (href === currentPath || (href !== '/' && currentPath.startsWith(href))) {
-    a.classList.add('active');
-  }
+  const href = a.getAttribute('href');
+  const isHome = (path === '/' || path.endsWith('index.html')) && (href === 'index.html' || href === '/');
+  const isMatch = !isHome && href && path.includes(href.replace('.html', ''));
+  if (isHome || isMatch) a.classList.add('active');
 });
 
 // ============================================================
 // SCROLL FADE-IN
 // ============================================================
 
-const observer = new IntersectionObserver(
+const fadeObserver = new IntersectionObserver(
   entries => {
     entries.forEach(e => {
       if (e.isIntersecting) {
         e.target.classList.add('visible');
-        observer.unobserve(e.target);
+        fadeObserver.unobserve(e.target);
       }
     });
   },
-  { threshold: 0.12 }
+  { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
 );
 
-document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+document.querySelectorAll('.fade-in').forEach(el => {
+  // Stagger project items
+  const item = el.closest('.project-item');
+  if (item) {
+    const siblings = [...item.parentElement.children];
+    const idx = siblings.indexOf(item);
+    el.style.transitionDelay = `${idx * 70}ms`;
+  }
+  fadeObserver.observe(el);
+});
 
 // ============================================================
-// BUTTON RIPPLE EFFECT
+// BUTTON RIPPLE MICRO-INTERACTION
 // ============================================================
 
 document.querySelectorAll('.btn').forEach(btn => {
-  btn.addEventListener('click', function(e) {
+  btn.addEventListener('pointerdown', function(e) {
+    const rect = this.getBoundingClientRect();
     const ripple = document.createElement('span');
+    const size = Math.max(rect.width, rect.height) * 2;
     ripple.style.cssText = `
       position: absolute;
       border-radius: 50%;
-      background: rgba(255,255,255,0.25);
-      width: 80px;
-      height: 80px;
-      margin-top: -40px;
-      margin-left: -40px;
-      left: ${e.offsetX}px;
-      top: ${e.offsetY}px;
-      animation: ripple 0.5s ease-out forwards;
+      background: rgba(255,255,255,0.2);
+      width: ${size}px;
+      height: ${size}px;
+      left: ${e.clientX - rect.left - size / 2}px;
+      top: ${e.clientY - rect.top - size / 2}px;
+      animation: ripple 0.55s ease-out forwards;
       pointer-events: none;
     `;
     this.appendChild(ripple);
@@ -75,20 +88,18 @@ document.querySelectorAll('.btn').forEach(btn => {
 });
 
 // ============================================================
-// PROJECT TILE CURSOR EFFECT
+// PROJECT LOGO HOVER — subtle glow pulse on dark bg
 // ============================================================
 
-document.querySelectorAll('.project-tile').forEach(tile => {
-  tile.addEventListener('mousemove', e => {
-    const rect = tile.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 6;
-    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 4;
-    tile.style.transform = `translateY(-3px) rotateX(${-y}deg) rotateY(${x}deg)`;
+document.querySelectorAll('.project-item__link').forEach(link => {
+  const img = link.querySelector('img');
+  if (!img) return;
+
+  link.addEventListener('mouseenter', () => {
+    img.style.filter = 'brightness(1.08)';
   });
 
-  tile.addEventListener('mouseleave', () => {
-    tile.style.transform = '';
-    tile.style.transition = 'transform 0.4s ease, box-shadow 0.2s ease';
-    setTimeout(() => { tile.style.transition = ''; }, 400);
+  link.addEventListener('mouseleave', () => {
+    img.style.filter = '';
   });
 });
