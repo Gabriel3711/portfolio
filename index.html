@@ -4,151 +4,431 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gabriel Glasser</title>
-  <meta name="description" content="Gabriel Glasser is a product designer focused on creating intuitive software experiences that connect people to new ways of living." />
-
-  <!-- Fonts — exactly matching Squarespace source -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Poppins:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@400;500;600;700;800;900&family=Fragment+Mono:ital@0&family=Azeret+Mono:wght@200&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; }
+    body { user-select: none; -webkit-user-select: none; }
+    .hero__name, .hero__desc { user-select: text; -webkit-user-select: text; }
 
-  <link rel="stylesheet" href="styles.css" />
+    body {
+      background: #FFFFFD;
+      font-family: 'Darker Grotesque', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .logomark {
+      position: fixed;
+      left: 56px;
+      top: 56px;
+      z-index: 10000;
+      text-decoration: none;
+    }
+    .logomark-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 16.18px);
+      grid-template-rows: repeat(3, 16.18px);
+      gap: 11px;
+      width: fit-content;
+      height: fit-content;
+    }
+    .logomark-grid__sq {
+      width: 16.18px;
+      height: 16.18px;
+      border-radius: 4px;
+      background: #2f4858;
+    }
+    .logomark-grid__sq:nth-child(2),
+    .logomark-grid__sq:nth-child(3),
+    .logomark-grid__sq:nth-child(4),
+    .logomark-grid__sq:nth-child(7) {
+      background: #D9D9D9;
+    }
+    /* ── Hero container ── */
+    .hero {
+      position: absolute;
+      top: 266px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 742px;
+      width: 100%;
+      height: 166px;
+    }
+
+    /* "Gabriel Glasser" */
+    .hero__name {
+      position: absolute;
+      left: 53.5px;
+      top: 0;
+      font-family: 'Darker Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 82px;
+      line-height: 88%;
+      letter-spacing: 0%;
+      color: #5D5E56;
+      white-space: nowrap;
+    }
+
+    /* ── Site nav ── */
+    /* ── Site nav ── */
+    .site-nav {
+      position: fixed;
+      top: 45px;
+      right: 67px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 12.858771px;
+      align-items: flex-end;
+    }
+
+    .site-nav__item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+
+    /* 7px transparent buffer so the hover state activates as the cursor
+       approaches the item, not only once it's over the square/label. */
+    .site-nav__item::before {
+      content: '';
+      position: absolute;
+      inset: -7px;
+    }
+
+    /* Direction-aware catcher for the bottom nav item. The custom cursor's real
+       pointer is at the arrow TIP; its body extends ~12.888px (HEAD_H) behind it.
+       A down-facing arrow rising into the bottom square from below leads with its
+       body, so the trailing tip (which drives :hover) lags. Extend the last item's
+       bottom catcher by HEAD_H (7 + 12.888 = 19.889px) so hover fires as the visual
+       leading edge — not the tip — reaches 7px. Class set by cursor.js. */
+    .cursor-facing-down .site-nav:not(.site-nav--horizontal) .site-nav__item:last-child::before {
+      bottom: -19.889px;
+    }
+
+    /* Vertical (default, pre-scroll) stack only: push labels 3px further
+       from their squares. Horizontal (scrolled) layout is untouched.
+       Hover gap re-declared at the same higher specificity so it still
+       wins over the new default-gap rule while hovered. */
+    .site-nav:not(.site-nav--horizontal) .site-nav__item {
+      gap: 14px;
+    }
+    .site-nav:not(.site-nav--horizontal) .site-nav__item:hover {
+      gap: 19.95px;
+    }
+
+    .site-nav__square {
+      width: 21.034px;
+      height: 21.034px;
+      border-radius: 4px;
+      background: var(--sq-bg, #585851);
+      flex-shrink: 0;
+      /* transform keeps the center pixel fixed — transform-origin:center
+         means the visual center never moves during scale, horizontally or vertically */
+      transform-origin: center;
+      transition: transform 200ms ease, background 200ms ease, filter 200ms ease;
+    }
+
+    .site-nav__item:hover {
+      gap: 16.95px;
+    }
+
+    .site-nav__item:hover .site-nav__square {
+      transition-delay: 55ms;
+      transform: scale(0.6182);
+      background: #44443E;
+      filter: blur(4.45px);
+    }
+
+    .site-nav__label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 400;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: 0;
+      color: #585851;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(8px);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .site-nav__item:hover .site-nav__label {
+      transition-delay: 55ms;
+      opacity: 1;
+      transform: translateX(0) translateY(-2.5px);
+    }
+
+    .site-nav > a:nth-child(2):hover .site-nav__label {
+      transform: translateX(0) translateY(-4px);
+    }
+
+    .site-nav--horizontal > a:nth-child(2):hover .site-nav__label {
+      transform: translateX(-50%) translateY(-2px);
+    }
+
+    /* Body text — 2px right of name, 8px down */
+    .hero__desc {
+      position: absolute;
+      left: calc(53.5px + 242px + 2px);
+      top: 8px;
+      width: 391px;
+      font-family: 'Darker Grotesque', sans-serif;
+      font-weight: 500;
+      font-size: 24px;
+      line-height: 202%;
+      letter-spacing: 0%;
+      color: #5D5E56;
+    }
+  </style>
 </head>
 <body>
+<a href="index.html" class="home-square" aria-label="Home" style="position:fixed;top:45px;left:56px;width:44.86px;height:44.86px;border-radius:9px;background:#7B9C29;z-index:300;"></a>
 
-<!-- NAVIGATION -->
-<nav class="nav">
-  <div class="nav__inner">
-    <a href="index.html" class="nav__logo" aria-label="Gabriel Glasser — home">
-      <!-- Logo image from Squarespace CDN (public) -->
-      <img
-        src="https://images.squarespace-cdn.com/content/v1/68a8cae0a773b240449eeee8/abe642db-b3e8-4230-834f-085ab4d540c6/Logo+white+on+black.png"
-        alt="Gabriel Glasser"
-        height="28"
-        loading="eager"
-        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+<nav class="site-nav" aria-label="Site navigation">
+    <a href="work.html" class="site-nav__item">
+      <span class="site-nav__label">Work</span>
+      <div class="site-nav__square"></div>
+    </a>
+    <a href="about.html" class="site-nav__item">
+      <span class="site-nav__label">About</span>
+      <div class="site-nav__square"></div>
+    </a>
+    <a href="mailto:gabrielgglasser@gmail.com" class="site-nav__item">
+      <span class="site-nav__label">Contact</span>
+      <div class="site-nav__square"></div>
+    </a>
+  </nav>
+
+  <div class="hero">
+    <p class="hero__name">Gabriel<br>Glasser</p>
+    <p class="hero__desc">is a product designer focused on creating intuitive software experiences that connect people to new ways of living.</p>
+
+    <!--
+      Arrow rule: 26px below "Glasser"
+      - Arrowhead: 50° from horizontal, 8px horizontal reach, 2px stroke
+      - tan(50°) ≈ 1.19175 → vertical spread = 8 × 1.19175 ≈ 9.53px per arm
+      - SVG center y = 10; arrowhead tip at x=741, arms end at x=733
+    -->
+    <svg
+      width="800" height="90"
+      viewBox="0 -35 800 90"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      style="position:absolute; top:126px; left:0;"
+    >
+      <!-- Horizontal shaft up to the branch point (741,10) -->
+      <line
+        x1="1" y1="10"
+        x2="741" y2="10"
+        stroke="#5D5E56"
+        stroke-width="2"
+        stroke-linecap="round"
       />
-      <span class="nav__logo-text" style="display:none">Gabriel Glasser</span>
-    </a>
-
-    <ul class="nav__links">
-      <li><a href="work.html">Work</a></li>
-      <li><a href="about.html">About</a></li>
-    </ul>
-
-    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+      <!-- Branch 1: upper-right toward the nav, 45px at 45° -->
+      <line
+        x1="741" y1="10"
+        x2="772.82" y2="-21.82"
+        stroke="#5D5E56"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+      <path
+        d="M 773.90 -9.425 L 772.82 -21.82 L 760.42 -32.90"
+        stroke="#5D5E56"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        fill="none"
+      />
+      <!-- Branch 2: straight down, 28px -->
+      <line
+        x1="741" y1="10"
+        x2="741" y2="38"
+        stroke="#5D5E56"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+      <path
+        d="M 731.47 30 L 741 38 L 750.53 30"
+        stroke="#5D5E56"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        fill="none"
+      />
+    </svg>
   </div>
-</nav>
 
-<!-- MOBILE NAV OVERLAY -->
-<nav class="nav__mobile" aria-label="Mobile navigation" aria-hidden="true">
-  <a href="work.html">Work</a>
-  <a href="about.html">About</a>
-</nav>
+<style>
+  /* Suppress native selection highlight — replaced by JS overlay */
+  ::selection { background: transparent; }
+  ::-moz-selection { background: transparent; }
 
-<!-- HERO SECTION
-     Source: section with sectionTheme="black-bold", h4 element,
-     text color rgb(239, 240, 231), right-aligned on desktop (cols 14-24 of 24) -->
-<section class="hero">
-  <div class="hero__inner">
-    <h1 class="hero__text fade-in">
-      Gabriel Glasser is a product designer focused on creating intuitive software experiences that connect people to new ways of living.
-    </h1>
-  </div>
-</section>
+  #water-overlay {
+    display: none;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    border-radius: 1.5px;
+    mix-blend-mode: multiply;
+    /* background set dynamically by JS each frame */
+  }
+</style>
 
-<!-- PROJECT TILES SECTION
-     Source: fluid engine grid, 24 columns.
-     Left col: Orthini (rows 2-6) + BelongHere (rows 7-11) in cols 8-13
-     Right col: Odyssey (rows 2-6) + Eos (rows 7-11) in cols 17-21
-     Images are transparent PNGs, object-fit: contain, on dark background. -->
-<section class="projects">
-  <div class="projects__inner">
-    <div class="projects__grid">
+<script>
+  const PAD_V = 4; // vertical only
+  const PAD_H = 0;  // no horizontal padding
+  const overlay = document.createElement('div');
+  overlay.id = 'water-overlay';
+  document.body.appendChild(overlay);
 
-      <!-- Orthini -->
-      <div class="project-item fade-in">
-        <a href="orthini.html" class="project-item__link">
-          <img
-            class="project-item__logo"
-            src="https://images.squarespace-cdn.com/content/v1/68a8cae0a773b240449eeee8/37ab0846-2481-4104-affe-9a6c22ff424f/Orthini+Logo+%281%29.png"
-            alt="Orthini"
-            loading="lazy"
-            decoding="async"
-          />
-        </a>
-        <p class="project-item__desc">A mobile app for knee replacement patients.</p>
-      </div>
+  let animFrame = null;
+  let currentGradient = '';
 
-      <!-- Odyssey (Spotify) — source shows Odyssey in right column top -->
-      <div class="project-item fade-in">
-        <a href="spotify.html" class="project-item__link">
-          <img
-            class="project-item__logo"
-            src="https://images.squarespace-cdn.com/content/v1/68a8cae0a773b240449eeee8/231aaf6a-a912-4084-b41c-379b21504aa8/Odyssey+icon.png"
-            alt="Odyssey — Spotify"
-            loading="lazy"
-            decoding="async"
-          />
-        </a>
-        <p class="project-item__desc">A new feature concept for Spotify.</p>
-      </div>
+  /*
+    Flame-like animation — teal/aqua palette.
+    Each tongue rises from the bottom of the viewport, drifts
+    slightly sideways, and flickers in size + opacity.
+    Multiple summed sine waves create chaotic, organic motion.
+    background-attachment:fixed means the user "reveals" the
+    flame field by dragging over text.
+  */
 
-      <!-- BelongHere — source: left column bottom -->
-      <div class="project-item fade-in">
-        <a href="belonghere.html" class="project-item__link">
-          <img
-            class="project-item__logo"
-            src="https://images.squarespace-cdn.com/content/v1/68a8cae0a773b240449eeee8/087ade18-0507-44fc-bc12-13dfe6d74144/Wordmark+%283%29.png"
-            alt="BelongHere"
-            loading="lazy"
-            decoding="async"
-          />
-        </a>
-        <p class="project-item__desc">A social connection service for immigrants.</p>
-      </div>
+  // [baseX (0–1 of vw), riseSpeed, xDriftAmp (px), r, g, b, sizeBase]
+  const TONGUES = [
+    [ 0.006,0.62, 20,  20, 225, 205, 1.2 ], [ 0.019,0.55, 22,   0, 220, 200, 1.3 ],
+    [ 0.031,0.68, 19,  40, 210, 245, 1.0 ], [ 0.044,0.73, 21,  55, 200, 230, 1.2 ],
+    [ 0.056,0.80, 18,   0, 200, 255, 1.1 ], [ 0.069,0.59, 24,  50, 235, 200, 1.3 ],
+    [ 0.081,0.65, 25,  60, 240, 195, 1.4 ], [ 0.094,0.83, 17,   0, 215, 250, 1.0 ],
+    [ 0.106,0.90, 20,   0, 255, 215, 1.2 ], [ 0.119,0.54, 26,  35, 200, 230, 1.3 ],
+    [ 0.131,0.50, 28,  30, 210, 200, 1.5 ], [ 0.144,0.76, 19,   0, 225, 255, 1.1 ],
+    [ 0.156,0.75, 16,   0, 230, 210, 1.2 ], [ 0.169,0.62, 23,  50, 240, 200, 1.3 ],
+    [ 0.181,0.60, 24,  50, 245, 190, 1.3 ], [ 0.194,0.88, 18,   0, 205, 245, 1.1 ],
+    [ 0.206,0.85, 20,   0, 210, 255, 1.1 ], [ 0.219,0.57, 25,  45, 220, 205, 1.4 ],
+    [ 0.231,0.70, 22,  20, 220, 195, 1.4 ], [ 0.244,0.79, 17,   0, 235, 215, 1.2 ],
+    [ 0.256,0.58, 18,   0, 240, 205, 1.2 ], [ 0.269,0.66, 24,  40, 210, 235, 1.3 ],
+    [ 0.281,0.63, 26,  40, 200, 220, 1.3 ], [ 0.294,0.81, 19,   0, 220, 255, 1.1 ],
+    [ 0.306,0.78, 20,   0, 215, 255, 1.1 ], [ 0.319,0.56, 23,  55, 230, 200, 1.4 ],
+    [ 0.331,0.52, 24,  55, 235, 195, 1.4 ], [ 0.344,0.84, 17,   0, 210, 250, 1.1 ],
+    [ 0.356,0.87, 18,   0, 225, 210, 1.2 ], [ 0.369,0.61, 25,  35, 240, 205, 1.3 ],
+    [ 0.381,0.67, 28,  25, 210, 240, 1.3 ], [ 0.394,0.74, 19,   0, 230, 255, 1.1 ],
+    [ 0.406,0.73, 20,   0, 240, 200, 1.1 ], [ 0.419,0.58, 22,  50, 215, 210, 1.4 ],
+    [ 0.431,0.57, 22,  45, 220, 210, 1.4 ], [ 0.444,0.86, 17,   0, 200, 250, 1.2 ],
+    [ 0.456,0.82, 16,   0, 205, 255, 1.2 ], [ 0.469,0.64, 23,  40, 225, 205, 1.3 ],
+    [ 0.481,0.61, 24,  30, 230, 200, 1.3 ], [ 0.494,0.77, 18,   0, 240, 220, 1.1 ],
+    [ 0.506,0.72, 18,   0, 245, 210, 1.1 ], [ 0.519,0.53, 20,  45, 215, 230, 1.2 ],
+    [ 0.531,0.69, 21,  30, 225, 200, 1.3 ], [ 0.544,0.85, 17,   0, 210, 255, 1.1 ],
+    [ 0.556,0.60, 25,  55, 240, 195, 1.4 ], [ 0.569,0.76, 19,   0, 220, 250, 1.1 ],
+    [ 0.581,0.55, 23,  40, 215, 205, 1.3 ], [ 0.594,0.88, 16,   0, 205, 245, 1.2 ],
+    [ 0.606,0.63, 26,  35, 200, 225, 1.3 ], [ 0.619,0.79, 18,   0, 230, 255, 1.1 ],
+    [ 0.631,0.50, 28,  50, 210, 195, 1.5 ], [ 0.644,0.83, 17,   0, 215, 250, 1.1 ],
+    [ 0.656,0.70, 22,  25, 220, 200, 1.4 ], [ 0.669,0.59, 24,  55, 235, 195, 1.3 ],
+    [ 0.681,0.90, 20,   0, 255, 210, 1.2 ], [ 0.694,0.54, 26,  30, 200, 230, 1.3 ],
+    [ 0.706,0.65, 25,  60, 240, 200, 1.4 ], [ 0.719,0.80, 18,   0, 200, 255, 1.1 ],
+    [ 0.731,0.62, 23,  50, 240, 205, 1.3 ], [ 0.744,0.84, 17,   0, 210, 250, 1.1 ],
+    [ 0.756,0.67, 28,  20, 210, 240, 1.3 ], [ 0.769,0.74, 19,   0, 230, 255, 1.1 ],
+    [ 0.781,0.57, 22,  45, 220, 210, 1.4 ], [ 0.794,0.86, 17,   0, 200, 250, 1.2 ],
+    [ 0.806,0.73, 20,   0, 240, 200, 1.1 ], [ 0.819,0.58, 22,  50, 215, 210, 1.4 ],
+    [ 0.831,0.75, 16,   0, 230, 210, 1.2 ], [ 0.844,0.88, 18,   0, 205, 245, 1.1 ],
+    [ 0.856,0.82, 16,   0, 205, 255, 1.2 ], [ 0.869,0.64, 23,  40, 225, 205, 1.3 ],
+    [ 0.881,0.61, 24,  30, 230, 200, 1.3 ], [ 0.894,0.77, 18,   0, 240, 220, 1.1 ],
+    [ 0.906,0.55, 22,   0, 220, 200, 1.3 ], [ 0.919,0.68, 19,  40, 210, 245, 1.0 ],
+    [ 0.931,0.72, 18,   0, 245, 210, 1.1 ], [ 0.944,0.53, 20,  45, 215, 230, 1.2 ],
+    [ 0.956,0.66, 24,  35, 225, 215, 1.3 ], [ 0.969,0.79, 17,   0, 235, 255, 1.1 ],
+    [ 0.981,0.58, 21,  50, 220, 200, 1.2 ], [ 0.994,0.70, 19,  30, 210, 230, 1.3 ],
+  ];
 
-      <!-- Eos — source: right column bottom -->
-      <div class="project-item fade-in">
-        <a href="eos.html" class="project-item__link">
-          <img
-            class="project-item__logo"
-            src="https://images.squarespace-cdn.com/content/v1/68a8cae0a773b240449eeee8/e116f856-cf73-41b1-960d-b81fc7c10e3b/Eos+logo+sunset.png"
-            alt="Eos"
-            loading="lazy"
-            decoding="async"
-          />
-        </a>
-        <p class="project-item__desc">Flight search, booking, and check-in for a fictional airline.</p>
-      </div>
+  // Sum of sines helper — creates organic, non-repeating jitter
+  function flicker(t, f1, f2, f3, p) {
+    return Math.sin(t * f1 + p) * 0.55
+         + Math.sin(t * f2 + p * 1.7) * 0.30
+         + Math.sin(t * f3 + p * 0.9) * 0.15;
+  }
 
-    </div>
-  </div>
-</section>
+  function animateWater() {
+    const t  = Date.now() / 625;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
 
-<!-- FOOTER
-     Source: black-bold section, email link (bold) left, LinkedIn icon right -->
-<footer class="footer">
-  <div class="footer__inner">
-    <a href="mailto:gabrielgglasser@gmail.com" class="footer__email">
-      Gabrielgglasser@gmail.com
-    </a>
-    <div class="footer__social">
-      <a
-        href="https://www.linkedin.com/in/gabriel-glasser-343a94193/"
-        target="_blank"
-        rel="noopener"
-        aria-label="LinkedIn"
-      >
-        <svg class="icon-linkedin" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
-          <path d="M20.4,44h5.4V26.6h-5.4V44z M23.1,18c-1.7,0-3.1,1.4-3.1,3.1c0,1.7,1.4,3.1,3.1,3.1c1.7,0,3.1-1.4,3.1-3.1C26.2,19.4,24.8,18,23.1,18z M39.5,26.2c-2.6,0-4.4,1.4-5.1,2.8h-0.1v-2.4h-5.2V44h5.4v-8.6c0-2.3,0.4-4.5,3.2-4.5c2.8,0,2.8,2.6,2.8,4.6V44H46v-9.5C46,29.8,45,26.2,39.5,26.2z"/>
-        </svg>
-      </a>
-    </div>
-  </div>
-</footer>
+    const layers = TONGUES.map(([bx, speed, xDrift, r, g, b, sz], i) => {
+      const p = i * 1.37; // unique phase per tongue
 
-<script src="script.js"></script>
+      // Rise: y drifts upward and wraps, with a ripple on top
+      const rise    = ((t * speed + p * 2.1) % (Math.PI * 2)) / (Math.PI * 2); // 0→1
+      const baseY   = vh * (1.05 - rise);                                        // bottom→top
+      const yJitter = flicker(t, 4.3, 9.1, 17.7, p) * 18;
+      const y       = baseY + yJitter;
+
+      // Horizontal drift — narrow, fast, chaotic
+      const x = bx * vw + flicker(t, 3.7, 8.3, 15.1, p + 2) * xDrift;
+
+      // Shape: tall thin flame tongue, shrinks as it rises
+      const lifeFactor = 0.25 + 0.75 * rise;               // smaller at top
+      const sizeFlick  = 1 + 0.3 * flicker(t, 6.1, 11.3, 19.7, p + 1);
+      const rx = (65 * sz * lifeFactor * sizeFlick).toFixed(1);
+      const ry = (160 * sz * lifeFactor * sizeFlick).toFixed(1);
+
+      // Opacity: bright at base, flickers near top
+      const a = Math.max(0, Math.min(1,
+        0.75 + 0.25 * Math.abs(flicker(t, 5.3, 12.7, 23.1, p + 3))
+        - rise * 0.25
+      )).toFixed(3);
+
+      return `radial-gradient(ellipse ${rx}px ${ry}px at ${x.toFixed(1)}px ${y.toFixed(1)}px, rgba(${r},${g},${b},${a}), transparent 80%)`;
+    });
+
+    currentGradient = layers.join(', ');
+
+    if (overlay.style.display !== 'none') {
+      overlay.style.backgroundImage      = currentGradient;
+      overlay.style.backgroundAttachment = 'fixed';
+    }
+
+    animFrame = requestAnimationFrame(animateWater);
+  }
+
+  function hideOverlay() {
+    overlay.style.display = 'none';
+    // do NOT stop the loop — nav hover still needs it
+  }
+
+  /* Update overlay in real time as user drags — text selections only */
+  function updateOverlay() {
+    const sel = window.getSelection();
+
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0 || !sel.toString().trim()) {
+      hideOverlay();
+      return;
+    }
+
+    const r = sel.getRangeAt(0).getBoundingClientRect();
+    if (r.width === 0 && r.height === 0) { hideOverlay(); return; }
+
+    overlay.style.left   = r.left + 'px';
+    overlay.style.top    = (r.top  - PAD_V) + 'px';
+    overlay.style.width  = r.width + 'px';
+    overlay.style.height = (r.height + PAD_V * 2) + 'px';
+    overlay.style.display = 'block';
+
+    if (!animFrame) animateWater();
+  }
+
+  document.addEventListener('selectionchange', updateOverlay);
+
+  /* Dismiss on any click */
+  document.addEventListener('mousedown', hideOverlay);
+
+  /* Always run so nav hovers are ready instantly */
+  animateWater();
+</script>
+
+<script src="nav-contrast.js"></script>
+<script src="cursor.js"></script>
 </body>
 </html>

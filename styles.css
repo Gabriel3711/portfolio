@@ -1,11 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@400;500;600;700;800;900&display=swap');
+
+/* ============================================================
+   TYPE STYLES — canonical rules for all case studies (current + future)
+   Referred to as "Type Styles." Any deviation from these defaults
+   should be called out explicitly as a change to Type Styles.
+   ============================================================
+
+   H1
+     Font:            Darker Grotesque
+     Weight:          700 (Bold)
+     Size:            50px
+     Line height:     100%
+     Letter spacing:  0%
+     Margin top:      20px
+     Margin bottom:   20px
+
+   Headers
+     Font:            Darker Grotesque
+     Weight:          600 (SemiBold)
+     Size:            43px
+     Line height:     100%
+     Letter spacing:  0%
+     Margin bottom:   40px
+
+   Body
+     Font:            Darker Grotesque
+     Weight:          500 (Medium)
+     Size:            20px
+     Line height:     100%
+     Margin bottom:   20px
+
+   Applies to: .case-hero__title, .work-hero__title, .about__heading (H1)
+               .case-section__label, .case-section__heading (Headers)
+               .case-section p, .about__body p (Body)
+   ============================================================ */
+
+/* ============================================================
+   LAYOUT WIDTHS — canonical rules for all case studies (current + future)
+   ============================================================
+
+   Overall page wrapper:        1240px  (--site-max-width)
+   Image spreads / full visuals: up to 1100px  (--media-max-width)
+   Case study body text:         680px max-width  (--text-max-width)
+
+   Body text (paragraphs, lists, section headings) is capped at 680px
+   even when its container is wider, so it reads as a comfortable
+   column. Images/visuals are allowed to bleed wider, up to 1100px,
+   for visual impact. Mobile gutter floor is 24px on both sides.
+   ============================================================ */
+
 /* ============================================================
    DESIGN SYSTEM — rebuilt from source
    ============================================================ */
 
 :root {
   /* Colors — extracted from Squarespace source */
-  --bg:           #080808;   /* hsl(0, 0%, 3%) — site background */
-  --bg-section:   #080808;
+  --bg:           #FFFFFD;   /* site background */
+  --bg-section:   #FFFFFD;
   --text:         #eff0e7;   /* rgb(239, 240, 231) — hero text */
   --text-nav:     #e4e3d8;   /* hsla(70, 11%, 89%, 1) — nav links */
   --text-muted:   rgba(239, 240, 231, 0.55);
@@ -14,9 +65,10 @@
   --white:        #eff0e7;
 
   /* Fonts — from Google Fonts import in source */
-  --font-heading: 'Space Grotesk', 'Poppins', sans-serif;
-  --font-body:    'Poppins', 'Space Grotesk', sans-serif;
-  --font-mono:    'Space Grotesk', monospace;
+  --font-heading:   'Darker Grotesque', 'Space Grotesk', sans-serif;
+  --font-body:      'Darker Grotesque', 'Poppins', sans-serif;
+  --font-mono:      'Space Grotesk', monospace;
+  --case-text:      #5D5E56;
 
   /* Spacing */
   --space-2:  0.5rem;
@@ -31,9 +83,14 @@
   --space-24: 6rem;
   --space-32: 8rem;
 
-  /* Site gutter — from tweakJSON: pagePadding: 4vw */
-  --site-gutter: clamp(1.5rem, 4vw, 4rem);
-  --site-max-width: 1500px;
+  /* Site gutter — 24px floor on mobile, breathes wider on desktop */
+  --site-gutter: clamp(24px, 4vw, 4rem);
+  /* Overall page wrapper */
+  --site-max-width: 1240px;
+  /* Image spreads / full-width visuals may extend up to this width */
+  --media-max-width: 1100px;
+  /* Case study body text (paragraphs, lists, section headings) */
+  --text-max-width: 680px;
 
   /* Nav */
   --nav-height: 60px;
@@ -301,13 +358,12 @@ a {
 }
 
 .project-item__desc {
-  font-family: var(--font-body);
-  font-size: 0.75rem; /* sqsrte-small */
-  font-weight: 400;
-  color: var(--text-small);
-  line-height: 1.5;
-  letter-spacing: 0.01em;
-  /* matches left-alignment of text blocks */
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--case-text);
+  line-height: 100%;
+  letter-spacing: 0;
   text-align: left;
 }
 
@@ -325,11 +381,14 @@ a {
 }
 
 .work-hero__title {
-  font-family: var(--font-heading);
-  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 50px;
   font-weight: 700;
-  color: var(--text);
-  letter-spacing: -0.02em;
+  color: var(--case-text);
+  letter-spacing: 0;
+  line-height: 100%;
+  margin-top: 20px;
+  margin-bottom: 20px;
 }
 
 /* Work page uses a 2x2 tile grid similar to home */
@@ -351,26 +410,29 @@ a {
 }
 
 .about__inner {
-  max-width: 720px;
+  max-width: var(--text-max-width);
   margin: 0 auto;
 }
 
 .about__heading {
-  font-family: var(--font-heading);
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 50px;
   font-weight: 700;
-  color: var(--text);
-  letter-spacing: -0.03em;
-  margin-bottom: var(--space-12);
+  color: var(--case-text);
+  letter-spacing: 0;
+  line-height: 100%;
+  margin-top: 20px;
+  margin-bottom: 20px;
 }
 
 .about__body p {
-  font-family: var(--font-body);
-  font-size: clamp(1rem, 1.4vw, 1.2rem);
-  font-weight: 400;
-  line-height: 1.75;
-  color: var(--text-small);
-  margin-bottom: var(--space-6);
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: var(--case-text);
+  margin-bottom: 20px;
   max-width: 580px;
 }
 
@@ -380,7 +442,7 @@ a {
 
 .case-hero {
   padding: clamp(var(--space-12), 6vw, var(--space-20)) var(--site-gutter) var(--space-12);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(93, 94, 86, 0.2);
 }
 
 .case-hero__inner {
@@ -389,13 +451,14 @@ a {
 }
 
 .case-hero__title {
-  font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 50px;
   font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1.0;
-  color: var(--text);
-  margin-bottom: var(--space-10);
+  letter-spacing: 0;
+  line-height: 100%;
+  color: var(--case-text);
+  margin-top: 20px;
+  margin-bottom: 20px;
 }
 
 .case-hero__meta {
@@ -406,19 +469,24 @@ a {
 }
 
 .meta-item__label {
-  font-family: var(--font-heading);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 0.35rem;
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 100%;
+  text-transform: none;
+  color: var(--case-text);
+  margin-bottom: 0;
 }
 
 .meta-item__value {
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  color: var(--text-small);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: var(--case-text);
+  margin-top: 7px;
 }
 
 .meta-item__value a {
@@ -432,58 +500,100 @@ a {
 /* Case body */
 .case-body {
   padding: var(--space-16) var(--site-gutter) var(--space-32);
+  counter-reset: section-num;
 }
 
 .case-body__inner {
-  max-width: 720px;
+  max-width: var(--text-max-width);
   margin: 0 auto;
 }
 
 .case-section {
-  margin-bottom: var(--space-24);
+  margin-bottom: 48px;
 }
 
 .case-section + .case-section {
-  padding-top: var(--space-24);
-  border-top: 1px solid var(--border);
+  padding-top: 9px;
+  border-top: 1px solid rgba(93, 94, 86, 0.2);
 }
 
 .case-section__label {
-  font-family: var(--font-heading);
-  font-size: 0.65rem;
+  position: relative;
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 48px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: var(--space-6);
+  letter-spacing: 0;
+  line-height: 100%;
+  text-transform: none;
+  color: var(--case-text);
+  max-width: var(--text-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 40px;
+  counter-increment: section-num;
+}
+
+/* Numbered square marker, 32px to the left of each section header */
+.case-section__label::before {
+  content: counter(section-num);
+  position: absolute;
+  top: 50%;
+  left: -73px; /* 41px square + 32px gap */
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 41px;
+  height: 41px;
+  border: 1.35px solid #2A2A2A;
+  border-radius: 4px;
+  font-family: 'Azeret Mono', monospace;
+  font-weight: 200;
+  font-style: normal;
+  font-size: 28px;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #2A2A2A;
 }
 
 .case-section__heading {
-  font-family: var(--font-heading);
-  font-size: clamp(1.3rem, 2.5vw, 2rem);
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 48px;
   font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  color: var(--text);
-  margin-bottom: var(--space-6);
+  letter-spacing: 0;
+  line-height: 100%;
+  color: var(--case-text);
+  max-width: var(--text-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 40px;
 }
 
 .case-section__subheading {
-  font-family: var(--font-heading);
-  font-size: 0.95rem;
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 28px;
   font-weight: 700;
-  color: var(--text);
+  letter-spacing: 0;
+  line-height: 100%;
+  color: var(--case-text);
+  max-width: var(--text-max-width);
+  margin-left: auto;
+  margin-right: auto;
   margin-top: var(--space-8);
-  margin-bottom: var(--space-4);
+  margin-bottom: 10px;
 }
 
 .case-section p {
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  line-height: 1.8;
-  color: var(--text-small);
-  max-width: 640px;
-  margin-bottom: var(--space-4);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: var(--case-text);
+  max-width: var(--text-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 20px;
 }
 
 .case-section p:last-child { margin-bottom: 0; }
@@ -491,24 +601,34 @@ a {
 .case-section ul,
 .case-section ol {
   padding-left: var(--space-6);
-  color: var(--text-small);
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  line-height: 1.8;
-  max-width: 640px;
+  color: var(--case-text);
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: 0;
+  max-width: var(--text-max-width);
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .case-section li { margin-bottom: var(--space-2); }
 
 blockquote {
-  border-left: 2px solid var(--text-muted);
+  border-left: 2px solid var(--case-text);
   padding-left: var(--space-6);
-  margin: var(--space-8) 0;
-  font-family: var(--font-body);
-  font-size: 1.05rem;
+  max-width: var(--text-max-width);
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-8);
+  margin-left: auto;
+  margin-right: auto;
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 30px;
+  font-weight: 500;
   font-style: italic;
-  color: var(--text-small);
-  line-height: 1.65;
+  color: #3BA6FF;
+  line-height: 100%;
+  letter-spacing: 0;
 }
 
 /* Two-column layout inside sections */
@@ -532,33 +652,39 @@ blockquote {
 }
 
 .persona-card {
-  background: rgba(239, 240, 231, 0.05);
-  border: 1px solid var(--border);
+  background: rgba(93, 94, 86, 0.05);
+  border: 1px solid rgba(93, 94, 86, 0.2);
   border-radius: 6px;
   padding: var(--space-6);
 }
 
 .persona-card__name {
-  font-family: var(--font-heading);
-  font-size: 1rem;
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 23px;
   font-weight: 700;
-  color: var(--text);
+  line-height: 100%;
+  color: var(--case-text);
   margin-bottom: 0.2rem;
 }
 
 .persona-card__role {
-  font-family: var(--font-body);
-  font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 100%;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--case-text);
   margin-bottom: var(--space-4);
 }
 
 .persona-card p {
-  font-size: 0.85rem;
-  color: var(--text-small);
-  line-height: 1.65;
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: var(--case-text);
   margin-bottom: 0;
   max-width: none;
 }
@@ -571,17 +697,19 @@ blockquote {
   flex-direction: column;
   gap: var(--space-2);
   margin-top: var(--space-4);
-  max-width: 640px;
+  max-width: var(--text-max-width);
 }
 
 .feature-list li {
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  color: var(--text-small);
-  line-height: 1.6;
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: var(--case-text);
   margin-bottom: 0;
 }
 
@@ -589,7 +717,7 @@ blockquote {
   content: '→';
   flex-shrink: 0;
   margin-top: 2px;
-  color: var(--text-muted);
+  color: var(--case-text);
 }
 
 /* Test result cards */
@@ -607,18 +735,19 @@ blockquote {
 .test-card {
   border-radius: 6px;
   padding: var(--space-6);
-  border: 1px solid var(--border);
+  border: 1px solid rgba(93, 94, 86, 0.2);
 }
 
-.test-card--pass { background: rgba(80, 160, 80, 0.08); }
-.test-card--fail { background: rgba(200, 80, 80, 0.07); }
+.test-card--pass { background: rgba(80, 160, 80, 0.06); }
+.test-card--fail { background: rgba(200, 80, 80, 0.05); }
 
 .test-card__label {
-  font-family: var(--font-heading);
-  font-size: 0.65rem;
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 23px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  line-height: 100%;
+  text-transform: none;
   margin-bottom: var(--space-4);
 }
 
@@ -627,35 +756,37 @@ blockquote {
 
 .test-card ul { list-style: none; padding: 0; max-width: none; }
 .test-card li {
-  font-family: var(--font-body);
-  font-size: 0.82rem;
-  color: var(--text-small);
+  font-family: 'Darker Grotesque', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: var(--case-text);
   margin-bottom: var(--space-2);
   padding-left: var(--space-4);
   position: relative;
-  line-height: 1.5;
 }
 
 .test-card li::before {
   content: '·';
   position: absolute;
   left: 0;
-  color: var(--text-muted);
+  color: var(--case-text);
 }
 
 /* Image / video placeholders */
 .img-placeholder {
   width: 100%;
-  background: rgba(239, 240, 231, 0.04);
-  border: 1px dashed var(--border);
+  background: rgba(93, 94, 86, 0.04);
+  border: 1px dashed rgba(93, 94, 86, 0.25);
   border-radius: 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  color: var(--text-muted);
-  font-family: var(--font-body);
+  color: var(--case-text);
+  font-family: 'Darker Grotesque', sans-serif;
   font-size: 0.7rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -665,6 +796,14 @@ blockquote {
   padding: var(--space-6);
 }
 
+.case-img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.case-img--2x { width: 225%; max-width: none; margin-left: -62.5%; }
+.case-img--150 { width: 150%; max-width: none; margin-left: -25%; }
+/* Oversized right-column visual that must not intrude on the copy column:
+   stays anchored to its column's left edge (so the middle gap is always
+   respected) and any excess width grows to the right instead of centering. */
+.case-img--135 { width: 135%; max-width: none; margin-left: 0; }
+.case-img--155 { width: 155%; max-width: none; margin-left: 0; }
 .img-placeholder--tall { min-height: 440px; }
 .img-placeholder--short { min-height: 160px; }
 .img-placeholder__icon { font-size: 2rem; opacity: 0.2; margin-bottom: 0.25rem; }
@@ -819,12 +958,38 @@ blockquote {
 }
 
 .container--narrow {
-  max-width: 720px;
+  max-width: var(--media-max-width);
 }
 
 /* .page is used as the <main> wrapper in case study pages */
 .page {
   display: block;
+}
+
+/* ============================================================
+   LOGOMARK GRID
+   ============================================================ */
+
+.logomark-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 16.18px);
+  grid-template-rows: repeat(3, 16.18px);
+  gap: 11px;
+  width: fit-content;
+  height: fit-content;
+}
+
+.logomark-grid__sq {
+  width: 16.18px;
+  height: 16.18px;
+  border-radius: 4px;
+  background: #2f4858;
+}
+.logomark-grid__sq:nth-child(2),
+.logomark-grid__sq:nth-child(3),
+.logomark-grid__sq:nth-child(4),
+.logomark-grid__sq:nth-child(7) {
+  background: #D9D9D9;
 }
 
 /* ============================================================
@@ -877,4 +1042,206 @@ blockquote {
 @keyframes ripple {
   from { transform: scale(0); opacity: 1; }
   to   { transform: scale(4); opacity: 0; }
+}
+
+/* ============================================================
+   HORIZONTAL NAV MODE  (.site-nav--horizontal)
+   Applied by nav-scroll.js after 250px of scroll on case study pages.
+   ============================================================ */
+
+/* Full-width backdrop bar behind the horizontal nav.
+   Height = nav top (45px) + square height (21.034px) + 20px below = 86.034px,
+   decreased by 4px per request = 82.034px.
+   Hidden in vertical mode; fades in with the same timing as the nav collapse. */
+.nav-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 82.034px;
+  background: #FFFFFD;
+  z-index: 190;                 /* below the nav (200), above page content */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.site-nav--horizontal ~ .nav-backdrop {
+  opacity: 1;
+}
+
+/* Keep item layout height identical to vertical mode (21.034px) so toggling
+   the class causes no flex-layout shift — min-height matches the square's
+   height: 21.034px. */
+.site-nav--horizontal .site-nav__item {
+  position: relative;
+  overflow: visible;
+  min-height: 21.034px;
+}
+
+/* Invisible hit-area extension — bridges the gap between square and label
+   without affecting flex layout height or the JS transform positions. */
+.site-nav--horizontal .site-nav__item::after {
+  content: '';
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  top: -33.892771px;
+  height: calc(100% + 33.892771px);
+}
+
+/* Direction-aware hover catcher.
+   The custom cursor's real pointer sits at the ARROW TIP; its body extends
+   ~12.888px (HEAD_H) behind the tip. Approaching a square from the body side
+   means the tip — and thus the :hover trigger — lags the visible leading edge.
+   Extend the 7px catcher on the tip side by HEAD_H (7 + 12.888 = 19.889px) so
+   hover fires as the visual leading edge, not the trailing tip, reaches 7px.
+   Classes are toggled by cursor.js from the arrow's heading. */
+.cursor-facing-down .site-nav--horizontal .site-nav__item::before { bottom: -19.889px; }
+.cursor-facing-up   .site-nav--horizontal .site-nav__item::before { top:    -19.889px; }
+
+/* Same compensation for the VERTICAL stack's bottom item: a down-facing arrow
+   rising into the last square from below leads with its body while the tip
+   (the :hover trigger) trails. Only the last item has empty space below, so
+   extend just its bottom catcher — the others sit above sibling items. */
+.cursor-facing-down .site-nav:not(.site-nav--horizontal) .site-nav__item:last-child::before { bottom: -19.889px; }
+
+/* Pull label out of flow and position it above the square.
+   bottom = (item_height - square_height)/2 + square_height + gap
+          = (21.034 - 21.034)/2  +  21.034  +  12.858771  =  33.892771px
+   left: 50% + translateX(-50%) centres it on the square. */
+.site-nav--horizontal .site-nav__label {
+  position: absolute;
+  bottom: 33.892771px;
+  top: auto;
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);   /* start 6px above, fades down to -2px */
+  opacity: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.site-nav--horizontal .site-nav__item:hover .site-nav__label {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-2px);
+}
+
+/* Counteract the vertical-mode About override in horizontal orientation */
+.site-nav--horizontal > a:nth-child(2):hover .site-nav__label {
+  transform: translateX(-50%) translateY(-2px);
+}
+
+/* Widen the hover catcher horizontally to the edges of each square's label.
+   The label is a child of the item anchor, so a transparent ::before spanning
+   the label's own box (left:0/right:0 = exactly the label width) and bridging
+   downward over the square makes the whole label-wide column a hover target.
+   This auto-fits each label (Work / About / Contact) without hardcoded widths. */
+.site-nav--horizontal .site-nav__label::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: -54.927px;   /* 33.892771 gap + 21.034 square, down over the square */
+}
+
+/* ============================================================
+   CASE SPLIT — reusable two-column copy/visual layout
+   ------------------------------------------------------------
+   Structure:
+     <section class="case-split">
+       <div class="case-split__row">
+         <div class="case-split__copy">…text…</div>
+         <div class="case-split__visual">…image / media…</div>
+       </div>
+       …more rows…
+     </section>
+
+   Each row is a self-contained copy↔visual pair, so the pairing
+   is preserved when the grid collapses to one column on mobile
+   (the visual falls directly beneath its own copy).
+
+   Visuals fade in via Intersection Observer (see case-split.js),
+   which toggles the .is-visible class.
+   ============================================================ */
+
+.case-split {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+  padding-left: 24px;   /* content never touches the screen edge */
+  padding-right: 24px;
+}
+
+.case-split__row {
+  display: grid;
+  grid-template-columns: 45% 50%;   /* fluid percentage columns (45 + 50 + 5 gap) */
+  column-gap: 5%;
+  align-items: start;
+  margin-bottom: var(--space-24);
+}
+
+/* Brand Design row: its visual holds a type specimen whose longest line
+   ("Primary button text - Roboto, bold, 30px") needs ~541px to stay on one
+   line. The site gutter grows with viewport width (clamp .. 4vw ..), which
+   shrinks the standard 50% track below that on wide screens and re-wrapped
+   the line. A slightly wider visual track keeps it one line at every
+   two-column width without disturbing the other rows. */
+.case-split__row--brand {
+  grid-template-columns: 43% 52%;
+}
+
+/* Images never overflow their column */
+.case-split__copy img,
+.case-split__visual img {
+  max-width: 100%;
+  height: auto;
+}
+
+.case-split__row:last-child {
+  margin-bottom: 0;
+}
+
+.case-split__copy {
+  min-width: 0;   /* allow text to wrap instead of overflowing the track */
+}
+
+/* Right column visual — hidden until scrolled into view */
+.case-split__visual {
+  min-width: 0;
+  opacity: 0;
+  transition: opacity 500ms ease-in;
+  will-change: opacity;
+}
+
+.case-split__visual.is-visible {
+  opacity: 1;
+}
+
+/* If JS/IntersectionObserver is unavailable, never leave visuals hidden */
+.no-io .case-split__visual { opacity: 1; }
+
+/* ── Collapse to a single centered column ─────────────────── */
+/* Breakpoint sits above the width where the two-column visual track
+   would get too narrow — below this the type samples re-wrapped, so we
+   stay single-column (wide track) until two columns can hold one line. */
+@media (max-width: 1260px) {
+  .case-split {
+    max-width: 720px;   /* keep the lone column comfortably centered */
+  }
+
+  .case-split__row {
+    grid-template-columns: 1fr;   /* stack: copy, then its visual */
+    column-gap: 0;
+    row-gap: var(--space-8);
+    margin-bottom: var(--space-16);
+  }
+}
+
+/* Respect reduced-motion: show visuals with no fade */
+@media (prefers-reduced-motion: reduce) {
+  .case-split__visual {
+    opacity: 1;
+    transition: none;
+  }
 }

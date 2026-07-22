@@ -8,47 +8,49 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Poppins:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@600;700&family=DM+Sans:wght@400&family=Fragment+Mono:ital@0&family=Azeret+Mono:wght@200&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    body { background: #FFFFFD !important; color: #5D5E56; }
+    .logomark { position: fixed; left: 56px; top: 56px; z-index: 200; text-decoration: none; }
+    .logomark img { display: block; width: 61.6px; height: 61.6px; }
+    .site-nav { position: fixed; top: 45px; right: 67px; z-index: 200; display: flex; flex-direction: column; gap: 12.858771px; align-items: flex-end; }
+    .site-nav__item { position: relative; display: flex; align-items: center; gap: 11px; text-decoration: none; } .site-nav__item::before { content: ''; position: absolute; inset: -7px; } .site-nav:not(.site-nav--horizontal) .site-nav__item { gap: 14px; } .site-nav:not(.site-nav--horizontal) .site-nav__item:hover { gap: 19.95px; } .site-nav__square { width: 21.034px; height: 21.034px; border-radius: 4px; background: var(--sq-bg, #585851); flex-shrink: 0; transform-origin: center; transition: transform 200ms ease, background 200ms ease, filter 200ms ease; } .site-nav__item:hover { gap: 16.95px; } .site-nav__item:hover .site-nav__square { transition-delay: 55ms; transform: scale(0.6182); background: #44443E; filter: blur(4.45px); }
+    .site-nav__label { font-family: 'IBM Plex Mono', monospace; font-weight: 400; font-style: normal; font-size: 20px; line-height: 1; letter-spacing: 0; color: #585851; white-space: nowrap; opacity: 0; transform: translateX(8px); transition: opacity 180ms ease, transform 180ms ease; }
+    .site-nav__item:hover .site-nav__label { transition-delay: 55ms; opacity: 1; transform: translateX(0) translateY(-2.5px); } .site-nav > a:nth-child(2):hover .site-nav__label { transform: translateX(0) translateY(-4px); } .site-nav--horizontal > a:nth-child(2):hover .site-nav__label { transform: translateX(-50%) translateY(-2px); }
+  </style>
 </head>
 <body>
+<a href="index.html" class="home-square" aria-label="Home" style="position:fixed;top:45px;left:56px;width:44.86px;height:44.86px;border-radius:9px;background:#7B9C29;z-index:300;"></a>
 
-<nav class="nav">
-  <div class="nav__inner">
-    <a href="index.html" class="nav__logo" aria-label="Gabriel Glasser — home">
-      <img src="https://images.squarespace-cdn.com/content/v1/68a8cae0a773b240449eeee8/abe642db-b3e8-4230-834f-085ab4d540c6/Logo+white+on+black.png" alt="Gabriel Glasser" height="28" loading="eager" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'" />
-      <span class="nav__logo-text" style="display:none">Gabriel Glasser</span>
-    </a>
-    <ul class="nav__links">
-      <li><a href="work.html">Work</a></li>
-      <li><a href="about.html">About</a></li>
-    </ul>
-    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-  </div>
-</nav>
-<nav class="nav__mobile" aria-label="Mobile navigation" aria-hidden="true">
-  <a href="work.html">Work</a>
-  <a href="about.html">About</a>
+<nav class="site-nav" aria-label="Site navigation">
+  <a href="work.html" class="site-nav__item">
+    <span class="site-nav__label">Work</span><div class="site-nav__square"></div>
+  </a>
+  <a href="about.html" class="site-nav__item">
+    <span class="site-nav__label">About</span><div class="site-nav__square"></div>
+  </a>
+  <a href="mailto:gabrielgglasser@gmail.com" class="site-nav__item">
+    <span class="site-nav__label">Contact</span><div class="site-nav__square"></div>
+  </a>
 </nav>
 
 <main class="page">
   <header class="case-hero">
     <div class="container">
       <h1 class="case-hero__title fade-in">Spotify Odyssey</h1>
+      <p class="fade-in">A new feature concept for Spotify that makes music discovery feel like an intentional, curated journey — not a passive algorithm.</p>
       <div class="case-hero__meta fade-in">
         <div class="meta-item">
-          <div class="meta-item__label">Role</div>
-          <div class="meta-item__value">Product Designer</div>
+          <div class="meta-item__label">Tools</div>
+          <div class="meta-item__value">Figma, Claude</div>
         </div>
         <div class="meta-item">
           <div class="meta-item__label">Timeline</div>
           <div class="meta-item__value">10 weeks</div>
         </div>
         <div class="meta-item">
-          <div class="meta-item__label">Tools</div>
-          <div class="meta-item__value">Figma, Claude</div>
-        </div>
-        <div class="meta-item">
           <div class="meta-item__label">Prototype</div>
-          <div class="meta-item__value"><a href="#" target="_blank" rel="noopener">View in Figma ↗</a></div>
+          <div class="meta-item__value"><a href="#" target="_blank" rel="noopener">Prototype Link</a></div>
         </div>
       </div>
     </div>
@@ -58,7 +60,6 @@
     <div class="img-placeholder img-placeholder--tall fade-in">
       <span class="img-placeholder__icon">🖼</span>
       <span class="img-placeholder__label">Cover image</span>
-      <span class="img-placeholder__desc">spotify-cover.jpg — full-width hero shot</span>
     </div>
   </div>
 
@@ -68,116 +69,178 @@
       <!-- BACKGROUND -->
       <section class="case-section fade-in">
         <div class="case-section__label">Background</div>
-        <h2 class="case-section__heading">Music discovery as identity, not algorithm</h2>
-        <p>I started from personal frustration with Spotify's discovery experience. The platform serves casual listeners well — but leaves a gap for people who think of music discovery as something meaningful: an identity, a practice, a conversation.</p>
-        <p><strong>Problem statement:</strong> Dedicated music listeners need a way to discover new music on Spotify that feels intentional and context-driven — not like something that happened to them.</p>
-        <p><strong>Solution:</strong> A scheduled, AI-guided listening session built around a prompt the user writes, enriched with contextual artist information.</p>
+        <p>This project started as a personal frustration. I use Spotify daily, and I've never been satisfied with it's ability to introduce me to new music that I actually like. I've always felt there was a gap for people like me who want to explore a certain area of music with intention, and care about the context along the way. For people who think of music discovery as something meaningful — an identity, a practice, a conversation — Spotify offers very little.</p>
+        <p>The brief asked me to add a feature to an existing product. I chose this problem because it felt charged for me, and because I suspected others shared it.</p>
+
+        <h3 class="case-section__subheading">The Problem</h3>
+        <p>Dedicated music listeners need a way to discover new music on Spotify that feels intentional and context-driven — not like something that happened to them while they weren't paying attention.</p>
+
+        <h3 class="case-section__subheading">The Solution</h3>
+        <p>Odyssey — a new Spotify feature that delivers scheduled, AI-guided listening sessions built around a prompt the user writes. Each session pairs unfamiliar songs with contextual information about the artist, the music, and why it connects to what the user already loves. Discovery becomes a thing you do, not a thing that's done to you.</p>
       </section>
 
       <!-- RESEARCH -->
       <section class="case-section fade-in">
         <div class="case-section__label">Research</div>
-        <h2 class="case-section__heading">User interviews (5 participants)</h2>
-        <p>I interviewed participants with varying levels of music engagement. The key finding: users wanted intentional seeking behavior, not passive algorithm delivery.</p>
-        <p>A secondary pattern: participants regularly sought external context — Wikipedia, YouTube, music journalism — to understand the artists and records they were discovering. They were doing the work Spotify could be doing for them.</p>
 
-        <div class="img-placeholder mt-8">
+        <div class="img-placeholder fade-in">
           <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">Research artifacts</span>
-          <span class="img-placeholder__desc">spotify-research.jpg — interview notes, insight synthesis</span>
+          <span class="img-placeholder__label">View fullsize</span>
         </div>
-      </section>
 
-      <!-- PERSONA -->
-      <section class="case-section fade-in">
-        <div class="case-section__label">Persona</div>
-        <h2 class="case-section__heading">Designing for Ricardo</h2>
+        <h3 class="case-section__subheading">User Interviews</h3>
+        <p>I interviewed 5 music listeners with varying levels of engagement — from casual streamers to musicians who treat discovery as a daily practice. My goal was to understand how people currently find new music, what's working, and where Spotify is falling short.</p>
+        <p>The clearest pattern that emerged was around intentionality. Most participants didn't want music served to them passively — they wanted to seek it out, on their own terms. They went down artist rabbit holes, listened to albums front to back, looked up interviews, and read about producers and influences. The act of discovering music was part of the value. Spotify's algorithms and focus on playlists doesn't satisfy that.</p>
+        <p>The other consistent thread was context. Several participants said they regularly went outside Spotify — to Wikipedia, YouTube interviews and music journalism — to learn about music they'd just discovered. That information made the music mean more, and Spotify provided almost none of that.</p>
+
+        <h3 class="case-section__subheading">Insights</h3>
+        <div class="img-placeholder fade-in">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">Insights</span>
+        </div>
+        <p>These two insights pointed in the same direction: the feature needed to make discovery feel like something the user was actively doing, with a real sense of purpose and information behind it.</p>
+
+        <h3 class="case-section__subheading">Personas</h3>
+        <p>Ricardo is a 32-year-old musician for whom discovery isn't just a preference — it's central to his creative identity. He represents the user this feature is most directly designed for: someone for whom Spotify's current offering is a genuine source of frustration, and for whom getting discovery right would be genuinely meaningful.</p>
+
         <div class="persona-grid">
           <div class="persona-card">
             <div class="persona-card__name">Ricardo</div>
-            <div class="persona-card__role">Musician, 32 — primary target</div>
-            <p>Discovery is central to his creative identity. He treats finding new music like research — intentional, curious, contextual. Spotify's algorithmic suggestions feel accidental, not earned.</p>
+            <div class="img-placeholder fade-in">
+              <span class="img-placeholder__icon">🖼</span>
+              <span class="img-placeholder__label">Persona</span>
+            </div>
           </div>
+        </div>
+
+        <h3 class="case-section__subheading">Project Goals</h3>
+        <div class="img-placeholder fade-in">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">Project Goals</span>
         </div>
       </section>
 
       <!-- IDEATION -->
       <section class="case-section fade-in">
         <div class="case-section__label">Ideation</div>
-        <h2 class="case-section__heading">The 80/20 design constraint</h2>
-        <p>Working within an existing product means working within an existing design language. I set a deliberate constraint: <strong>80% Spotify native design, 20% new elements.</strong> This would make Odyssey feel native rather than bolted on — and force every new element to earn its place.</p>
 
-        <h3 class="case-section__subheading">The core definition question</h3>
-        <p>Before designing anything, I had to answer: is this a playlist, a live radio show, or something else entirely?</p>
-        <p>The answer: a <em>scheduled, prompt-driven journey</em> — distinct from passive playlists and distinct from live radio. The user writes a prompt, Odyssey builds a session around it, and the session happens at a time they choose.</p>
-
-        <div class="img-placeholder mt-8">
+        <h3 class="case-section__subheading">The Problem Statement</h3>
+        <div class="img-placeholder fade-in">
           <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">Ideation artifacts</span>
-          <span class="img-placeholder__desc">spotify-ideation.jpg — HMW questions, concept sketches, feature mapping</span>
+          <span class="img-placeholder__label">The Problem Statement</span>
+        </div>
+
+        <h3 class="case-section__subheading">"How might we" Questions</h3>
+        <div class="img-placeholder fade-in">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">"How might we" Questions</span>
+        </div>
+
+        <h3 class="case-section__subheading">Design strategy</h3>
+        <p>Because Odyssey lives inside an existing product with an established design language, the feature needed to feel native — not bolted on. My working principle throughout the entire design process was that 80% of every screen should feel like Spotify, and 20% should feel like something new. I started by cloning existing Spotify screens and building outward from them: matching type scale, spacing, and interaction patterns that users already knew.</p>
+        <p>From that foundation, I asked: what's the one thing on this screen I can change to make it feel like Odyssey?</p>
+        <p>This constraint made the design stronger. It forced specificity — each departure from Spotify's conventions had to be intentional and earn its place.</p>
+
+        <h3 class="case-section__subheading">Defining the Solution</h3>
+        <h3 class="case-section__subheading">The Feature</h3>
+        <div class="img-placeholder fade-in">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">The Feature</span>
+        </div>
+        <p>Getting to this definition took longer than expected. Half-way through the mid-fidelity phase, a combination of testing feedback and the discovery that Spotify had launched a similar AI playlist beta feature made me question whether the concept had enough differentiation.</p>
+        <p>The question my mentor pushed me on was one I hadn't answered clearly enough:</p>
+        <blockquote>is this a playlist, a live radio show, or something else entirely?</blockquote>
+        <p>Answering that question changed the design. A playlist is passive — a list of songs you can play whenever. A radio show is live and linear, but you don't create it. Odyssey needed to be something new: a scheduled, prompt-driven journey that the user builds and influences over time, with each session feeling like a chapter.</p>
+        <p>That distinction had real design implications — it meant sessions needed to feel distinct from each other, that there should be a sense of narrative progression, and that feedback needed to connect visibly to what came next. Once that was clear, the high-fidelity direction became much easier to execute.</p>
+
+        <h3 class="case-section__subheading">User Flows</h3>
+        <div class="img-placeholder fade-in">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">User Flows</span>
+        </div>
+
+        <h3 class="case-section__subheading">Low and Mid-fidelity</h3>
+        <h3 class="case-section__subheading">Wire-framing, Low and Mid-fidelity</h3>
+        <div class="img-placeholder img-placeholder--tall fade-in">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">Wire-framing, Low and Mid-fidelity</span>
+        </div>
+        <p>The lo-fi to mid-fi progression was where the structural logic of the feature got worked out. The screens that required the most iteration were the session setup flow and the session recap screen — both of which were tested at lo-fi before moving forward.</p>
+
+        <h3 class="case-section__subheading">Brand Design</h3>
+        <p>Odyssey needed its own visual identity within Spotify's existing design system. Spotify's palette is predominantly black, white text and their signature green. For Odyssey, I introduced a gold to signal that this was a distinct mode within the app. The goal was to feel premium and immersive — like the app had shifted into a different register.</p>
+        <div class="img-placeholder img-placeholder--tall fade-in">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">Brand Design</span>
+        </div>
+        <p>Odyssey Gold evokes exploration, sincerity and excitement. It's a welcome natural-feeling brightness among Spotify's otherwise black and unnatural green.</p>
+        <div class="img-placeholder fade-in">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">Odyssey Gold</span>
+        </div>
+
+        <h3 class="case-section__subheading">High Fidelity Wireframing</h3>
+        <div class="img-placeholder img-placeholder--tall fade-in">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">High Fidelity Wireframing</span>
+        </div>
+        <div class="img-placeholder img-placeholder--tall fade-in">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">High Fidelity Wireframing</span>
+        </div>
+        <div class="img-placeholder img-placeholder--tall fade-in">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">High Fidelity Wireframing</span>
+        </div>
+        <div class="img-placeholder img-placeholder--tall fade-in">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">High Fidelity Wireframing</span>
+        </div>
+        <div class="img-placeholder img-placeholder--tall fade-in">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">High Fidelity Wireframing</span>
+        </div>
+        <div class="img-placeholder img-placeholder--tall fade-in">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">High Fidelity Wireframing</span>
+        </div>
+
+        <h3 class="case-section__subheading">UI Component Library</h3>
+        <div class="img-placeholder img-placeholder--tall fade-in">
+          <span class="img-placeholder__icon">🖼</span>
+          <span class="img-placeholder__label">UI Component Library</span>
         </div>
       </section>
 
-      <!-- BRAND -->
+      <!-- PROTOTYPING & TESTING -->
       <section class="case-section fade-in">
-        <div class="case-section__label">Brand Identity</div>
-        <h2 class="case-section__heading">Odyssey Gold</h2>
-        <p>I introduced a single new color — Odyssey Gold — to signal distinction within Spotify's black and green palette. The color was chosen to evoke exploration, sincerity, and excitement. It appears sparingly: enough to mark Odyssey as something special, not enough to break Spotify's visual grammar.</p>
+        <div class="case-section__label">Prototyping &amp; Usability Testing</div>
+        <p>I tested across two rounds — lo-fidelity and high-fidelity — with 5 participants each. The two task flows were:</p>
+        <p>1) Set up a new Odyssey</p>
+        <p>2) Enjoy a listening session and give feedback on a song.</p>
 
-        <div class="img-placeholder mt-8">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">Brand identity</span>
-          <span class="img-placeholder__desc">spotify-brand.jpg — Odyssey Gold, typography, iconography within Spotify system</span>
-        </div>
+        <h3 class="case-section__subheading">Iterations made</h3>
+        <p>One participant said he wouldn't use scheduled sessions at all — he'd rather get all the songs in a playlist now. This made me question the scheduled format for a moment, but when I looked at what the other four participants had said, the picture was clearer: the scheduled format was exactly what differentiated Odyssey from a playlist.</p>
+        <p>The user who didn't want it wasn't the target user. Designing for him would have meant designing away from the core value of the feature. I kept the scheduled sessions.</p>
       </section>
 
-      <!-- TESTING -->
+      <!-- FINAL DESIGN -->
       <section class="case-section fade-in">
-        <div class="case-section__label">Testing</div>
-        <h2 class="case-section__heading">Two rounds, 5 participants each</h2>
-        <p>Task flows tested: setting up a new Odyssey session, and enjoying a session with feedback controls.</p>
-
-        <div class="test-grid">
-          <div class="test-card test-card--pass">
-            <div class="test-card__label">What worked</div>
-            <ul>
-              <li>Prompt-based setup felt natural and engaging</li>
-              <li>Contextual artist info well-received</li>
-              <li>Visual integration into Spotify felt native</li>
-            </ul>
-          </div>
-          <div class="test-card test-card--fail">
-            <div class="test-card__label">Iterated on</div>
-            <ul>
-              <li>One participant preferred immediate playlists over the scheduled format — retained scheduled format, as it's definitional to Odyssey</li>
-              <li>Session timing UI needed clarification</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="img-placeholder mt-8 img-placeholder--tall">
+        <div class="case-section__label">Final Design</div>
+        <p>The final prototype covers the full Odyssey experience: discovering the feature on the Spotify home screen, writing a prompt and setting up a new Odyssey, receiving a notification for a listening session, playing through a session with live song context, giving feedback, and viewing the session summary.</p>
+        <div class="img-placeholder img-placeholder--tall fade-in">
           <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">High-fidelity screens</span>
-          <span class="img-placeholder__desc">spotify-hifi.jpg — Odyssey setup flow, session player, artist context panels</span>
+          <span class="img-placeholder__label">Final Design — Prototype Video</span>
         </div>
       </section>
 
-      <!-- LEARNINGS -->
+      <!-- KEY LEARNINGS -->
       <section class="case-section fade-in">
         <div class="case-section__label">Key Learnings</div>
-        <h2 class="case-section__heading">Four things this project taught me</h2>
-        <ul class="feature-list">
-          <li>Precise feature definition before high-fidelity work avoids expensive rework — "what kind of thing is this?" is a design question</li>
-          <li>Designing within constraints (the 80/20 rule) increases productivity and coherence, not just compliance</li>
-          <li>Creating engagement while encouraging users to <em>wait</em> is a genuinely hard UX problem worth more exploration</li>
-          <li>3D rendering in Figma is difficult — some visual ideas require prototyping in dedicated tools</li>
-        </ul>
-
-        <div class="mt-8">
-          <a href="#" class="btn btn--primary" target="_blank" rel="noopener">
-            View Prototype <span class="btn__icon" aria-hidden="true">↗</span>
-          </a>
-        </div>
+        <p>The most important lesson from this project was about the cost of not defining a feature precisely enough before entering high fidelity. Mid-way through the project, I hit a wall: testing feedback raised doubts, and the discovery that Spotify had launched a similar beta feature made me question whether what I was building was differentiated enough. The instinct in that moment was to push forward and figure it out in the design. The better call — which I eventually made — was to stop and answer a set of foundational questions first. Is this a playlist? A radio show? Something else? The answers had design implications I needed to understand before they became hard to change.</p>
+        <p>I also learned how to work productively within constraints. Designing inside Spotify's existing design system could have felt limiting. Instead, having the 80/20 rule as a working principle made defining Odyssey feel more clear — every screen started from a stable foundation, and every departure from that foundation had to justify itself. That discipline made the feature feel coherent.</p>
+        <p>What I found most interesting about this project was the challenge of creating something that went against the grain of most consumer apps, in that it asked a person to wait. The fun challenge was to create an experience that slowed a person down, while simultaneously keeping them engaged.</p>
+        <p>Where the project fell most short was in the visual execution of the player experience. The concept deserved a more robust, interactive 3D rendering to fully convey the intended immersive concept of the "Odyssey path". Figma just couldn't properly represent it.</p>
       </section>
 
     </div>
@@ -202,5 +265,10 @@
 </main>
 
 <script src="script.js"></script>
+
+
+<script src="nav-scroll.js"></script>
+<script src="nav-contrast.js"></script>
+<script src="cursor.js"></script>
 </body>
 </html>
