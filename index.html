@@ -1073,7 +1073,7 @@
           cy += Math.max(0, kb + 16 - startTop);
           var cx = W / 2;
           // Phone-to-text gap (23% tighter than before).
-          var gap = gap0 * S;
+          var gap = gap0 * S * 0.56;   // 44% tighter
           var textLeft = cx + phW0 / 2 + gap;
           textHost.style.top = cy + 'px';
           textHost.style.left = textLeft + 'px';
