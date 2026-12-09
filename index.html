@@ -86,7 +86,7 @@
       --desc-weight: 300;
       --desc-w: 530px;
       --desc-lh: 147%;
-      --desc-blur: 0.5px;
+      --desc-blur: 0.33px;
       --desc-gap: 12px;
       --hero-dy: -6.8;        /* % of the first screen's height, from centre */
       /* White arrow cursor (cursor.js reads this live). Its square hover
@@ -168,7 +168,7 @@
        Desktop keeps the tuned look. */
     @media (max-width: 767px) {
       :root { --name-blur: 0px; --desc-blur: 0px; }
-      html .hero__desc { font-weight: 500; }   /* html: outranks the base rule further down */
+      html .hero__desc, html .wk-stack__item p { font-weight: 500; }   /* html: outranks the base rules further down */
       html .about__heading, html .wk__kicker { filter: none; }
     }
     /* Touch screens: no smoke, so no switch for the smoke sliders either. */
@@ -688,10 +688,13 @@
       text-decoration: none; will-change: opacity, filter, transform;
     }
     .wk-copy img { display: block; width: auto; margin-bottom: 18px; }
+    /* Same type as the line beside the name (size, line spacing, colour,
+       blur, smoothing), but at weight 500. */
     .wk-copy p {
       font-family: 'Darker Grotesque', sans-serif;
-      font-weight: calc(var(--desc-weight) + 200);
-      font-size: var(--desc-size); line-height: 130%; color: #6E6F68;
+      font-weight: calc(var(--desc-weight) + 200);   /* 500 */
+      font-size: var(--desc-size); line-height: var(--desc-lh); color: #5D5E56;
+      filter: blur(var(--desc-blur));
       -webkit-font-smoothing: auto;
     }
     .wk-stack { display: none; }
@@ -706,8 +709,9 @@
       .wk-stack__item video { width: 196px; height: auto; }
       .wk-stack__item img { height: 56px; width: auto; }
       .wk-stack__item p {
-        font-family: 'Darker Grotesque', sans-serif; font-weight: calc(var(--desc-weight) + 200);
-        font-size: 26px; line-height: 130%; color: #6E6F68;
+        font-family: 'Darker Grotesque', sans-serif; font-weight: calc(var(--desc-weight) + 200);   /* 500 */
+        font-size: 26px; line-height: var(--desc-lh); color: #5D5E56;
+        filter: blur(var(--desc-blur)); -webkit-font-smoothing: auto;
         margin-top: -6px;   /* 6px closer to the logo than the 18px stack gap */
       }
       /* Footer: stays on the right, allowed to wrap, clear of the corner toggle. */
