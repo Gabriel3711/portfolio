@@ -523,7 +523,7 @@
     .about__heading {
       font-family: 'Darker Grotesque', sans-serif;
       font-size: calc(var(--name-size) * 0.9);
-      font-weight: var(--name-weight);   /* same as the name (700) */
+      font-weight: calc(var(--name-weight) - 100);   /* 600 */
       color: #5D5E56;
       letter-spacing: 0;
       line-height: 100%;
@@ -673,7 +673,7 @@
       /* Right edge on the right edge of the rightmost menu square, 67px in
          from the screen edge ("k" has no space after its ink). */
       padding: 0 var(--nav-right) 0 clamp(24px, 4vw, 4rem); text-align: right;
-      font-family: 'Darker Grotesque', sans-serif; font-weight: var(--name-weight);
+      font-family: 'Darker Grotesque', sans-serif; font-weight: calc(var(--name-weight) - 100);   /* 600 */
       font-size: calc(var(--name-size) * 0.9); line-height: 100%; color: #5D5E56;
       filter: blur(0.4px);
     }
