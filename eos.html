@@ -4,29 +4,241 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eos Case Study — Gabriel Glasser</title>
+  <meta name="description" content="Making the revolutionary approachable: flight search, booking and check-in for a fictional airline. A product design case study by Gabriel Glasser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Eos Case Study — Gabriel Glasser" />
+  <meta property="og:description" content="Making the revolutionary approachable: flight search, booking and check-in for a fictional airline. A product design case study by Gabriel Glasser." />
+  <meta property="og:image" content="https://gabriel3711.github.io/portfolio/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Poppins:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@600;700&family=DM+Sans:wght@400&family=Fragment+Mono:ital@0&family=Azeret+Mono:wght@200&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=11" />
+  <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700&family=Crimson+Pro:wght@200;400&family=Fragment+Mono:ital@0&family=Azeret+Mono:wght@200&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet" />
   <style>
     body { background: #FFFFFD !important; color: #5D5E56; }
     .logomark { position: fixed; left: 56px; top: 56px; z-index: 200; text-decoration: none; }
     .logomark img { display: block; width: 61.6px; height: 61.6px; }
     .site-nav { position: fixed; top: 45px; right: 67px; z-index: 200; display: flex; flex-direction: column; gap: 12.858771px; align-items: flex-end; }
-    .site-nav__item { position: relative; display: flex; align-items: center; gap: 11px; text-decoration: none; } .site-nav__item::before { content: ''; position: absolute; inset: -7px; } .site-nav:not(.site-nav--horizontal) .site-nav__item { gap: 14px; } .site-nav:not(.site-nav--horizontal) .site-nav__item:hover { gap: 19.95px; } .site-nav__square { width: 21.034px; height: 21.034px; border-radius: 4px; background: var(--sq-bg, #585851); flex-shrink: 0; transform-origin: center; transition: transform 200ms ease, background 200ms ease, filter 200ms ease; } .site-nav__item:hover { gap: 16.95px; } .site-nav__item:hover .site-nav__square { transition-delay: 55ms; transform: scale(0.6182); background: #44443E; filter: blur(4.45px); }
-    .site-nav__label { font-family: 'IBM Plex Mono', monospace; font-weight: 400; font-style: normal; font-size: 20px; line-height: 1; letter-spacing: 0; color: #585851; white-space: nowrap; opacity: 0; transform: translateX(8px); transition: opacity 180ms ease, transform 180ms ease; }
-    .site-nav__item:hover .site-nav__label { transition-delay: 55ms; opacity: 1; transform: translateX(0) translateY(-2.5px); } .site-nav > a:nth-child(2):hover .site-nav__label { transform: translateX(0) translateY(-4px); } .site-nav--horizontal > a:nth-child(2):hover .site-nav__label { transform: translateX(-50%) translateY(-2px); }
+    .site-nav__item { position: relative; display: flex; align-items: center; gap: 11px; text-decoration: none; } .site-nav__item::before { content: ''; position: absolute; inset: -7px; } .site-nav:not(.site-nav--horizontal) .site-nav__item { gap: 14px; } /* The vertical nav's hover spacing used to open the flex `gap` from 14px to
+       19.95px. It can't live there any more: nav-scroll.js writes an inline
+       `transition: transform ...` onto every item for its collapse animation,
+       and an inline style outranks any rule here — so a gap transition declared
+       in this block would never run, and the 5.95px would snap instantly while
+       the label faded around it. The same 5.95px is folded into the label's own
+       transform below, where it shares that element's timing. */ .site-nav__square { width: 21.034px; height: 21.034px; border-radius: 4px; background: var(--sq-bg, #585851); flex-shrink: 0; transform-origin: center; transition: transform 200ms ease, background 200ms ease, filter 200ms ease; } .site-nav__item:hover { gap: 16.95px; } .site-nav__item:hover .site-nav__square { transition-delay: 55ms; transform: scale(0.6182); background: var(--sq-bg-hover, #44443E); filter: blur(4.45px); }
+    .site-nav__label { font-family: 'Azeret Mono', monospace; font-weight: 200; font-style: normal; font-size: 26px; line-height: 1; letter-spacing: 0; color: var(--label-color, #585851); white-space: nowrap; opacity: 0; transform: translateX(14.35px) translateY(17.57px); transition: opacity 130ms cubic-bezier(.4,0,.2,1), transform 279ms cubic-bezier(.34,1.56,.64,1); }
+    .site-nav__item:hover .site-nav__label { transition-delay: 30ms; opacity: 1; transform: translateX(-7.95px) translateY(-2.5px); } .site-nav > a:nth-child(2):hover .site-nav__label { transform: translateX(-7.95px) translateY(-2px); } .site-nav--horizontal > a:nth-child(2):hover .site-nav__label { transform: translateX(-50%) translateY(-2px); }
+    /* Horizontal mode gets the same entrance as vertical: in from the lower
+       right, 30px along a 42° diagonal. Only the RESTING transform is set here
+       — the settled position stays whatever styles.css says it is, so the
+       label still lands centred under its square. The travel vector (22.3px
+       across, 20.07px down) is therefore expressed as an offset FROM that
+       landing point, and the -50% centring has to survive it, which is what
+       the calc() is for. Duration, curve, overshoot and delay all come from
+       the shared rules above; nothing about the motion is restated. */
+    .site-nav--horizontal .site-nav__label { transform: translateX(calc(-50% + 22.3px)) translateY(18.07px); }
+
+    /* --- Shared with the Orthini case study template: typography + column
+       layout rules (formatting standard across all case studies). --- */
+    /* Double the gap between the left copy column and the right visual
+       column on wide-desktop, matching styles.css's own two-column
+       breakpoint at 1260px (below which it collapses to one column). */
+    @media (min-width: 1261px) {
+      .case-split__row {
+        grid-template-columns: 42.632% 47.368%;
+        column-gap: 10%;
+      }
+      .case-split__row--brand {
+        grid-template-columns: 40.737% 49.263%;
+      }
+    }
+
+    /* .case-hero and .case-body each carry their own --site-gutter padding,
+       but the .container/.container--narrow elements inside them ALSO carry
+       that gutter — doubling the left/right inset and misaligning content
+       against the Orthini template (which zeroes this out the same way). */
+    .case-hero,
+    .case-body {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    /* The space below the meta row and the hero's bottom rule is this padding
+       and nothing else — the hero has no fixed height, so this padding IS the
+       hero's bottom growth: raising it makes the block taller and pushes the
+       rule (and the dot lattice that fills the block) down with it, which is
+       the only way to open room under the meta row.
+       styles.css's default here is --space-12 (48px). */
+    .case-hero { padding-bottom: 39px; }
+
+    /* Hero typography — matches the Orthini template's title/meta styling
+       (this page has no hero screenshot/tagline, so only the type rules
+       carry over, not Orthini's bespoke two-column flex layout). */
+    /* Section headers and subheaders on this page only (base template is 48px
+       and 700 respectively). */
+    .case-section__label { font-size: 46px; }
+
+    /* The four captions beside the Brand Design images. They used to run in DM
+       Sans 22.4px/500 at a flat 100% line-height — a spec of their own. They now
+       take the page's body type verbatim (Crimson Pro 21/400/134%), so a caption
+       and a paragraph read as the same voice. Only the TYPE lives here; each
+       caption keeps its own inline position/width, since those differ per image. */
+    .brand-annotation {
+      font-family: 'Crimson Pro', serif;
+      font-size: 21px;
+      font-weight: 400;
+      line-height: 134%;
+      letter-spacing: 0;
+      color: #5D5E56;
+    }
+    .case-section__subheading { font-size: 34px; font-weight: 600; }
+
+    /* Background/Research/Problem/Solution block. These once carried their own
+       tightened value; they now just match the page-wide values set below, and
+       stay written out only because this selector is more specific than that
+       one and would otherwise win with a stale number. */
+    .intro-grid .case-section__label { padding-bottom: 22.06px; }  /* 30px less 13.5%, then 15% */
+    .intro-grid .case-section__subheading { padding-bottom: 39px; }
+
+    /* Body copy on this page only — Crimson Pro 400 / 21px / 134% / 0 tracking. */
+    .case-section p {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 400;
+      font-style: normal;
+      font-size: 21px;
+      line-height: 134%;
+      letter-spacing: 0;
+    }
+
+    .case-hero__title {
+      font-weight: 700;
+      font-size: 115px;
+      color: #2A437E;
+      margin-top: -8px;
+      margin-bottom: 0;
+      /* The title's box already starts on exactly the same x as "Role". What
+         doesn't line up is the ink: a glyph's left side bearing scales with its
+         size, so the E at 115px/700 sits 6.13px inside its box while the R at
+         23px/700 sits only 1.29px inside. Pulling the box left by the 4.84px
+         difference puts the two letterforms on one edge, which is the edge the
+         eye actually reads. Re-measure whenever EITHER the title or the meta
+         label changes size or weight — both bearings move. */
+      margin-left: -4.84px;
+      white-space: nowrap;
+    }
+    .case-hero__meta {
+      display: grid;
+      grid-template-columns: repeat(3, max-content);
+      justify-content: start;  /* one tight row (64px between items), left-aligned with the title, matching Odyssey */
+      column-gap: 64px;
+      row-gap: 0;
+      max-width: none;
+      /* The hero is flow-sized, so this margin is also what makes the block
+         taller — growing it pushes the bottom rule and the lattice down on its
+         own; the 39px padding underneath is untouched. */
+      margin-top: 58.5px;
+    }
+    /* Label and value sit on one line. `baseline` rather than `center` because
+       the two are different faces at different sizes — centring their boxes
+       would leave the two runs of text visibly off each other, while their
+       baselines are the line they actually share. */
+    .case-hero__meta .meta-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .case-hero__meta .meta-item__label {
+      font-family: 'Darker Grotesque', sans-serif;
+      font-weight: 700;
+      font-style: normal;
+      font-size: 23px;
+      line-height: 100%;
+      letter-spacing: 0;
+      margin-bottom: 0;
+      white-space: nowrap;
+      text-align: center;
+    }
+    /* Values carry the body copy's type, not the label's — same face, weight,
+       size, leading and tracking as `.case-section p` above. Kept as its own
+       declaration rather than pointing at that rule, because the two aren't
+       the same thing: if the body face changes for reading reasons, whether
+       the hero meta follows is a judgement call, not an automatic one. */
+    .case-hero__meta .meta-item__value {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 400;
+      font-style: normal;
+      font-size: 22px;
+      line-height: 134%;
+      letter-spacing: 0;
+      margin-top: 0;   /* the pair is a row now, not a stack */
+      white-space: nowrap;
+    }
+
+    /* Every section header and subheader clears 39px before whatever follows.
+       The base stylesheet spends that space two different ways — a label puts
+       37.17px into its own padding-bottom, a subheading puts 5px there and
+       leans on the next element's .mt-8 (32px) for the rest — so the gap was
+       never one number you could set. Both are normalised here: the heading
+       owns the whole 39px, and anything directly after it has its top margin
+       zeroed so nothing stacks on top. (.mt-8 loses on specificity; the two
+       inline margins that would still win are edited out in the markup.) */
+    .case-section__label,
+    .case-section__subheading {
+      padding-bottom: 39px;
+      margin-bottom: 0;
+    }
+    /* Section headers sit closer to their content than subheaders: 30px. */
+    .case-section__label { padding-bottom: 22.06px; }  /* 30px less 13.5%, then 15% */
+    .case-section__label + *,
+    .case-section__subheading + *,
+    .case-section__label + * > *,
+    .case-section__subheading + * > * {
+      margin-top: 0;
+    }
+
+    /* Expand affordance — aspect_ratio icon in the upper-right of every
+       expandable lightbox trigger. Ported from the Orthini template so the
+       User Flows image gets the identical lightbox treatment. */
+    .lightbox-frame { position: relative; display: block; }
+    .lightbox-badge { position: absolute; top: -33.2646px; right: 12px; width: 21.2646px; height: 21.2646px; color: #CDCDB7; pointer-events: none; z-index: 2; }
+    .lightbox-badge svg { display: block; width: 21.2646px; height: 21.2646px; }
+
+    /* Divider rules are drawn by divider-grid.js as a row of matrix squares.
+       The original hairlines are kept in the box model (so nothing shifts) but
+       made transparent. Keeping this here rather than in divider-grid.js means
+       a failure to load the script leaves the plain rules visible instead of
+       leaving the page with no dividers at all. */
+    .case-hero { border-bottom-color: transparent; }
+
+    /* hero-grid.js parks its canvas in the hero's own coordinate space, so the
+       torn lattice scrolls with the hero instead of needing a scroll listener.
+       The container is lifted above it — z-index alone is enough, the canvas
+       has no background and the dots are meant to read behind the type. */
+    .case-hero { position: relative; }
+    .case-hero > .container { position: relative; z-index: 1; }
+    .case-section + .case-section { border-top-color: transparent; }
+    .footer { border-top-color: transparent; }
   </style>
 </head>
 <body>
-<a href="index.html" class="home-square" aria-label="Home" style="position:fixed;top:45px;left:56px;width:44.86px;height:44.86px;border-radius:9px;background:#7B9C29;z-index:300;"></a>
-
+<!-- Brand logo. Sized off the nav, not off itself: its top edge is the top edge
+     of the first nav square and its bottom edge is the bottom edge of the last
+     one, which makes its height 146.219 - 47.484 = 98.734px. The 47.484 is not
+     the nav's own 45px top — in the vertical stack each item is as tall as its
+     26px label line box and the 21.034px square is centred in it, so every square
+     sits (26 - 21.034) / 2 = 2.484px lower than the item holding it.
+     Width follows from the file's native 198:207 aspect; setting both edges and
+     letting the width fall out is what keeps the glyph from squashing. -->
 <nav class="site-nav" aria-label="Site navigation">
-  <a href="work.html" class="site-nav__item">
+  <a href="index.html#work" class="site-nav__item">
     <span class="site-nav__label">Work</span><div class="site-nav__square"></div>
   </a>
-  <a href="about.html" class="site-nav__item">
+  <a href="index.html#about" class="site-nav__item">
     <span class="site-nav__label">About</span><div class="site-nav__square"></div>
   </a>
   <a href="mailto:gabrielgglasser@gmail.com" class="site-nav__item">
@@ -36,254 +248,213 @@
 
 <main class="page">
   <header class="case-hero">
-    <div class="container">
-      <h1 class="case-hero__title fade-in">Eos</h1>
-      <div class="case-hero__meta fade-in">
-        <div class="meta-item">
-          <div class="meta-item__label">Role</div>
-          <div class="meta-item__value">Product Designer</div>
+    <div class="container container--narrow">
+      <!-- Title/tagline and the meta row share one shrink-to-fit wrapper, so
+           both start on the same left edge. margin-left:-10% is the same pull
+           the .intro-grid copy column uses, so that edge IS the body copy's
+           edge and stays on it as the viewport resizes. -->
+      <div style="width:120%; max-width:none; margin-left:-10%; margin-right:0;">
+        <div>
+          <div style="display:flex; flex-direction:column; align-items:flex-start; gap:0;">
+            <h1 class="case-hero__title case-hero__title--logo fade-in" style="line-height:0; margin:0 0 14px;"><img src="images/EosLogoBlue.png" alt="Eos" style="display:block; width:152.6px; max-width:100%; height:auto;"></h1>
+            <p class="fade-in" style="font-family:'Crimson Pro', serif; font-size:36px; font-weight:200; line-height:134%; letter-spacing:0; color:var(--case-text); margin:0; margin-top:-4px; white-space:nowrap;">Making the revolutionary approachable.</p>
+          </div>
         </div>
-        <div class="meta-item">
-          <div class="meta-item__label">Timeline</div>
-          <div class="meta-item__value">8 weeks</div>
-        </div>
-        <div class="meta-item">
-          <div class="meta-item__label">Tools</div>
-          <div class="meta-item__value">Figma</div>
-        </div>
-        <div class="meta-item">
-          <div class="meta-item__label">Prototype</div>
-          <div class="meta-item__value">
-            <a href="https://www.figma.com/proto/Mxc5escNPJ472jgJ9Ghouj/Eos---high-fidelity-wireframes?node-id=349-4951&t=Pz1odfTCL5nGKo0v-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A434" target="_blank" rel="noopener">View in Figma ↗</a>
+        <div class="case-hero__meta fade-in">
+          <div class="meta-item">
+            <div class="meta-item__label" style="text-align:left;">Role</div>
+            <div class="meta-item__value">Product Designer</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-item__label">Timeline</div>
+            <div class="meta-item__value">8 weeks</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-item__label">Tools</div>
+            <div class="meta-item__value">Figma</div>
           </div>
         </div>
       </div>
     </div>
   </header>
 
-  <div class="container">
-    <div class="img-placeholder img-placeholder--tall fade-in">
-      <span class="img-placeholder__icon">🖼</span>
-      <span class="img-placeholder__label">Cover image</span>
-      <span class="img-placeholder__desc">eos-cover.jpg — full-width hero shot</span>
-    </div>
-  </div>
-
   <div class="case-body">
     <div class="container container--narrow">
 
-      <!-- BACKGROUND -->
+      <!-- BACKGROUND + RESEARCH (side by side) -->
       <section class="case-section fade-in">
-        <div class="case-section__label">Background</div>
-        <p>Eos is a fictional airline whose aircraft reach sub-orbital altitudes, making intercontinental travel dramatically faster — San Francisco to Singapore in 6 hours. The project brief called for a mobile-first, responsive web design covering flight search, booking, and online check-in.</p>
-        <p>What made this interesting was the tension at the center of it: the product is genuinely unlike anything travelers have experienced, but the task of booking a flight is something they've done dozens of times. Those two things needed to coexist without one undermining the other.</p>
-
-        <h3 class="case-section__subheading">The problem</h3>
-        <p>Business travelers need a booking experience that works the way they expect — while also communicating what makes Eos worth choosing over a conventional flight.</p>
-
-        <h3 class="case-section__subheading">The solution</h3>
-        <p>A streamlined booking and check-in flow built around users' existing mental models, with Eos' story told through the landing page and visual design rather than the checkout process.</p>
-      </section>
-
-      <!-- RESEARCH -->
-      <section class="case-section fade-in">
-        <div class="case-section__label">Research</div>
-
-        <div class="img-placeholder mt-8">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">Research artifacts</span>
-        </div>
-
-        <h3 class="case-section__subheading">User Interviews</h3>
-        <p>I interviewed 5 frequent and business travelers. My assumption going in was that anxiety around a new kind of aircraft would be the central concern to design around. That turned out to be wrong.</p>
-        <blockquote>"If the airline is operational, they must have passed a rigorous vetting process by the FAA. I trust it."</blockquote>
-        <blockquote>"Europe or Asia in under 2 hours? That feels amazing and futuristic."</blockquote>
-        <p>Participants were largely excited, not skeptical. They assumed FAA approval meant the aircraft was safe, and they didn't need to be sold on that idea. What they did bring up, unprompted, were frustrations they'd carried from booking with conventional airlines:</p>
-        <p>Being quoted one price at the start of the booking flow, then considerably more after seats and baggage</p>
-        <p>Being prompted to check in online for international flights, then being told they couldn't</p>
-        <p>Flight change notifications that were vague about what had actually changed</p>
-        <p>These weren't concerns about Eos. They were issues that had been normalized across the industry — and a clear area where Eos could do better.</p>
-
-        <h3 class="case-section__subheading">Competitive Analysis</h3>
-        <p>I looked at Delta, United, American Airlines, Boom Supersonic, and Spike Aerospace. Among the traditional carriers, Delta's search experience was the strongest — autofilling your departure airport, clean filter controls, and expandable checkout sections that kept the flow digestible. American had the most friction: confusing upsell prompts at multiple points, and outbound and return flight screens so visually similar that some users thought the system was repeating itself.</p>
-        <p>The supersonic competitors were instructive in a different way. Boom had a polished, well-produced brand site — but no booking experience yet. Spike's design simply didn't match the ambition of their product. Neither had built a booking experience that felt worthy of this category of travel.</p>
-
-        <h3 class="case-section__subheading">Personas</h3>
-        <p>I built three personas from my research.</p>
-        <div class="persona-grid">
-          <div class="persona-card">
-            <div class="persona-card__name">May</div>
-            <p>May is a middle-class business traveler who flies around 6 times a year and makes careful decisions around safety and value.</p>
+        <!-- Two columns x two rows. A grid (rather than two independent
+             columns) is what makes Problem and Solution start on the same
+             line regardless of how long the Background/Research copy runs:
+             both sit in row 2, and their own top padding/margin is zeroed so
+             the row edge IS the top of the type. -->
+        <div class="intro-grid" style="display:grid; grid-template-columns:repeat(2, minmax(280px, 1fr)); align-items:baseline; column-gap:60px; row-gap:74px; width:120%; max-width:120%; margin-left:-10%; margin-right:-10%;">
+          <div>
+            <div class="case-section__label">Background</div>
+            <p>Eos is a fictional airline. Eos aircraft travel at ridiculous speeds at sub-orbital altitudes–San Francisco to Singapore in 6 hours. The project brief called for a mobile-first, responsive web design covering flight search, booking, and online check-in. Making it futuristic made for a more interesting design problem.</p>
           </div>
-          <div class="persona-card">
-            <div class="persona-card__name">Jodie</div>
-            <p>Jodie is efficiency-first, and trusts the FAA to vet the technology on her behalf.</p>
+          <div>
+            <div class="case-section__label">Research</div>
+            <p>I interviewed frequent flyers. My assumption going in was that anxiety around a new kind of aircraft would be the central concern. But participants were largely excited, not skeptical. They didn't need convincing up front that Eos is safe — they just needed to see a track record.</p>
           </div>
-          <div class="persona-card">
-            <div class="persona-card__name">Brett</div>
-            <p>Brett is a pragmatic, privacy-conscious frequent traveler who distrusts large corporations and has no patience for deceptive pricing or redundant flows.</p>
+          <div>
+            <div class="case-section__label" style="margin-top:0; padding-top:0;">Problem</div>
+            <p>Business travelers need to be educated about a revolutionary kind of travel, while being met with booking flows that feel simple and inviting.</p>
           </div>
-        </div>
-        <p>All three shared the same core expectation: a booking process that works the way they already expect it to.</p>
-
-        <h3 class="case-section__subheading">Insights</h3>
-        <div class="img-placeholder mt-8">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">Insights</span>
+          <div>
+            <div class="case-section__label" style="margin-top:0; padding-top:0;">Solution</div>
+            <p>A responsive airline website that balances familiarity and education of revolutionary new concepts.</p>
+          </div>
         </div>
       </section>
 
-      <!-- IDEATION -->
+      <!-- THE DESIGN STRATEGY -->
       <section class="case-section fade-in">
-        <div class="case-section__label">Ideation</div>
+        <div class="case-section__label" style="margin-left:-10%; margin-right:auto;">Design Strategy</div>
+        <p style="margin-left:-10%; margin-right:auto;">I explored options ranging from an immersive, tour-like pre-booking experience to a near-standard airline flow. The concept I moved forward with sat between those: a conventional booking sequence with the Eos story living on the landing page and in the visual design of each screen — not inside checkout.</p>
 
-        <h3 class="case-section__subheading">Problem Statements</h3>
-        <p>Business travelers need to be educated on the safety and benefit of high altitude and high speed flight</p>
-        <p>Business travelers need to get to their destinations as fast as possible, so time savings and how it translates into personal benefit needs to be communicated to them</p>
-        <p>Travelers are used to frustrating booking flows with traditional airlines, so Eos needs to differentiate itself from these</p>
-        <p>I explored options ranging from a fully immersive, tour-like pre-booking experience to a near-standard airline flow. The concept I moved forward with sat between those: a conventional booking sequence with the Eos story living on the landing page and in the visual design of each screen — not inside checkout.</p>
+        <h3 class="case-section__subheading" style="margin-left:-10%; margin-right:auto;">User Flows</h3>
+        <img src="images/Eos user flows (4).png" alt="Eos user flows" class="case-img lightbox-trigger mt-8" style="cursor:zoom-in; width:90%;" />
+      </section>
 
-        <h3 class="case-section__subheading">The Design Strategy</h3>
+      <!-- MID FIDELITY WIREFRAMING -->
+      <section class="case-section fade-in">
+        <div class="case-section__label" style="margin-left:-10%; margin-right:auto;">Low/Mid Fidelity</div>
+        <p style="margin-left:-10%; margin-right:auto;">The original mid-fi concept used a non-traditional booking sequence. It led with destination, moved to a cabin and amenities tour, and finished with dates and departure. I thought it would give a premium feel and fold education into excitement-based booking. Every participant in testing was confused by it. The sequence didn't match their mental model of flight booking. Creating a differentiated experience at the cost of disorientation wasn’t a choice worth defending. I rethought the flow to something more expected. I inserted the education and brand story where it wasn’t disruptive.</p>
 
-        <h3 class="case-section__subheading">Defining the Solution</h3>
-
-        <h3 class="case-section__subheading">User Flows</h3>
-        <p>I mapped two task flows: search and booking, and online check-in. For booking: search → select flight → choose seat type → review details and price → enter traveler info → pay. Pricing visible before personal information is ever requested. For check-in: SMS notification → link opens mobile site → confirm booking → confirm baggage → done. No re-entering information already submitted at booking.</p>
-
-        <div class="img-placeholder mt-8">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">User flows</span>
-        </div>
-
-        <h3 class="case-section__subheading">Decision Point</h3>
-        <p>The original mid-fi concept used a "tour-like" sequence — gradually introducing the product before getting to booking. Every participant in testing was confused by it. The sequence didn't match their mental model, and the experience of being disoriented before you'd even started booking wasn't one worth defending.</p>
-        <p>I rebuilt the flow to follow the standard order: search, select, seat, review, pay. The landing page and visual design carry the brand story. The checkout flow does its job and gets out of the way.</p>
-
-        <div class="img-placeholder mt-8">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">Decision point wireframes</span>
-        </div>
-
-        <h3 class="case-section__subheading">Wireframing</h3>
-        <p>Starting from rough sketches, I moved into mid-fidelity screens to test structure and hierarchy before committing to any visual design decisions. The mid-fi phase was where the most significant structural choices were made — and reconsidered.</p>
-
-        <div class="img-placeholder mt-8">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">Wireframes</span>
-        </div>
-
-        <h3 class="case-section__subheading">Brand Design</h3>
-        <p>The visual direction needed to feel premium and calm. I chose deep navy as the primary brand color: grounded and authoritative, similar to the trust-evoking blues used by other commercial airlines.</p>
-        <p>Typography was chosen to balance a "space travel" feel with the readability a multi-step booking interface requires.</p>
-
-        <div class="img-placeholder mt-8">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">Brand design</span>
-        </div>
-
-        <h3 class="case-section__subheading">High Fidelity Wireframing</h3>
-        <p>The high-fidelity phase was where I invested the most effort on this project. Structure had already been resolved in mid-fi — high-fi was the opportunity to differentiate Eos visually, through the hierarchy, spacing, and feeling of each individual screen.</p>
-
-        <h3 class="case-section__subheading">Mobile</h3>
-        <div class="img-placeholder mt-8">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">High fidelity — mobile</span>
-        </div>
-
-        <h3 class="case-section__subheading">Desktop</h3>
-        <div class="img-placeholder mt-8">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">High fidelity — desktop</span>
-        </div>
-
-        <h3 class="case-section__subheading">UI Component Library</h3>
-        <p>I wanted to create components that reflected the sleek brand identity, but also felt subtle and out of the way. Frictionless — like an Eos airplane flying above atmosphere.</p>
-
-        <div class="img-placeholder mt-8">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">UI component library</span>
+        <h3 class="case-section__subheading" style="margin-top:44.5952px; margin-left:-10%; margin-right:auto;">Experimental flow before usability testing</h3>
+        <div class="flow-grid__row mt-8" style="display:flex; flex-wrap:wrap; justify-content:flex-start; align-items:flex-start; gap:20px; width:100%;">
+          <img src="images/Eos mid3.webp" alt="Eos mid fidelity wireframe 3" style="display:block; width:217.08px; max-width:100%; height:auto; border-radius:6px;" />
+          <img src="images/Eos mid6.webp" alt="Eos mid fidelity wireframe 6" style="display:block; width:217.08px; max-width:100%; height:auto; border-radius:6px;" />
+          <img src="images/Eos mid1.webp" alt="Eos mid fidelity wireframe 1" style="display:block; width:217.08px; max-width:100%; height:auto; border-radius:6px;" />
+          <img src="images/Eos mid.png" alt="Eos mid fidelity wireframe" style="display:block; width:217.08px; max-width:100%; height:auto; border-radius:6px;" />
         </div>
       </section>
 
-      <!-- PROTOTYPING & USABILITY TESTING -->
+      <!-- BRAND DESIGN -->
+      <section class="case-section fade-in" style="margin-bottom:70px;">
+        <div class="case-section__label" style="margin-left:-10%; margin-right:auto;">Brand Design</div>
+        <p style="margin-left:-10%; margin-right:auto;">Eos needed to feel premium and trustworthy, yet emergent. Typography was chosen to balance a "space travel" feel with the readability a multi-step booking interface requires.</p>
+
+        <div style="margin-top:106px; display:flex; flex-direction:column; align-items:center; gap:90px;">
+          <img src="images/eos type.png" alt="Eos type" class="fade-in" style="display:block; width:256px; max-width:100%; height:auto; border-radius:6px;" />
+          <div class="fade-in" style="display:flex; flex-direction:row; align-items:flex-start; gap:189px;">
+            <img src="images/Flight Card.png" alt="Flight card" style="display:block; width:467.22px; max-width:100%; height:auto; border-radius:6px;" />
+            <img src="images/Eos color palette (1).png" alt="Eos color palette" style="display:block; width:283.05px; max-width:100%; height:auto; border-radius:6px;" />
+          </div>
+          <div class="fade-in" style="position:relative; width:353.81px; max-width:100%;">
+            <img src="images/Eos header example.png" alt="Eos header example" style="display:block; width:100%; height:auto; border-radius:6px;" />
+            <p class="brand-annotation" style="position:absolute; top:50%; left:100%; transform:translateY(-50%); margin:0 0 0 30px; white-space:normal; width:442.26px;">I was aiming for a subtle and playful typographical hierarchy that left no points of friction for the eye, so that the brand's value proposition could feel effortless and inevitable.</p>
+          </div>
+          <div class="fade-in" style="position:relative; width:353.81px; max-width:100%;">
+            <img src="images/Eos brand landing.webp" alt="Eos brand landing" style="display:block; width:100%; height:auto; border-radius:6px;" />
+            <p class="brand-annotation" style="position:absolute; top:50%; left:100%; transform:translateY(-50%); margin:0 0 0 30px; white-space:normal; width:442.26px;">A futuristic brand typeface for headers, a readable one for everything else.</p>
+          </div>
+          <div class="fade-in" style="position:relative; width:353.81px; max-width:100%;">
+            <img src="images/Eos brand checkout.webp" alt="Eos brand checkout" style="display:block; width:100%; height:auto; border-radius:6px;" />
+            <p class="brand-annotation" style="position:absolute; top:50%; left:100%; transform:translateY(-50%); margin:0 0 0 30px; white-space:normal; width:442.26px;">Keeping patterns familiar while using color choices to communicate that the brand is singular in it's space.</p>
+          </div>
+          <div class="fade-in" style="position:relative; width:353.81px; max-width:100%;">
+            <img src="images/Eos calendar.png" alt="Eos calendar" style="display:block; width:100%; height:auto; border-radius:6px;" />
+            <p class="brand-annotation" style="position:absolute; top:50%; left:100%; transform:translateY(-50%); margin:0 0 0 30px; white-space:normal; width:442.26px;">Authoritative blue combined with sunset gradient to balance trust with dreaminess and ambition.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- HIGH FIDELITY WIREFRAMING -->
       <section class="case-section fade-in">
-        <div class="case-section__label">Prototyping &amp; Usability Testing</div>
-        <p>I tested with 5 participants across two rounds — mid-fidelity and high-fidelity. The first round surfaced major structural problems. The second helped with refinement.</p>
-        <p><a href="#" target="_blank" rel="noopener">Link to Task Flow 1 - Book a Flight</a></p>
-        <p><a href="#" target="_blank" rel="noopener">Link to Task Flow 2 - Check in</a></p>
+        <div class="case-section__label" style="margin-left:-10%; margin-right:auto;">High Fidelity</div>
+        <p style="margin-left:-10%; margin-right:auto;">Here's where the Eos identity really took form: trustworthy, yet an exciting invitation. I let meticulous attention to spacing and hierarchy do most of the work, without calling attention to itself.</p>
 
-        <div class="img-placeholder mt-8">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">Testing screens</span>
+        <h3 class="case-section__subheading" style="margin-top:38.4px; margin-left:-10%; margin-right:auto;">Mobile</h3>
+        <div class="flow-grid__row mt-8" style="display:flex; flex-wrap:wrap; justify-content:flex-start; align-items:flex-start; gap:20px; width:calc(262.67px * 3 + 20px * 2); max-width:100%;">
+          <img src="images/Eos hifi1.webp" alt="Eos high fidelity wireframe 1" style="display:block; width:262.67px; flex:0 0 auto; height:auto; border-radius:6px;" />
+          <img src="images/Eos hifi2.webp?v=2" alt="Eos high fidelity wireframe 2" style="display:block; width:262.67px; flex:0 0 auto; height:auto; border-radius:6px;" />
+          <img src="images/Eos hifi3.webp" alt="Eos high fidelity wireframe 3" style="display:block; width:262.67px; flex:0 0 auto; height:auto; border-radius:6px;" />
+          <img src="images/Eos hifi4.webp" alt="Eos high fidelity wireframe 4" style="display:block; width:262.67px; flex:0 0 auto; height:auto; border-radius:6px;" />
+          <img src="images/Eos hifi5.webp" alt="Eos high fidelity wireframe 5" style="display:block; width:262.67px; flex:0 0 auto; height:auto; border-radius:6px;" />
+          <img src="images/Eos hifi6.webp?v=2" alt="Eos high fidelity wireframe 6" style="display:block; width:262.67px; flex:0 0 auto; height:auto; border-radius:6px;" />
         </div>
 
-        <h3 class="case-section__subheading">Mid-Fidelity Testing</h3>
-        <div class="test-grid">
-          <div class="test-card test-card--pass">
-            <div class="test-card__label">What worked</div>
-            <ul>
-              <li>Participants were genuinely interested in the product concept</li>
-              <li>The check-in flow had no notable issues</li>
-            </ul>
-          </div>
-          <div class="test-card test-card--fail">
-            <div class="test-card__label">What didn't work</div>
-            <ul>
-              <li>Price needed to appear much earlier — before personal info was ever requested</li>
-              <li>Safety content mid-checkout increased concern rather than reduced it</li>
-              <li>Speed and altitude metrics didn't land — needed to be framed as time savings</li>
-              <li>"Be the first" was too vague — participants read it as cut-off text, not a tagline</li>
-            </ul>
-          </div>
+        <h3 class="case-section__subheading" style="margin-top:59.2px; margin-left:-10%; margin-right:auto;">Desktop</h3>
+        <div class="mt-8" style="display:flex; flex-direction:column; align-items:center; gap:60px;">
+          <img src="images/Eos hifi desktop1.webp" alt="Eos high fidelity wireframe desktop 1" style="display:block; width:1200px; max-width:100%; height:auto; border-radius:6px;" />
+          <img src="images/Eos hifi desktop2.webp?v=2" alt="Eos high fidelity wireframe desktop 2" style="display:block; width:1200px; max-width:100%; height:auto; border-radius:6px;" />
+          <img src="images/Eos hifi desktop3.webp?v=2" alt="Eos high fidelity wireframe desktop 3" style="display:block; width:1200px; max-width:100%; height:auto; border-radius:6px;" />
         </div>
 
-        <h3 class="case-section__subheading">Iterations made</h3>
-        <p>Rebuilt booking sequence to follow the standard airline order</p>
-        <p>Replaced the slide-to-progress interaction with a standard button</p>
-        <p>Moved safety content out of the booking flow</p>
-        <p>Reframed messaging around time savings, not technical specs</p>
+      </section>
 
-        <h3 class="case-section__subheading">High-Fidelity Testing</h3>
-        <div class="test-grid">
-          <div class="test-card test-card--pass">
-            <div class="test-card__label">What worked</div>
-            <ul>
-              <li>All 5 participants completed both tasks without difficulty</li>
-              <li>The booking sequence felt natural and expected</li>
-              <li>Visual design was well-received</li>
-            </ul>
+      <!-- CHANGES MADE AFTER TESTING -->
+      <section class="case-section fade-in">
+        <div class="case-section__label" style="margin-left:-10%; margin-right:auto;">Changes made after testing</div>
+        <p style="margin-left:-10%; margin-right:auto;">Combined departure and return flight details into one screen. As two screens they looked too similar, confusing users.</p>
+
+        <div style="display:flex; flex-direction:row; align-items:flex-start; gap:0; margin-top:64px;">
+          <img src="images/Eos old departing.png" alt="Eos old departing screen" style="display:block; width:262.67px; flex:0 0 auto; height:auto; border-radius:6px; margin-right:20px;" />
+          <div style="display:flex; flex-direction:row; align-items:center; flex:0 0 auto;">
+            <img src="images/Eos old return.png" alt="Eos old return screen" style="display:block; width:262.67px; flex:0 0 auto; height:auto; border-radius:6px;" />
+            <svg width="262.67" height="22.5" viewBox="0 0 262.67 22.5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:block; flex-shrink:0; margin-left:10px; margin-right:10px;">
+              <line x1="2.25" y1="11.25" x2="260.42" y2="11.25" stroke="#5D5E56" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M 252.42 1.72 L 260.42 11.25 L 252.42 20.78" stroke="#5D5E56" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            </svg>
           </div>
-          <div class="test-card test-card--fail">
-            <div class="test-card__label">What didn't work</div>
-            <ul>
-              <li>Departure and return flight screens looked nearly identical — several participants weren't sure the screen had changed</li>
-              <li>Price dropped off after the selection screen, when participants wanted to keep seeing it</li>
-              <li>It wasn't clear that amenities applied to both seat types — participants wanted to go back and check the other option</li>
-              <li>Meal language during check-in implied the user needed to make selections immediately, not on the flight</li>
-            </ul>
-          </div>
+          <img src="images/Eos hifi4.webp" alt="Eos high fidelity wireframe 4" style="display:block; width:262.67px; flex:0 0 auto; height:auto; border-radius:6px;" />
         </div>
+      </section>
 
-        <h3 class="case-section__subheading">Iterations made</h3>
-        <p>Combined departure and return flight details onto one screen</p>
-        <p>Reminded user of pricing throughout flow</p>
-        <p>Added a callout clarifying that amenities apply to both seat types</p>
-        <p>Updated check-in meal copy to clarify selections happen on the flight</p>
+      <!-- UI COMPONENT LIBRARY -->
+      <section class="case-section fade-in">
+        <div class="case-section__label" style="margin-left:-10%; margin-right:auto;">Reusable Components</div>
+
+        <img src="images/Eos UI Components.png" alt="Eos UI component library" style="display:block; margin-top:0; width:100%; max-width:100%; height:auto; border-radius:6px;" />
       </section>
 
       <!-- FINAL DESIGN -->
       <section class="case-section fade-in">
-        <div class="case-section__label">Final Design</div>
-        <p>The final prototype covers the complete booking and check-in experience, from the landing page through payment confirmation and same-day check-in. Three key screens were also made responsive for desktop.</p>
+        <div class="case-section__label" style="margin-left:-10%; margin-right:auto;">Final Design</div>
+        <p style="margin-left:-10%; margin-right:auto;">The final prototype covers the complete booking and check-in experience, from the landing page through payment confirmation and same-day check-in. Three key screens were also made responsive for desktop.</p>
+
+        <div style="display:flex; flex-direction:row; justify-content:center; align-items:flex-start; gap:200px; flex-wrap:wrap; margin-top:41.008px;">
+          <div style="display:flex; flex-direction:column; align-items:center; position:relative; margin-top:29px;">
+            <!-- Title, with "Hover to play" centred under it. -->
+            <div class="hover-hint" style="display:flex; flex-direction:column; align-items:center; gap:6px; margin:0 0 29.58px;">
+              <div style="display:flex; flex-direction:row; align-items:center; gap:10px;">
+                <h3 class="case-section__subheading" style="margin:0; padding-bottom:0; width:auto; text-align:center; white-space:nowrap;">Booking</h3>
+              </div>
+              <span style="font-family:'Darker Grotesque', sans-serif; font-weight:600; font-size:19px; line-height:100%; letter-spacing:0.02em; color:#5D5E56;">Hover to play</span>
+            </div>
+            <div style="position:relative;">
+              <video class="final-design-video" src="images/EosFinalDesignVideo_Booking.mp4" style="display:block; width:300px; max-width:100%; height:auto; border-radius:8px; clip-path:inset(1.5px round 8px); mix-blend-mode:multiply;" muted loop playsinline preload="auto"></video>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center; position:relative; margin-top:29px;">
+            <!-- Title, with "Hover to play" centred under it. -->
+            <div class="hover-hint" style="display:flex; flex-direction:column; align-items:center; gap:6px; margin:0 0 29.58px;">
+              <div style="display:flex; flex-direction:row; align-items:center; gap:10px;">
+                <h3 class="case-section__subheading" style="margin:0; padding-bottom:0; width:auto; text-align:center; white-space:nowrap;">Check-in</h3>
+              </div>
+              <span style="font-family:'Darker Grotesque', sans-serif; font-weight:600; font-size:19px; line-height:100%; letter-spacing:0.02em; color:#5D5E56;">Hover to play</span>
+            </div>
+            <div style="position:relative;">
+              <video class="final-design-video" src="images/EosFinalDesignVideo_CheckIn.mp4" style="display:block; width:300px; max-width:100%; height:auto; border-radius:8px; clip-path:inset(1.5px round 8px); mix-blend-mode:multiply;" muted loop playsinline preload="auto"></video>
+            </div>
+          </div>
+        </div>
       </section>
+
+      <script>
+        document.querySelectorAll('.final-design-video').forEach(function (v) {
+          v.addEventListener('mouseenter', function () { v.play(); });
+          v.addEventListener('mouseleave', function () { v.pause(); v.currentTime = 0; });
+        });
+      </script>
 
       <!-- KEY LEARNINGS -->
       <section class="case-section fade-in">
-        <div class="case-section__label">Key Learnings</div>
-        <p>The biggest thing I took from this project was a lesson about assumptions. I went into research expecting to find fear and skepticism about this new kind of travel.</p>
-        <p>What I found was excitement. And because I assumed the wrong problem, I had designed toward it — putting safety messaging front and center in a flow where it didn't belong and where it actually made things worse.</p>
-        <p>The other lesson here was about the limits of originality in interaction design. I wanted the Eos booking experience to feel as distinctive as the product itself. But trying to make the flow feel novel — a different sequence with different interaction patterns — created confusion. People book flights constantly. That routine is deeply familiar, and there's no version of disrupting it that feels premium rather than confusing. The novelty of the product is enough. The booking flow doesn't need to be.</p>
-        <p>What I'm most proud of is the visual design work. I got deep into the typographical hierarchy and spacing on this project. Learning to start from a strict grid and break from it deliberately made a meaningful difference in how the final screens felt.</p>
+        <div class="case-section__label" style="margin-left:-10%; margin-right:auto;">What I Learned</div>
+        <p style="margin-left:-10%; margin-right:auto;">The main lesson I took from this project was about the limits of originality in interaction design. I wanted the Eos booking experience to feel as distinctive as the product itself. But trying to make the flow feel novel created confusion. The flight booking routine is deeply familiar, and there's no version of disrupting it that feels premium rather than confusing. The novelty of the product is enough. The booking flow didn't need to be.</p>
+        <p style="margin-left:-10%; margin-right:auto;">What I'm most proud of is the visual design work. I got deep into honing typographical hierarchy and spacing on this project. Learning to start from a strict grid and break from it deliberately made a meaningful difference in how the final screens felt.</p>
       </section>
 
     </div>
@@ -307,11 +478,119 @@
   </footer>
 </main>
 
-<script src="script.js"></script>
+<div id="lightbox-backdrop" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.6);">
+  <div id="lightbox-card" class="lightbox-overlay" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#FFFFFD;border-radius:12px;padding:32px;box-sizing:border-box;max-width:90vw;max-height:90vh;overflow:auto;">
+    <div id="lightbox-content" style="display:flex;align-items:center;gap:16px;"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const backdrop  = document.getElementById('lightbox-backdrop');
+  const card      = document.getElementById('lightbox-card');
+  const lbContent = document.getElementById('lightbox-content');
+
+  const IMG_MAX_H = 'calc(90vh - 64px)';  // 90vh minus 2×32px padding
+
+  function openSingle(src, alt) {
+    lbContent.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = alt || '';
+    img.style.cssText = 'display:block;max-width:calc(90vw - 64px);max-height:' + IMG_MAX_H + ';object-fit:contain;pointer-events:none;';
+    lbContent.appendChild(img);
+    backdrop.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  }
+
+  // Wide reference images (e.g. user-flow diagrams): shown at a fraction of
+  // natural size, scrolling horizontally — same treatment as Orthini's user
+  // flow (which displays its journey-map SVG at 60% of native size). Eos'
+  // user-flow file is a much higher-resolution export than Orthini's, so its
+  // "natural size" pixel count doesn't correspond to the same on-screen
+  // scale — the nodes/text would render far larger than Orthini's. `scale`
+  // lets each page pass whatever fraction makes their cells/text render at
+  // a matching visual size.
+  function openWide(src, alt, natW, natH, scale) {
+    scale = scale || 0.6;
+    lbContent.innerHTML = '';
+    lbContent.style.cssText = 'display:block;';
+    const scroller = document.createElement('div');
+    scroller.style.cssText = 'width:calc(90vw - 64px);overflow-x:auto;overflow-y:hidden;';
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = alt || '';
+    var w = (natW || 0) * scale;
+    var h = (natH || 0) * scale;
+    img.style.cssText = 'display:block;width:' + w + 'px;max-width:none;height:' + h + 'px;flex-shrink:0;pointer-events:none;';
+    scroller.appendChild(img);
+    lbContent.appendChild(scroller);
+    backdrop.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function close() {
+    backdrop.style.display = 'none';
+    lbContent.innerHTML = '';
+    lbContent.style.cssText = 'display:flex;align-items:center;gap:16px;';
+    card.style.width = '';
+    card.style.maxWidth = '';
+    document.body.style.overflow = '';
+  }
+
+  backdrop.addEventListener('click', close);
+  card.addEventListener('click', function (e) { e.stopPropagation(); });
+
+  var BADGE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#CDCDB7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M13 3H21V11"/><path d="M21 3L12.4 11.6"/><path d="M11 21H3V13"/><path d="M3 21L11.6 12.4"/></svg>';
+  function makeBadge() {
+    var b = document.createElement('span');
+    b.className = 'lightbox-badge';
+    b.innerHTML = BADGE_SVG;
+    return b;
+  }
+
+  // Images whose lightbox opens via openWide (horizontal scroll) — same
+  // trigger pattern as Orthini's user-flow diagram. Eos' export is ~4x the
+  // effective pixel density of Orthini's SVG (measured by comparing the
+  // "Start" node's circle/text size in each file), so it opens at 17% of
+  // its natural size instead of Orthini's 60% — this renders the flow's
+  // cells and text at the same visual scale as Orthini's lightbox.
+  var WIDE_TRIGGER_RE = /eos user flows/i;
+  var WIDE_SCALE = 0.17;
+
+  document.querySelectorAll('.lightbox-trigger').forEach(function (img) {
+    var decodedSrc = decodeURIComponent(img.src);
+    var isWide = WIDE_TRIGGER_RE.test(decodedSrc);
+    img.addEventListener('click', function () {
+      if (isWide) { openWide(img.src, img.alt, img.naturalWidth, img.naturalHeight, WIDE_SCALE); }
+      else { openSingle(img.src, img.alt); }
+    });
+    var frame = document.createElement('span');
+    frame.className = 'lightbox-frame';
+    frame.style.cursor = 'zoom-in';
+    img.parentNode.insertBefore(frame, img);
+    frame.appendChild(img);
+    frame.appendChild(makeBadge());
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+  });
+})();
+</script>
+
+<script src="script.js?v=2"></script>
 
 
-<script src="nav-scroll.js"></script>
-<script src="nav-contrast.js"></script>
-<script src="cursor.js"></script>
+<script src="nav-scroll.js?v=7"></script>
+<script src="nav-contrast.js?v=6"></script>
+<!-- cursor.js is shared with every other page, so the slower flip is opted
+     into here rather than built into it: a scroll reversal now has to hold for
+     110ms before the arrow turns over. The flip itself is unchanged — same
+     fade out, swap, fade in — it just starts later. Must be set BEFORE the
+     script tag below; cursor.js reads this once at load. -->
+<script>window.CURSOR_FLIP_DELAY_MS = 110;</script>
+<script src="cursor.js?v=35"></script>
+<script src="case-split.js"></script>
 </body>
 </html>

@@ -48,7 +48,16 @@ const fadeObserver = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+  // threshold: 0 (not 0.1) — a 0.1 threshold requires 10% of the element's
+  // OWN total area to be inside the viewport before it counts as
+  // intersecting. That's fine for normal-sized blocks, but very tall
+  // sections (e.g. stacked full-height mobile screenshots) can have a total
+  // height several times the viewport height, so even filling the entire
+  // viewport with the element never reaches 10% of its area — it would
+  // never intersect and would stay invisible forever. threshold: 0 fires as
+  // soon as any part of the element enters, which still respects the
+  // rootMargin's "trigger slightly before it reaches the bottom" easing.
+  { threshold: 0, rootMargin: '0px 0px -40px 0px' }
 );
 
 document.querySelectorAll('.fade-in').forEach(el => {

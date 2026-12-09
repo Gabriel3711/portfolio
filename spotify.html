@@ -4,29 +4,338 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Spotify Odyssey Case Study — Gabriel Glasser</title>
+  <meta name="description" content="Turning music discovery into an intentional journey: a new feature concept for Spotify. A product design case study by Gabriel Glasser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Spotify Odyssey Case Study — Gabriel Glasser" />
+  <meta property="og:description" content="Turning music discovery into an intentional journey: a new feature concept for Spotify. A product design case study by Gabriel Glasser." />
+  <meta property="og:image" content="https://gabriel3711.github.io/portfolio/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Poppins:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@600;700&family=DM+Sans:wght@400&family=Fragment+Mono:ital@0&family=Azeret+Mono:wght@200&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=11" />
+  <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700&family=Crimson+Pro:wght@200;400&family=Fragment+Mono:ital@0&family=Azeret+Mono:wght@200&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet" />
   <style>
     body { background: #FFFFFD !important; color: #5D5E56; }
     .logomark { position: fixed; left: 56px; top: 56px; z-index: 200; text-decoration: none; }
     .logomark img { display: block; width: 61.6px; height: 61.6px; }
     .site-nav { position: fixed; top: 45px; right: 67px; z-index: 200; display: flex; flex-direction: column; gap: 12.858771px; align-items: flex-end; }
-    .site-nav__item { position: relative; display: flex; align-items: center; gap: 11px; text-decoration: none; } .site-nav__item::before { content: ''; position: absolute; inset: -7px; } .site-nav:not(.site-nav--horizontal) .site-nav__item { gap: 14px; } .site-nav:not(.site-nav--horizontal) .site-nav__item:hover { gap: 19.95px; } .site-nav__square { width: 21.034px; height: 21.034px; border-radius: 4px; background: var(--sq-bg, #585851); flex-shrink: 0; transform-origin: center; transition: transform 200ms ease, background 200ms ease, filter 200ms ease; } .site-nav__item:hover { gap: 16.95px; } .site-nav__item:hover .site-nav__square { transition-delay: 55ms; transform: scale(0.6182); background: #44443E; filter: blur(4.45px); }
-    .site-nav__label { font-family: 'IBM Plex Mono', monospace; font-weight: 400; font-style: normal; font-size: 20px; line-height: 1; letter-spacing: 0; color: #585851; white-space: nowrap; opacity: 0; transform: translateX(8px); transition: opacity 180ms ease, transform 180ms ease; }
-    .site-nav__item:hover .site-nav__label { transition-delay: 55ms; opacity: 1; transform: translateX(0) translateY(-2.5px); } .site-nav > a:nth-child(2):hover .site-nav__label { transform: translateX(0) translateY(-4px); } .site-nav--horizontal > a:nth-child(2):hover .site-nav__label { transform: translateX(-50%) translateY(-2px); }
+    .site-nav__item { position: relative; display: flex; align-items: center; gap: 11px; text-decoration: none; } .site-nav__item::before { content: ''; position: absolute; inset: -7px; } .site-nav:not(.site-nav--horizontal) .site-nav__item { gap: 14px; } /* The vertical nav's hover spacing used to open the flex `gap` from 14px to
+       19.95px. It can't live there any more: nav-scroll.js writes an inline
+       `transition: transform ...` onto every item for its collapse animation,
+       and an inline style outranks any rule here — so a gap transition declared
+       in this block would never run, and the 5.95px would snap instantly while
+       the label faded around it. The same 5.95px is folded into the label's own
+       transform below, where it shares that element's timing. */ .site-nav__square { width: 21.034px; height: 21.034px; border-radius: 4px; background: var(--sq-bg, #585851); flex-shrink: 0; transform-origin: center; transition: transform 200ms ease, background 200ms ease, filter 200ms ease; } .site-nav__item:hover { gap: 16.95px; } .site-nav__item:hover .site-nav__square { transition-delay: 55ms; transform: scale(0.6182); background: var(--sq-bg-hover, #44443E); filter: blur(4.45px); }
+    .site-nav__label { font-family: 'Azeret Mono', monospace; font-weight: 200; font-style: normal; font-size: 26px; line-height: 1; letter-spacing: 0; color: var(--label-color, #585851); white-space: nowrap; opacity: 0; transform: translateX(14.35px) translateY(17.57px); transition: opacity 130ms cubic-bezier(.4,0,.2,1), transform 279ms cubic-bezier(.34,1.56,.64,1); }
+    .site-nav__item:hover .site-nav__label { transition-delay: 30ms; opacity: 1; transform: translateX(-7.95px) translateY(-2.5px); } .site-nav > a:nth-child(2):hover .site-nav__label { transform: translateX(-7.95px) translateY(-2px); } .site-nav--horizontal > a:nth-child(2):hover .site-nav__label { transform: translateX(-50%) translateY(-2px); }
+    /* Horizontal mode gets the same entrance as vertical: in from the lower
+       right, 30px along a 42° diagonal. Only the RESTING transform is set here
+       — the settled position stays whatever styles.css says it is, so the
+       label still lands centred under its square. The travel vector (22.3px
+       across, 20.07px down) is therefore expressed as an offset FROM that
+       landing point, and the -50% centring has to survive it, which is what
+       the calc() is for. Duration, curve, overshoot and delay all come from
+       the shared rules above; nothing about the motion is restated. */
+    .site-nav--horizontal .site-nav__label { transform: translateX(calc(-50% + 22.3px)) translateY(18.07px); }
+
+    /* Double the gap between the left copy column and the right visual
+       column on wide-desktop, matching styles.css's own two-column
+       breakpoint at 1260px (below which it collapses to one column). */
+    @media (min-width: 1261px) {
+      .case-split__row {
+        grid-template-columns: 42.632% 47.368%;
+        column-gap: 10%;
+      }
+      .case-split__row--brand {
+        grid-template-columns: 40.737% 49.263%;
+      }
+    }
+
+    /* .case-hero and .case-body each carry their own --site-gutter padding,
+       but the .container/.container--narrow elements inside them ALSO carry
+       that gutter — doubling the left/right inset and misaligning content
+       against the Orthini template (which zeroes this out the same way). */
+    .case-hero,
+    .case-body {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    /* Hero two-column layout — title/tagline/meta on the left, a screenshot
+       to the right, matching the Orthini template's hero. align-items:flex-end
+       aligns the bottom of the meta grid with the bottom of the screenshot. */
+    .case-hero__inner {
+      display: flex;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 150px;
+      width: 100%;
+    }
+    .case-hero__left {
+      flex: 0 0 auto;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .case-hero__screenshot {
+      width: 265px;
+      max-width: 100%;
+      height: 550px;
+      object-fit: cover;
+      object-position: top center;
+      flex-shrink: 0;
+      border-radius: 8px;
+    }
+    @media (max-width: 767px) {
+      .case-hero__inner { justify-content: center; gap: 0; }
+      .case-hero__left { transform: none; }
+      .case-hero__screenshot { margin-top: 50px; }
+    }
+
+    /* The space below the meta row and the hero's bottom rule is this padding
+       and nothing else — the hero has no fixed height, so this padding IS the
+       hero's bottom growth. styles.css's default is --space-12 (48px). */
+    .case-hero { padding-bottom: 39px; }
+
+    /* Hero title — the Eos treatment. It used to read "Spotify / Odyssey"
+       broken across two lines at 128px with a 0.95 line-height. "Spotify
+       Odyssey" on one line is 723px, which left no room for the tagline
+       beside it, so the title is now just "Odyssey" — one word, one line,
+       like Eos and Orthini. */
+    .case-hero__title {
+      font-weight: 700;
+      font-size: 115px;
+      margin-top: -8px;
+      margin-bottom: 0;
+      /* The title's box already starts on the same x as "Role". What doesn't
+         line up is the ink: a glyph's left side bearing scales with its size,
+         so the O at 115px/700 sits 2.03px inside its box while the R at
+         23px/700 sits 1.29px inside. Pulling the box left by the 0.74px
+         difference puts the two letterforms on one edge, which is the edge the
+         eye actually reads. The number is small here only because O is round
+         and overshoots its box; re-measure whenever EITHER the title or the
+         meta label changes size or weight — both bearings move. */
+      margin-left: -0.74px;
+      white-space: nowrap;
+    }
+
+    /* Tagline sits beside the title on one baseline, not beneath it. Body face
+       at display size — the weight drop to 200 is what keeps it from competing
+       with the 700 title. It was DM Sans 20px/100% stacked under the title. */
+    .case-hero__tagline {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 200;
+      font-size: 36px;
+      line-height: 134%;
+      letter-spacing: 0;
+      color: var(--case-text);
+      margin: 0;
+      /* Now sits UNDER the title on one line, matching Orthini. */
+      /* Eos's tagline is 27 characters and fits on one line at this size. This
+         one is 73 and measures 1228.5px unwrapped at 43px, so it has to break.
+         The width is set to put it on two lines rather than letting it choose,
+         because left alone it would drive the hero's whole width. Two lines
+         start at 620px — the width where the last word stops being pushed to a
+         third line — so this sits 30px past that threshold rather than on it.
+         The first line's baseline is what aligns with the title. Re-measure if
+         the tagline size changes. */
+      white-space: nowrap;
+      width: auto;
+    }
+
+    /* One row of four label/value pairs rather than a 2x2 block. max-content
+       columns so each pair is only as wide as its own text, and the 68px gap
+       is the interval between groups. */
+    .case-hero__meta {
+      display: grid;
+      /* Odyssey: one tight row (64px between items), left-aligned with the title. */
+      grid-template-columns: repeat(3, max-content);
+      justify-content: start;
+      column-gap: 64px;
+      row-gap: 0;
+      width: auto;
+      max-width: none;
+      margin-top: 58.5px;
+    }
+    /* Label and value sit on one line. `baseline` rather than `center` because
+       the two are different faces at different sizes — centring their boxes
+       would leave the two runs of text visibly off each other, while their
+       baselines are the line they actually share. */
+    .case-hero__meta .meta-item {
+      min-width: 0;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .case-hero__meta .meta-item__label {
+      font-family: 'Darker Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 23px;
+      line-height: 100%;
+      letter-spacing: 0;
+      margin-bottom: 0;
+      white-space: nowrap;
+    }
+    .case-hero__meta .meta-item__value {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 134%;
+      letter-spacing: 0;
+      margin-top: 0;   /* the pair is a row now, not a stack */
+      white-space: nowrap;
+    }
+
+    .intro-grid .case-section__label { padding-bottom: 22.06px; }  /* 30px less 13.5%, then 15% */
+    .intro-grid .case-section__subheading { padding-bottom: 39px; }
+    /* Section headers and subheaders (base template is 48px / 700). */
+    .case-section__label { font-size: 46px; }
+    .case-section__subheading { font-size: 34px; font-weight: 600; }
+
+    /* Body copy on this page — Crimson Pro 400 / 21px / 134% / 0 tracking. */
+    .case-section p {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 400;
+      font-style: normal;
+      font-size: 21px;
+      line-height: 134%;
+      letter-spacing: 0;
+    }
+
+    /* Every section header and subheader clears 39px before whatever follows.
+       The base stylesheet spends that space two different ways — a label puts
+       37.17px into its own padding-bottom, a subheading puts 5px there and
+       leans on the next element's .mt-8 (32px) for the rest — so the gap was
+       never one number you could set. Both are normalised here: the heading
+       owns the whole 39px, and anything directly after it has its top margin
+       zeroed so nothing stacks on top. */
+    .case-section__label,
+    .case-section__subheading {
+      padding-bottom: 39px;
+      margin-bottom: 0;
+    }
+    /* Section headers sit closer to their content than subheaders: 30px. */
+    .case-section__label { padding-bottom: 22.06px; }  /* 30px less 13.5%, then 15% */
+    .case-section__label + *,
+    .case-section__subheading + *,
+    .case-section__label + * > *,
+    .case-section__subheading + * > * {
+      margin-top: 0;
+    }
+
+    /* Expand affordance — aspect_ratio icon in the upper-right of every
+       expandable lightbox trigger. Ported from the Orthini/Eos template so
+       any future lightbox-enabled image gets identical treatment. */
+    .lightbox-frame { position: relative; display: block; }
+    .lightbox-badge { position: absolute; top: -33.2646px; right: 12px; width: 21.2646px; height: 21.2646px; color: #CDCDB7; pointer-events: none; z-index: 2; }
+    .lightbox-badge svg { display: block; width: 21.2646px; height: 21.2646px; }
+
+    /* Low/Mid Fidelity horizontal parallax carousel. Frames scale/fade via
+       JS (scroll-linked) between a centered "full size" state and a
+       reduced 85%-scale/40%-opacity state as they move away from center.
+       23% wider than the shared 680px column, breaking out of the narrow
+       text column (same bleed technique as the Brand Design screenshots
+       below), with a long, multi-stop mask fade on both edges so the
+       fade-out reads as a soft gradient instead of a visible cutoff line.
+       Shared by every .lofi-carousel instance (Low/Mid + High Fidelity). */
+    .lofi-carousel {
+      width: 123%;
+      max-width: 123%;
+      margin-left: -11.5%;
+      margin-right: -11.5%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 40px 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      cursor: grab;
+      -webkit-mask-image: linear-gradient(to right, transparent, rgba(0,0,0,0.06) 20px, rgba(0,0,0,0.16) 45px, rgba(0,0,0,0.3) 75px, rgba(0,0,0,0.48) 110px, rgba(0,0,0,0.68) 145px, rgba(0,0,0,0.86) 180px, black 220px, black calc(100% - 220px), rgba(0,0,0,0.86) calc(100% - 180px), rgba(0,0,0,0.68) calc(100% - 145px), rgba(0,0,0,0.48) calc(100% - 110px), rgba(0,0,0,0.3) calc(100% - 75px), rgba(0,0,0,0.16) calc(100% - 45px), rgba(0,0,0,0.06) calc(100% - 20px), transparent);
+      mask-image: linear-gradient(to right, transparent, rgba(0,0,0,0.06) 20px, rgba(0,0,0,0.16) 45px, rgba(0,0,0,0.3) 75px, rgba(0,0,0,0.48) 110px, rgba(0,0,0,0.68) 145px, rgba(0,0,0,0.86) 180px, black 220px, black calc(100% - 220px), rgba(0,0,0,0.86) calc(100% - 180px), rgba(0,0,0,0.68) calc(100% - 145px), rgba(0,0,0,0.48) calc(100% - 110px), rgba(0,0,0,0.3) calc(100% - 75px), rgba(0,0,0,0.16) calc(100% - 45px), rgba(0,0,0,0.06) calc(100% - 20px), transparent);
+    }
+    .lofi-carousel::-webkit-scrollbar { display: none; }
+    .lofi-carousel.is-dragging { cursor: grabbing; }
+    .lofi-carousel__track {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      width: max-content;
+      padding: 0 calc(50% - 166.0512px);
+    }
+    .lofi-carousel__frame {
+      flex: 0 0 auto;
+      width: 332.1024px;
+      transform: scale(1);
+      transform-origin: top center;
+      opacity: 1;
+      will-change: transform, opacity;
+    }
+    .lofi-carousel__frame img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Reusable Components auto-scrolling strip: same 123%-wide breakout and
+       edge-fade mask as the Low/Mid and High Fidelity parallax carousels
+       above. Its content (a 4x-scaled version of the component sheet)
+       auto-scrolls left-to-right, pauses at the end, then loops back to
+       the start. */
+    .ui-carousel {
+      width: 123%;
+      max-width: 123%;
+      margin-left: -11.5%;
+      margin-right: -11.5%;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent, rgba(0,0,0,0.06) 10px, rgba(0,0,0,0.16) 22.5px, rgba(0,0,0,0.3) 37.5px, rgba(0,0,0,0.48) 55px, rgba(0,0,0,0.68) 72.5px, rgba(0,0,0,0.86) 90px, black 110px, black calc(100% - 110px), rgba(0,0,0,0.86) calc(100% - 90px), rgba(0,0,0,0.68) calc(100% - 72.5px), rgba(0,0,0,0.48) calc(100% - 55px), rgba(0,0,0,0.3) calc(100% - 37.5px), rgba(0,0,0,0.16) calc(100% - 22.5px), rgba(0,0,0,0.06) calc(100% - 10px), transparent);
+      mask-image: linear-gradient(to right, transparent, rgba(0,0,0,0.06) 10px, rgba(0,0,0,0.16) 22.5px, rgba(0,0,0,0.3) 37.5px, rgba(0,0,0,0.48) 55px, rgba(0,0,0,0.68) 72.5px, rgba(0,0,0,0.86) 90px, black 110px, black calc(100% - 110px), rgba(0,0,0,0.86) calc(100% - 90px), rgba(0,0,0,0.68) calc(100% - 72.5px), rgba(0,0,0,0.48) calc(100% - 55px), rgba(0,0,0,0.3) calc(100% - 37.5px), rgba(0,0,0,0.16) calc(100% - 22.5px), rgba(0,0,0,0.06) calc(100% - 10px), transparent);
+    }
+    .ui-carousel__track {
+      display: flex;
+      width: max-content;
+    }
+    .ui-carousel__track img {
+      display: block;
+      height: auto;
+      max-width: none;
+      border-radius: 6px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Divider rules are drawn by divider-grid.js as a row of matrix squares —
+       the same lattice, size and pitch as the homepage grid and the Eos case
+       study. The original hairlines are kept in the box model (so nothing
+       shifts) but made transparent. Keeping this here rather than in
+       divider-grid.js means a failure to load the script leaves the plain
+       rules visible instead of leaving the page with no dividers at all. */
+    .case-hero { border-bottom-color: transparent; }
+    .case-section + .case-section { border-top-color: transparent; }
+    .footer { border-top-color: transparent; }
   </style>
 </head>
 <body>
-<a href="index.html" class="home-square" aria-label="Home" style="position:fixed;top:45px;left:56px;width:44.86px;height:44.86px;border-radius:9px;background:#7B9C29;z-index:300;"></a>
-
+<!-- Brand logo. Sized off the nav, not off itself: its top edge is the top edge
+     of the first nav square and its bottom edge is the bottom edge of the last
+     one, which makes its height 146.219 - 47.484 = 98.734px. The 47.484 is not
+     the nav's own 45px top — in the vertical stack each item is as tall as its
+     26px label line box and the 21.034px square is centred in it, so every square
+     sits (26 - 21.034) / 2 = 2.484px lower than the item holding it.
+     Width follows from the file's native 198:207 aspect; setting both edges and
+     letting the width fall out is what keeps the glyph from squashing. -->
 <nav class="site-nav" aria-label="Site navigation">
-  <a href="work.html" class="site-nav__item">
+  <a href="index.html#work" class="site-nav__item">
     <span class="site-nav__label">Work</span><div class="site-nav__square"></div>
   </a>
-  <a href="about.html" class="site-nav__item">
+  <a href="index.html#about" class="site-nav__item">
     <span class="site-nav__label">About</span><div class="site-nav__square"></div>
   </a>
   <a href="mailto:gabrielgglasser@gmail.com" class="site-nav__item">
@@ -36,212 +345,202 @@
 
 <main class="page">
   <header class="case-hero">
-    <div class="container">
-      <h1 class="case-hero__title fade-in">Spotify Odyssey</h1>
-      <p class="fade-in">A new feature concept for Spotify that makes music discovery feel like an intentional, curated journey — not a passive algorithm.</p>
-      <div class="case-hero__meta fade-in">
-        <div class="meta-item">
-          <div class="meta-item__label">Tools</div>
-          <div class="meta-item__value">Figma, Claude</div>
+    <div class="container container--narrow">
+      <!-- Title/tagline and the meta row share one shrink-to-fit wrapper, so
+           both start on the same left edge. margin-left:-10% is the same pull
+           the body copy column uses, so that edge IS the copy's edge and stays
+           on it as the viewport resizes. max-width is `none`, not 100%: the
+           parent .container--narrow is capped at --text-max-width (680px), and
+           100% would clamp the four-across meta row straight back to that. -->
+      <div style="width:120%; max-width:none; margin-left:-10%; margin-right:0;">
+        <div style="display:flex; flex-direction:column; align-items:flex-start; gap:0;">
+          <h1 class="case-hero__title case-hero__title--logo fade-in" style="line-height:0; margin:0 0 14px;"><img src="images/SpotifyLogoGreen.png" alt="Odyssey" style="display:block; width:392.84px; max-width:100%; height:auto;"></h1>
+          <p class="case-hero__tagline fade-in" style="margin-top:-4px;">Turning music discovery into an intentional journey.</p>
         </div>
-        <div class="meta-item">
-          <div class="meta-item__label">Timeline</div>
-          <div class="meta-item__value">10 weeks</div>
-        </div>
-        <div class="meta-item">
-          <div class="meta-item__label">Prototype</div>
-          <div class="meta-item__value"><a href="#" target="_blank" rel="noopener">Prototype Link</a></div>
+        <div class="case-hero__meta fade-in">
+          <div class="meta-item">
+            <div class="meta-item__label">Role</div>
+            <div class="meta-item__value">Product Designer</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-item__label">Timeline</div>
+            <div class="meta-item__value">10 weeks</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-item__label">Tools</div>
+            <div class="meta-item__value">Figma, Claude</div>
+          </div>
         </div>
       </div>
     </div>
   </header>
 
-  <div class="container">
-    <div class="img-placeholder img-placeholder--tall fade-in">
-      <span class="img-placeholder__icon">🖼</span>
-      <span class="img-placeholder__label">Cover image</span>
-    </div>
-  </div>
-
   <div class="case-body">
     <div class="container container--narrow">
 
-      <!-- BACKGROUND -->
+      <!-- BACKGROUND / RESEARCH / SOLUTION / DESIGN STRATEGY — one 2x2 grid,
+           the same shape as the Eos intro block, so divider-grid.js can find it
+           by the .intro-grid class and draw the matrix cross through its two
+           gaps. The script needs exactly four cells in two rows; it bails
+           otherwise. These were two separate .case-section blocks of two flex
+           columns each, with a hairline rule between them — the cross now does
+           that rule's job, from inside the figure rather than across it.
+           Making it a real grid (rows, not columns) is also what makes Solution
+           and Design Strategy start on the same line regardless of how long the
+           Background/Research copy runs: both sit in row 2, and their own top
+           padding/margin is zeroed so the row edge IS the top of the type. -->
       <section class="case-section fade-in">
-        <div class="case-section__label">Background</div>
-        <p>This project started as a personal frustration. I use Spotify daily, and I've never been satisfied with it's ability to introduce me to new music that I actually like. I've always felt there was a gap for people like me who want to explore a certain area of music with intention, and care about the context along the way. For people who think of music discovery as something meaningful — an identity, a practice, a conversation — Spotify offers very little.</p>
-        <p>The brief asked me to add a feature to an existing product. I chose this problem because it felt charged for me, and because I suspected others shared it.</p>
-
-        <h3 class="case-section__subheading">The Problem</h3>
-        <p>Dedicated music listeners need a way to discover new music on Spotify that feels intentional and context-driven — not like something that happened to them while they weren't paying attention.</p>
-
-        <h3 class="case-section__subheading">The Solution</h3>
-        <p>Odyssey — a new Spotify feature that delivers scheduled, AI-guided listening sessions built around a prompt the user writes. Each session pairs unfamiliar songs with contextual information about the artist, the music, and why it connects to what the user already loves. Discovery becomes a thing you do, not a thing that's done to you.</p>
+        <div class="intro-grid" style="display:grid; grid-template-columns:repeat(2, minmax(280px, 1fr)); align-items:baseline; column-gap:60px; row-gap:74px; width:120%; max-width:120%; margin-left:-10%; margin-right:-10%;">
+          <div>
+            <div class="case-section__label">Background / Problem</div>
+            <p>I use Spotify daily and felt a gap for listeners who want music discovery to feel intentional, rather than a passive, algorithmic guess. The brief asked for a feature addition to an existing product, so I designed for dedicated music enthusiasts who want discovery that's intentional and context-driven, not passive.</p>
+          </div>
+          <div>
+            <div class="case-section__label">Research</div>
+            <p style="margin-bottom:27.8px;">Interviews surfaced two patterns:</p>
+            <p style="margin-bottom:27.8px;"><strong>Intentionality:</strong> participants wanted to seek music out themselves through artist rabbit holes, full albums and interviews, not have it served passively.</p>
+            <p><strong>Context:</strong> participants left Spotify for Wikipedia and YouTube because that information made the music matter more. Both pointed to the same direction: discovery needed to feel active and informed.</p>
+          </div>
+          <div>
+            <div class="case-section__label" style="margin-top:0; padding-top:0;">Solution</div>
+            <p>Odyssey: scheduled, AI-guided listening sessions built around a user prompt, pairing unfamiliar songs with context on the artist and why it connects to what the user already loves. Discovery becomes something you do, not something done to you.</p>
+          </div>
+          <div>
+            <div class="case-section__label" style="margin-top:0; padding-top:0;">Design Strategy</div>
+            <p>Odyssey had to feel native inside Spotify's system. My rule: 80% of every screen should feel like Spotify, and 20% feeling new. I built outward from cloned Spotify screens, then asked what one change would make each screen distinctly Odyssey — forcing every departure to earn its place.</p>
+            <img src="images/Spotify design strategy.png" alt="Spotify design strategy" class="fade-in mt-8" style="display:block; width:99.658944%; max-width:none; height:auto; border-radius:6px; margin-left:0; margin-right:auto;" />
+          </div>
+        </div>
       </section>
 
-      <!-- RESEARCH -->
+      <!-- USER FLOWS → LOW/MID FIDELITY → NOT A PLAYLIST → BRAND DESIGN.
+           "Not a Playlist. Not a Radio Show." sits after the lo-fi work on
+           purpose: its own copy opens "in mid-fidelity", so it only reads
+           correctly once the wireframes above it have happened. -->
       <section class="case-section fade-in">
-        <div class="case-section__label">Research</div>
+        <div class="case-section__label" style="margin-left:-10%; margin-right:auto;">User Flows</div>
+        <img src="images/Spotify User Flows.webp" alt="Spotify user flows" class="case-img lightbox-trigger mt-8" style="cursor:zoom-in; width:auto; height:390px; max-width:100%; object-fit:contain; display:block; margin-left:auto; margin-right:auto;" />
 
-        <div class="img-placeholder fade-in">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">View fullsize</span>
-        </div>
+        <div class="case-section__label" style="margin-top:80px; margin-left:-10%; margin-right:auto;">Low/Mid Fidelity</div>
 
-        <h3 class="case-section__subheading">User Interviews</h3>
-        <p>I interviewed 5 music listeners with varying levels of engagement — from casual streamers to musicians who treat discovery as a daily practice. My goal was to understand how people currently find new music, what's working, and where Spotify is falling short.</p>
-        <p>The clearest pattern that emerged was around intentionality. Most participants didn't want music served to them passively — they wanted to seek it out, on their own terms. They went down artist rabbit holes, listened to albums front to back, looked up interviews, and read about producers and influences. The act of discovering music was part of the value. Spotify's algorithms and focus on playlists doesn't satisfy that.</p>
-        <p>The other consistent thread was context. Several participants said they regularly went outside Spotify — to Wikipedia, YouTube interviews and music journalism — to learn about music they'd just discovered. That information made the music mean more, and Spotify provided almost none of that.</p>
-
-        <h3 class="case-section__subheading">Insights</h3>
-        <div class="img-placeholder fade-in">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">Insights</span>
-        </div>
-        <p>These two insights pointed in the same direction: the feature needed to make discovery feel like something the user was actively doing, with a real sense of purpose and information behind it.</p>
-
-        <h3 class="case-section__subheading">Personas</h3>
-        <p>Ricardo is a 32-year-old musician for whom discovery isn't just a preference — it's central to his creative identity. He represents the user this feature is most directly designed for: someone for whom Spotify's current offering is a genuine source of frustration, and for whom getting discovery right would be genuinely meaningful.</p>
-
-        <div class="persona-grid">
-          <div class="persona-card">
-            <div class="persona-card__name">Ricardo</div>
-            <div class="img-placeholder fade-in">
-              <span class="img-placeholder__icon">🖼</span>
-              <span class="img-placeholder__label">Persona</span>
-            </div>
+        <p style="margin-left:-10%; margin-right:auto;">The screens that required the most iteration were the session setup flow and the session recap screen — both of which were tested at lo-fi before moving forward.</p>
+        <div class="lofi-carousel fade-in mt-8" id="lofi-carousel">
+          <div class="lofi-carousel__track" id="lofi-carousel-track">
+            <div class="lofi-carousel__frame"><img src="images/Spotify lofi1.png" alt="Spotify low fidelity wireframe 1" /></div>
+            <div class="lofi-carousel__frame"><img src="images/Spotify lofi2.png" alt="Spotify low fidelity wireframe 2" /></div>
+            <div class="lofi-carousel__frame"><img src="images/Spotify lofi3.png" alt="Spotify low fidelity wireframe 3" /></div>
+            <div class="lofi-carousel__frame"><img src="images/Spotify lofi4.png" alt="Spotify low fidelity wireframe 4" /></div>
+            <div class="lofi-carousel__frame"><img src="images/Spotify lofi5.png" alt="Spotify low fidelity wireframe 5" /></div>
           </div>
         </div>
 
-        <h3 class="case-section__subheading">Project Goals</h3>
-        <div class="img-placeholder fade-in">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">Project Goals</span>
+        <div class="case-section__label" style="margin-top:80px; margin-left:-10%; margin-right:auto;">Not a Playlist. Not a Radio Show.</div>
+        <p style="margin-left:-10%; margin-right:auto;">In mid-fidelity, testing feedback and Spotify's launch of a similar AI playlist beta made me doubt the concept's differentiation. My mentor asked: is this a playlist, a radio show, or something else? A playlist is passive; a radio show is live but not user-shaped. Odyssey needed to be something else — a scheduled, prompt-driven journey the user builds over time, each session a chapter. That clarity unlocked the high-fidelity direction.</p>
+
+        <div class="case-section__label" style="margin-top:80px; margin-left:-10%; margin-right:auto;">Brand Design</div>
+        <p style="margin-left:-10%; margin-right:auto;">Odyssey needed its own visual identity within Spotify's existing design system. I introduced a gold brand color to signal that this was a distinct mode within the app. The goal was to feel premium and immersive — like the app had shifted into a different register. Odyssey Gold evokes exploration, sincerity and excitement. It's a welcome natural-feeling brightness among Spotify's otherwise black and unnatural green.</p>
+        <div class="mt-8" style="display:flex; flex-direction:row; align-items:center; justify-content:flex-start; gap:173px; margin-top:78px; width:120%; max-width:120%; margin-left:-10%; margin-right:-10%; padding:0; box-sizing:border-box; flex-wrap:wrap;">
+          <div class="fade-in" style="display:flex; flex-direction:column; align-items:flex-start; flex:0 0 auto; max-width:100%;">
+            <img src="images/Spotify color-swatch.png" alt="Odyssey gold colour swatch" style="display:block; width:132.68px; max-width:100%; height:auto; border-radius:6px;" />
+          </div>
+          <div class="fade-in" style="display:flex; flex-direction:column; align-items:flex-start; flex:0 0 auto; max-width:100%;">
+            <div style="display:flex; flex-direction:row; align-items:flex-end; gap:48px;">
+              <img src="images/Spotify type-montserrat.png" alt="Montserrat" style="display:block; width:179.13px; height:auto;" />
+              <img src="images/Spotify type-fira.png" alt="Fira Mono" style="display:block; width:165.13px; height:auto;" />
+            </div>
+          </div>
+        </div>
+        <img src="images/Spotify branddesignscreenshots-phones.webp" alt="Spotify brand design screenshots" class="fade-in mt-8" style="display:block; width:120%; max-width:120%; height:auto; border-radius:6px; margin-left:-10%; margin-right:-10%;" />
+        <!-- Notes for each screen, set as body text. Columns sit under the same
+             x positions the green callouts used to occupy in the image (as % of
+             the image width), so each note lines up under its screen. -->
+        <div class="brand-notes fade-in mt-8" style="display:grid; grid-template-columns:2.66% 20.14% 4.63% 20.27% 4.55% 20.27% 2.4% 20.27%; align-items:start; width:120%; max-width:120%; margin-left:-10%; margin-right:-10%;">
+          <p style="grid-row:1; grid-column:2; margin:0; max-width:none;">A subtle grid pattern gives texture and contributes to the brand's outer-space aesthetic.</p>
+          <p style="grid-row:1; grid-column:4; margin:0; max-width:none;">Users only get a preview of the next session, staying true to an intentional pacing that's at the heart of the feature. It feels purposefully restrained and grounded in a world of bottomless feeds.</p>
+          <p style="grid-row:1; grid-column:6; margin:0; max-width:none;">Play/pause takes on the glow of the album art colors, evoking an immersion in the present song + moment. This moment is connected to others future and past by a thread of light, your musical Odyssey.</p>
+          <p style="grid-row:1; grid-column:8; margin:0; max-width:none;">The player has been stripped down. The only familiar button allowed to stay is “Add to playlist”. The rest clear out to allow breathing room for an immersive, spatial visualization of your path ahead. Odyssey Pulse, the heartbeat of the feature, is added and given prominence.</p>
+        </div>
+
+        <div class="case-section__label" style="margin-top:80px; margin-left:-10%; margin-right:auto;">High Fidelity</div>
+        <div class="lofi-carousel fade-in mt-8" id="hifi-carousel">
+          <div class="lofi-carousel__track">
+            <div class="lofi-carousel__frame"><img src="images/Spotify hifi1.webp" alt="Spotify high fidelity wireframe 1" /></div>
+            <div class="lofi-carousel__frame"><img src="images/Spotify hifi2.webp" alt="Spotify high fidelity wireframe 2" /></div>
+            <div class="lofi-carousel__frame"><img src="images/Spotify hifi3.webp" alt="Spotify high fidelity wireframe 3" /></div>
+            <div class="lofi-carousel__frame"><img src="images/Spotify hifi4.webp" alt="Spotify high fidelity wireframe 4" /></div>
+            <div class="lofi-carousel__frame"><img src="images/Spotify hifi5.webp" alt="Spotify high fidelity wireframe 5" /></div>
+            <div class="lofi-carousel__frame"><img src="images/Spotify hifi 6.webp" alt="Spotify high fidelity wireframe 6" /></div>
+            <div class="lofi-carousel__frame"><img src="images/Spotify hifi 7.webp" alt="Spotify high fidelity wireframe 7" /></div>
+            <div class="lofi-carousel__frame"><img src="images/Spotify hifi 9.webp" alt="Spotify high fidelity wireframe 9" /></div>
+            <div class="lofi-carousel__frame"><img src="images/Spotify hifi 10.webp" alt="Spotify high fidelity wireframe 10" /></div>
+          </div>
+        </div>
+
+        <div class="case-section__label" style="margin-top:80px; margin-left:-10%; margin-right:auto;">Reusable Components</div>
+        <div class="ui-carousel fade-in" id="ui-carousel" style="margin-top:66.3px;">
+          <div class="ui-carousel__track" id="ui-carousel-track">
+            <img src="images/Spotify components carousel.webp" alt="Spotify UI component library" />
+          </div>
         </div>
       </section>
 
-      <!-- IDEATION -->
+      <!-- TESTING -->
       <section class="case-section fade-in">
-        <div class="case-section__label">Ideation</div>
-
-        <h3 class="case-section__subheading">The Problem Statement</h3>
-        <div class="img-placeholder fade-in">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">The Problem Statement</span>
-        </div>
-
-        <h3 class="case-section__subheading">"How might we" Questions</h3>
-        <div class="img-placeholder fade-in">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">"How might we" Questions</span>
-        </div>
-
-        <h3 class="case-section__subheading">Design strategy</h3>
-        <p>Because Odyssey lives inside an existing product with an established design language, the feature needed to feel native — not bolted on. My working principle throughout the entire design process was that 80% of every screen should feel like Spotify, and 20% should feel like something new. I started by cloning existing Spotify screens and building outward from them: matching type scale, spacing, and interaction patterns that users already knew.</p>
-        <p>From that foundation, I asked: what's the one thing on this screen I can change to make it feel like Odyssey?</p>
-        <p>This constraint made the design stronger. It forced specificity — each departure from Spotify's conventions had to be intentional and earn its place.</p>
-
-        <h3 class="case-section__subheading">Defining the Solution</h3>
-        <h3 class="case-section__subheading">The Feature</h3>
-        <div class="img-placeholder fade-in">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">The Feature</span>
-        </div>
-        <p>Getting to this definition took longer than expected. Half-way through the mid-fidelity phase, a combination of testing feedback and the discovery that Spotify had launched a similar AI playlist beta feature made me question whether the concept had enough differentiation.</p>
-        <p>The question my mentor pushed me on was one I hadn't answered clearly enough:</p>
-        <blockquote>is this a playlist, a live radio show, or something else entirely?</blockquote>
-        <p>Answering that question changed the design. A playlist is passive — a list of songs you can play whenever. A radio show is live and linear, but you don't create it. Odyssey needed to be something new: a scheduled, prompt-driven journey that the user builds and influences over time, with each session feeling like a chapter.</p>
-        <p>That distinction had real design implications — it meant sessions needed to feel distinct from each other, that there should be a sense of narrative progression, and that feedback needed to connect visibly to what came next. Once that was clear, the high-fidelity direction became much easier to execute.</p>
-
-        <h3 class="case-section__subheading">User Flows</h3>
-        <div class="img-placeholder fade-in">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">User Flows</span>
-        </div>
-
-        <h3 class="case-section__subheading">Low and Mid-fidelity</h3>
-        <h3 class="case-section__subheading">Wire-framing, Low and Mid-fidelity</h3>
-        <div class="img-placeholder img-placeholder--tall fade-in">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">Wire-framing, Low and Mid-fidelity</span>
-        </div>
-        <p>The lo-fi to mid-fi progression was where the structural logic of the feature got worked out. The screens that required the most iteration were the session setup flow and the session recap screen — both of which were tested at lo-fi before moving forward.</p>
-
-        <h3 class="case-section__subheading">Brand Design</h3>
-        <p>Odyssey needed its own visual identity within Spotify's existing design system. Spotify's palette is predominantly black, white text and their signature green. For Odyssey, I introduced a gold to signal that this was a distinct mode within the app. The goal was to feel premium and immersive — like the app had shifted into a different register.</p>
-        <div class="img-placeholder img-placeholder--tall fade-in">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">Brand Design</span>
-        </div>
-        <p>Odyssey Gold evokes exploration, sincerity and excitement. It's a welcome natural-feeling brightness among Spotify's otherwise black and unnatural green.</p>
-        <div class="img-placeholder fade-in">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">Odyssey Gold</span>
-        </div>
-
-        <h3 class="case-section__subheading">High Fidelity Wireframing</h3>
-        <div class="img-placeholder img-placeholder--tall fade-in">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">High Fidelity Wireframing</span>
-        </div>
-        <div class="img-placeholder img-placeholder--tall fade-in">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">High Fidelity Wireframing</span>
-        </div>
-        <div class="img-placeholder img-placeholder--tall fade-in">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">High Fidelity Wireframing</span>
-        </div>
-        <div class="img-placeholder img-placeholder--tall fade-in">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">High Fidelity Wireframing</span>
-        </div>
-        <div class="img-placeholder img-placeholder--tall fade-in">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">High Fidelity Wireframing</span>
-        </div>
-        <div class="img-placeholder img-placeholder--tall fade-in">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">High Fidelity Wireframing</span>
-        </div>
-
-        <h3 class="case-section__subheading">UI Component Library</h3>
-        <div class="img-placeholder img-placeholder--tall fade-in">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">UI Component Library</span>
-        </div>
-      </section>
-
-      <!-- PROTOTYPING & TESTING -->
-      <section class="case-section fade-in">
-        <div class="case-section__label">Prototyping &amp; Usability Testing</div>
-        <p>I tested across two rounds — lo-fidelity and high-fidelity — with 5 participants each. The two task flows were:</p>
-        <p>1) Set up a new Odyssey</p>
-        <p>2) Enjoy a listening session and give feedback on a song.</p>
-
-        <h3 class="case-section__subheading">Iterations made</h3>
-        <p>One participant said he wouldn't use scheduled sessions at all — he'd rather get all the songs in a playlist now. This made me question the scheduled format for a moment, but when I looked at what the other four participants had said, the picture was clearer: the scheduled format was exactly what differentiated Odyssey from a playlist.</p>
-        <p>The user who didn't want it wasn't the target user. Designing for him would have meant designing away from the core value of the feature. I kept the scheduled sessions.</p>
+        <div class="case-section__label" style="margin-left:-10%; margin-right:auto;">Testing</div>
+        <p style="margin-left:-10%; margin-right:auto;">Across two rounds of participants, one said he'd rather get all songs in a playlist now. He didn't want to wait. But the other four confirmed the scheduled format was exactly what differentiated Odyssey. He wasn't the target user — designing for him would've designed away the feature's core value. I kept scheduled sessions.</p>
+        <img src="images/Spotify iterations before and after.webp" alt="Spotify iterations before and after" class="fade-in mt-8" style="display:block; width:132.081%; max-width:132.081%; height:auto; border-radius:6px; margin-left:-16.041%; margin-right:-16.041%;" />
       </section>
 
       <!-- FINAL DESIGN -->
       <section class="case-section fade-in">
-        <div class="case-section__label">Final Design</div>
-        <p>The final prototype covers the full Odyssey experience: discovering the feature on the Spotify home screen, writing a prompt and setting up a new Odyssey, receiving a notification for a listening session, playing through a session with live song context, giving feedback, and viewing the session summary.</p>
-        <div class="img-placeholder img-placeholder--tall fade-in">
-          <span class="img-placeholder__icon">🖼</span>
-          <span class="img-placeholder__label">Final Design — Prototype Video</span>
+        <div class="case-section__label" style="margin-left:-10%; margin-right:auto;">Final Design</div>
+        <p style="margin-left:-10%; margin-right:auto;">The final prototype covers the full Odyssey experience: discovering the feature on the Spotify home screen, writing a prompt and setting up a new Odyssey, receiving a notification for a listening session, playing through a session with live song context, giving feedback, and viewing the session summary.</p>
+
+        <div style="display:flex; flex-direction:row; justify-content:center; align-items:flex-start; gap:200px; flex-wrap:wrap; margin-top:53.44px;">
+          <div style="display:flex; flex-direction:column; align-items:center; position:relative; margin-top:29px;">
+            <!-- Title, with "Hover to play" centred under it. -->
+            <div class="hover-hint" style="display:flex; flex-direction:column; align-items:center; gap:6px; margin:0 0 29.58px;">
+              <div style="display:flex; flex-direction:row; align-items:center; gap:10px;">
+                <h3 class="case-section__subheading" style="margin:0; padding-bottom:0; width:auto; text-align:center; white-space:nowrap;">Create your Odyssey</h3>
+              </div>
+              <span style="font-family:'Darker Grotesque', sans-serif; font-weight:600; font-size:19px; line-height:100%; letter-spacing:0.02em; color:#5D5E56;">Hover to play</span>
+            </div>
+            <div style="position:relative;">
+              <video class="final-design-video" src="images/SpotifyFinalDesignRecording1.mp4" style="display:block; width:300px; max-width:100%; height:auto; border-radius:8px; clip-path:inset(1.5px round 8px); mix-blend-mode:multiply;" muted loop playsinline preload="auto"></video>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center; position:relative; margin-top:29px;">
+            <!-- Title, with "Hover to play" centred under it. -->
+            <div class="hover-hint" style="display:flex; flex-direction:column; align-items:center; gap:6px; margin:0 0 29.58px;">
+              <div style="display:flex; flex-direction:row; align-items:center; gap:10px;">
+                <h3 class="case-section__subheading" style="margin:0; padding-bottom:0; width:auto; text-align:center; white-space:nowrap;">First listening session</h3>
+              </div>
+              <span style="font-family:'Darker Grotesque', sans-serif; font-weight:600; font-size:19px; line-height:100%; letter-spacing:0.02em; color:#5D5E56;">Hover to play</span>
+            </div>
+            <div style="position:relative;">
+              <video class="final-design-video" src="images/SpotifyFinalDesignRecording2.mp4" style="display:block; width:300px; max-width:100%; height:auto; border-radius:8px; clip-path:inset(1.5px round 8px); mix-blend-mode:multiply;" muted loop playsinline preload="auto"></video>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- KEY LEARNINGS -->
       <section class="case-section fade-in">
-        <div class="case-section__label">Key Learnings</div>
-        <p>The most important lesson from this project was about the cost of not defining a feature precisely enough before entering high fidelity. Mid-way through the project, I hit a wall: testing feedback raised doubts, and the discovery that Spotify had launched a similar beta feature made me question whether what I was building was differentiated enough. The instinct in that moment was to push forward and figure it out in the design. The better call — which I eventually made — was to stop and answer a set of foundational questions first. Is this a playlist? A radio show? Something else? The answers had design implications I needed to understand before they became hard to change.</p>
-        <p>I also learned how to work productively within constraints. Designing inside Spotify's existing design system could have felt limiting. Instead, having the 80/20 rule as a working principle made defining Odyssey feel more clear — every screen started from a stable foundation, and every departure from that foundation had to justify itself. That discipline made the feature feel coherent.</p>
-        <p>What I found most interesting about this project was the challenge of creating something that went against the grain of most consumer apps, in that it asked a person to wait. The fun challenge was to create an experience that slowed a person down, while simultaneously keeping them engaged.</p>
-        <p>Where the project fell most short was in the visual execution of the player experience. The concept deserved a more robust, interactive 3D rendering to fully convey the intended immersive concept of the "Odyssey path". Figma just couldn't properly represent it.</p>
+        <div class="case-section__label" style="margin-left:-10%; margin-right:auto;">What I Learned</div>
+        <p style="margin-left:-10%; margin-right:auto;">Not defining the feature precisely enough before high-fidelity cost me time and confidence. Naming what Odyssey wasn't — a playlist, a radio show — is what let me build with conviction. The 80/20 rule helped me feel confident I was meeting user expectations while still exciting them. The most interesting challenge was building something that asks users to wait, while still keeping them engaged. Where it fell short: the player experience needed a more immersive, interactive rendering than Figma could deliver.</p>
       </section>
+
+      <!-- Hover-to-play for the Final Design clips. This lives after the last
+           .case-section rather than between two of them: the section dividers
+           are drawn on `.case-section + .case-section`, and an element of any
+           kind sitting between two sections breaks that adjacent-sibling match
+           — which silently cost "What I Learned" its rule above. -->
+      <script>
+        document.querySelectorAll('.final-design-video').forEach(function (v) {
+          v.addEventListener('mouseenter', function () { v.play(); });
+          v.addEventListener('mouseleave', function () { v.pause(); v.currentTime = 0; });
+        });
+      </script>
 
     </div>
   </div>
@@ -264,11 +563,317 @@
   </footer>
 </main>
 
-<script src="script.js"></script>
+<div id="lightbox-backdrop" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.6);">
+  <div id="lightbox-card" class="lightbox-overlay" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#FFFFFD;border-radius:12px;padding:32px;box-sizing:border-box;max-width:90vw;max-height:90vh;overflow:auto;">
+    <div id="lightbox-content" style="display:flex;align-items:center;gap:16px;"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Parallax carousel behavior: as each frame's center moves away from the
+  // carousel's center, it shrinks to 85% scale and fades to 40% opacity;
+  // the centered frame stays at 100% scale/opacity. Applies symmetrically
+  // to both the incoming (right) and outgoing (left) frames. Shared across
+  // every ".lofi-carousel" instance on the page (Low/Mid Fidelity and High
+  // Fidelity Wireframing use identical settings).
+  var carousels = Array.prototype.slice.call(document.querySelectorAll('.lofi-carousel'));
+  carousels.forEach(function (carousel) {
+    var frames = Array.prototype.slice.call(carousel.querySelectorAll('.lofi-carousel__frame'));
+    var MIN_SCALE = 0.85;
+    var MIN_OPACITY = 0.4;
+
+    function updateCarousel() {
+      var containerRect = carousel.getBoundingClientRect();
+      var containerCenter = containerRect.left + containerRect.width / 2;
+      frames.forEach(function (frame) {
+        var rect = frame.getBoundingClientRect();
+        var frameCenter = rect.left + rect.width / 2;
+        var step = rect.width + 20; // one frame + gap = distance to the next slot
+        var DEADZONE = 0.35; // fraction of step that stays at full opacity/scale
+        var raw = Math.abs(frameCenter - containerCenter) / step;
+        var t = raw <= DEADZONE ? 0 : Math.min((raw - DEADZONE) / (1 - DEADZONE), 1);
+        var scale = 1 - (1 - MIN_SCALE) * t;
+        var opacity = 1 - (1 - MIN_OPACITY) * t;
+        frame.style.transform = 'scale(' + scale.toFixed(4) + ')';
+        frame.style.opacity = opacity.toFixed(4);
+      });
+    }
+
+    var ticking = false;
+    function requestUpdate() {
+      if (!ticking) {
+        window.requestAnimationFrame(function () {
+          updateCarousel();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }
+    carousel.addEventListener('scroll', requestUpdate, { passive: true });
+
+    // Eased "cushy" scrolling: wheel/trackpad input nudges a target position,
+    // and an animation loop glides the carousel toward it instead of jumping
+    // straight there. This softens both the scroll motion and the resulting
+    // parallax scale/opacity changes, which otherwise updated in lockstep
+    // with raw, un-damped input.
+    var target = carousel.scrollLeft;
+    var raf = null;
+    var animating = false;
+    var maxScroll = 0;
+    function refreshMaxScroll() {
+      maxScroll = carousel.scrollWidth - carousel.clientWidth;
+    }
+    refreshMaxScroll();
+    window.addEventListener('resize', refreshMaxScroll);
+
+    function glide() {
+      var current = carousel.scrollLeft;
+      var diff = target - current;
+      if (Math.abs(diff) < 0.5) {
+        carousel.scrollLeft = target;
+        animating = false;
+        raf = null;
+        requestUpdate();
+        return;
+      }
+      animating = true;
+      carousel.scrollLeft = current + diff * 0.14; // easing factor — lower = softer/cushier
+      requestUpdate();
+      raf = window.requestAnimationFrame(glide);
+    }
+    function animateTo(newTarget) {
+      target = Math.max(0, Math.min(newTarget, maxScroll));
+      if (!raf) raf = window.requestAnimationFrame(glide);
+    }
+    // Keep the glide target in sync with scroll positions we didn't drive
+    // ourselves (native touch momentum, scrollbar drag, etc).
+    carousel.addEventListener('scroll', function () {
+      if (!animating) target = carousel.scrollLeft;
+    }, { passive: true });
+
+    // Convert vertical wheel input into horizontal scroll so desktop mouse
+    // users (not just trackpad users) can scrub through the carousel. Input
+    // is damped and eased rather than applied 1:1, so it feels soft instead
+    // of jerky.
+    carousel.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        animateTo(target + e.deltaY * 0.5);
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    // Click-and-drag support for desktop mouse users (no trackpad / wheel).
+    // Dragging still tracks the cursor directly for responsiveness; letting
+    // go hands off cleanly to the eased glide for any further wheel input.
+    var isDown = false;
+    var dragStartX = 0;
+    var dragStartScroll = 0;
+    carousel.addEventListener('mousedown', function (e) {
+      isDown = true;
+      animating = false;
+      raf = null;
+      carousel.classList.add('is-dragging');
+      dragStartX = e.pageX;
+      dragStartScroll = carousel.scrollLeft;
+    });
+    window.addEventListener('mousemove', function (e) {
+      if (!isDown) return;
+      e.preventDefault();
+      carousel.scrollLeft = dragStartScroll - (e.pageX - dragStartX);
+      target = carousel.scrollLeft;
+    });
+    window.addEventListener('mouseup', function () {
+      isDown = false;
+      carousel.classList.remove('is-dragging');
+    });
+    carousel.addEventListener('mouseleave', function () {
+      isDown = false;
+      carousel.classList.remove('is-dragging');
+    });
+
+    window.addEventListener('resize', updateCarousel);
+    window.addEventListener('load', updateCarousel);
+    updateCarousel();
+  });
+})();
+</script>
+<script>
+(function () {
+  // Reusable Components auto-scrolling strip. The image is scaled to 4x
+  // its old bled-out display size (minus 15%). The container is a fixed
+  // 123%-wide breakout (same width/fade treatment as the parallax
+  // carousels above). A rAF loop scrolls slowly from start to end, pauses
+  // 2s at the end, then jumps back to the start and repeats indefinitely.
+  // Purely automatic — the user has no way to affect the scroll position
+  // (no hover/drag/wheel handling).
+  var outer = document.getElementById('ui-carousel');
+  var track = document.getElementById('ui-carousel-track');
+  if (!outer || !track) return;
+  var img = track.querySelector('img');
+  if (!img) return;
+
+  var SCALE = 4 * 0.85; // "4 times as large", then 15% smaller
+  var OLD_WIDTH_FRACTION = 1.265; // the old width:126.5% relative to the text column
+
+  function layout() {
+    var section = outer.closest('.case-section');
+    var baseWidth = section ? section.getBoundingClientRect().width : outer.clientWidth;
+    img.style.width = (baseWidth * OLD_WIDTH_FRACTION * SCALE) + 'px';
+  }
+
+  var SPEED = 72.6; // pixels per second (10% faster)
+  var PAUSE_MS = 2000;
+  var rafId = null;
+  var timeoutId = null;
+
+  function stopAnimation() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    if (timeoutId) { clearTimeout(timeoutId); timeoutId = null; }
+  }
+
+  function startAnimation() {
+    stopAnimation();
+    var maxScroll = track.scrollWidth - outer.clientWidth;
+    if (maxScroll <= 0) return;
+    outer.scrollLeft = 0;
+    var duration = (maxScroll / SPEED) * 1000;
+    var start = null;
+    function step(ts) {
+      if (start === null) start = ts;
+      var elapsed = ts - start;
+      var progress = Math.min(elapsed / duration, 1);
+      outer.scrollLeft = progress * maxScroll;
+      if (progress < 1) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        rafId = null;
+        timeoutId = setTimeout(startAnimation, PAUSE_MS);
+      }
+    }
+    rafId = requestAnimationFrame(step);
+  }
+
+  function init() {
+    layout();
+    startAnimation();
+  }
+
+  window.addEventListener('resize', function () {
+    layout();
+    startAnimation();
+  });
+
+  if (img.complete && img.naturalWidth) {
+    init();
+  } else {
+    img.addEventListener('load', init);
+  }
+})();
+</script>
+<script>
+(function () {
+  const backdrop  = document.getElementById('lightbox-backdrop');
+  const card      = document.getElementById('lightbox-card');
+  const lbContent = document.getElementById('lightbox-content');
+
+  const IMG_MAX_H = 'calc(90vh - 64px)';  // 90vh minus 2×32px padding
+
+  function openSingle(src, alt) {
+    lbContent.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = alt || '';
+    img.style.cssText = 'display:block;max-width:calc(90vw - 64px);max-height:' + IMG_MAX_H + ';object-fit:contain;pointer-events:none;';
+    lbContent.appendChild(img);
+    backdrop.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  }
+
+  // Scrollable variant: sizes the image 20% larger than the standard
+  // "fit inside the viewport" scale, then lets the user pan to it via
+  // both horizontal and vertical scrolling inside a fixed-size viewport
+  // window (rather than shrinking the image down to fit, as openSingle does).
+  function openScrollable(src, alt, natW, natH, boost) {
+    boost = boost || 1.2;
+    lbContent.innerHTML = '';
+    lbContent.style.cssText = 'display:block;';
+    var boxW = window.innerWidth * 0.9 - 64;
+    var boxH = window.innerHeight * 0.9 - 64;
+    var fitScale = Math.min(boxW / natW, boxH / natH);
+    var scale = fitScale * boost;
+    var w = natW * scale;
+    var h = natH * scale;
+    var scroller = document.createElement('div');
+    scroller.style.cssText = 'width:' + boxW + 'px;height:' + boxH + 'px;max-width:calc(90vw - 64px);max-height:' + IMG_MAX_H + ';overflow:auto;';
+    var img = document.createElement('img');
+    img.src = src;
+    img.alt = alt || '';
+    img.style.cssText = 'display:block;width:' + w + 'px;height:' + h + 'px;max-width:none;flex-shrink:0;pointer-events:none;';
+    scroller.appendChild(img);
+    lbContent.appendChild(scroller);
+    backdrop.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+    // Oversized image defaults to the scroller's top-left scroll position;
+    // center the viewport on the image instead so it opens centered.
+    scroller.scrollLeft = (w - boxW) / 2;
+    scroller.scrollTop = (h - boxH) / 2;
+  }
+
+  function close() {
+    backdrop.style.display = 'none';
+    lbContent.innerHTML = '';
+    lbContent.style.cssText = 'display:flex;align-items:center;gap:16px;';
+    card.style.width = '';
+    card.style.maxWidth = '';
+    document.body.style.overflow = '';
+  }
+
+  backdrop.addEventListener('click', close);
+  card.addEventListener('click', function (e) { e.stopPropagation(); });
+
+  var BADGE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#CDCDB7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M13 3H21V11"/><path d="M21 3L12.4 11.6"/><path d="M11 21H3V13"/><path d="M3 21L11.6 12.4"/></svg>';
+  function makeBadge() {
+    var b = document.createElement('span');
+    b.className = 'lightbox-badge';
+    b.innerHTML = BADGE_SVG;
+    return b;
+  }
+
+  var SCROLLABLE_TRIGGER_RE = /spotify user flows/i;
+
+  document.querySelectorAll('.lightbox-trigger').forEach(function (img) {
+    var decodedSrc = decodeURIComponent(img.src);
+    var isScrollable = SCROLLABLE_TRIGGER_RE.test(decodedSrc);
+    img.addEventListener('click', function () {
+      if (isScrollable) { openScrollable(img.src, img.alt, img.naturalWidth, img.naturalHeight, 1.344); }
+      else { openSingle(img.src, img.alt); }
+    });
+    var frame = document.createElement('span');
+    frame.className = 'lightbox-frame';
+    frame.style.cursor = 'zoom-in';
+    frame.style.display = 'table';
+    frame.style.marginLeft = 'auto';
+    frame.style.marginRight = 'auto';
+    img.parentNode.insertBefore(frame, img);
+    frame.appendChild(img);
+    var badge = makeBadge();
+    if (isScrollable) { badge.style.top = (-33.2646 + 78 - 12 - 10 - 5 - 3) + 'px'; }
+    frame.appendChild(badge);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+  });
+})();
+</script>
+
+<script src="script.js?v=2"></script>
 
 
-<script src="nav-scroll.js"></script>
-<script src="nav-contrast.js"></script>
-<script src="cursor.js"></script>
+<script src="nav-scroll.js?v=7"></script>
+<script src="nav-contrast.js?v=6"></script>
+<script src="cursor.js?v=35"></script>
+<script src="case-split.js"></script>
 </body>
 </html>

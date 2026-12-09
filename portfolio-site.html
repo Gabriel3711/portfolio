@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Case Study — Gabriel Glasser</title>
+  <meta name="description" content="How this portfolio site was designed and built with AI as a collaborator. A case study by Gabriel Glasser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Portfolio Case Study — Gabriel Glasser" />
+  <meta property="og:description" content="How this portfolio site was designed and built with AI as a collaborator. A case study by Gabriel Glasser." />
+  <meta property="og:image" content="https://gabriel3711.github.io/portfolio/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=11" />
+  <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@400;500;600;700;800&family=Crimson+Pro:wght@200;400&family=Azeret+Mono:wght@200&display=swap" rel="stylesheet" />
+  <style>
+    body { background: #FFFFFD !important; color: #5D5E56; }
+
+    /* ── Site nav — identical to the other case studies ───────────────── */
+    .site-nav { position: fixed; top: 45px; right: 67px; z-index: 200; display: flex; flex-direction: column; gap: 12.858771px; align-items: flex-end; }
+    .site-nav__item { position: relative; display: flex; align-items: center; gap: 11px; text-decoration: none; } .site-nav__item::before { content: ''; position: absolute; inset: -7px; } .site-nav:not(.site-nav--horizontal) .site-nav__item { gap: 14px; }
+    .site-nav__square { width: 21.034px; height: 21.034px; border-radius: 4px; background: var(--sq-bg, #585851); flex-shrink: 0; transform-origin: center; transition: transform 200ms ease, background 200ms ease, filter 200ms ease; } .site-nav__item:hover { gap: 16.95px; } .site-nav__item:hover .site-nav__square { transition-delay: 55ms; transform: scale(0.6182); background: var(--sq-bg-hover, #44443E); filter: blur(4.45px); }
+    .site-nav__label { font-family: 'Azeret Mono', monospace; font-weight: 200; font-style: normal; font-size: 26px; line-height: 1; letter-spacing: 0; color: var(--label-color, #585851); white-space: nowrap; opacity: 0; transform: translateX(14.35px) translateY(17.57px); transition: opacity 130ms cubic-bezier(.4,0,.2,1), transform 279ms cubic-bezier(.34,1.56,.64,1); }
+    .site-nav__item:hover .site-nav__label { transition-delay: 30ms; opacity: 1; transform: translateX(-7.95px) translateY(-2.5px); } .site-nav > a:nth-child(2):hover .site-nav__label { transform: translateX(-7.95px) translateY(-2px); } .site-nav--horizontal > a:nth-child(2):hover .site-nav__label { transform: translateX(-50%) translateY(-2px); }
+    .site-nav--horizontal .site-nav__label { transform: translateX(calc(-50% + 22.3px)) translateY(18.07px); }
+
+    /* ── Case-study template (shared with Orthini, Eos, Odyssey) ──────── */
+    .case-hero, .case-body { padding-left: 0; padding-right: 0; }
+    .case-hero { padding-bottom: 39px; border-bottom-color: transparent; }
+    .case-section + .case-section { border-top-color: transparent; }
+    .footer { border-top-color: transparent; }
+
+    .case-hero__title {
+      font-weight: 700; font-size: 115px; color: #5D5E56;
+      margin-top: -8px; margin-bottom: 0;
+      /* P's left side bearing at 115px sits a little inside its box; pull the
+         box left so its stem lines up with the R of "Role" below. */
+      margin-left: -5.23px;
+      white-space: nowrap;
+    }
+    .case-hero__tagline {
+      font-family: 'Crimson Pro', serif; font-weight: 200; font-size: 36px;
+      line-height: 134%; letter-spacing: 0; color: var(--case-text);
+      margin: -4px 0 0; white-space: nowrap;
+    }
+    .case-hero__meta { display: grid; grid-template-columns: repeat(3, max-content); justify-content: start; column-gap: 64px; row-gap: 0; max-width: none; margin-top: 58.5px; }
+    .case-hero__meta .meta-item { display: flex; align-items: baseline; gap: 8px; }
+    .case-hero__meta .meta-item__label { font-family: 'Darker Grotesque', sans-serif; font-weight: 700; font-size: 23px; line-height: 100%; letter-spacing: 0; margin-bottom: 0; white-space: nowrap; }
+    .case-hero__meta .meta-item__value { font-family: 'Crimson Pro', serif; font-weight: 400; font-size: 22px; line-height: 134%; letter-spacing: 0; margin-top: 0; white-space: nowrap; }
+
+    .case-section__label { font-size: 46px; }
+    .case-section__subheading { font-size: 34px; font-weight: 600; }
+    .case-section__label, .case-section__subheading { padding-bottom: 39px; margin-bottom: 0; }
+    .case-section__label { padding-bottom: 22.06px; }  /* 30px less 13.5%, then 15% */
+    .intro-grid .case-section__label { padding-bottom: 22.06px; }  /* 30px less 13.5%, then 15% */
+    .case-section__label + *, .case-section__subheading + *,
+    .case-section__label + * > *, .case-section__subheading + * > * { margin-top: 0; }
+
+    .case-section p {
+      font-family: 'Crimson Pro', serif; font-weight: 400; font-style: normal;
+      font-size: 21px; line-height: 134%; letter-spacing: 0;
+    }
+    /* Copy that breaks out to the left edge of the 120% column, like every
+       other case study's section copy. */
+    .wide-left { margin-left: -10% !important; margin-right: auto !important; }
+
+    /* The 120% band the other case studies use for full-width visuals. */
+    .band { width: 120%; max-width: 120%; margin-left: -10%; margin-right: -10%; }
+
+    /* Small mono caption, in the nav labels' face. */
+    .mono, .case-section p.mono {
+      font-family: 'Azeret Mono', monospace; font-weight: 200; font-size: 14px;
+      letter-spacing: 0.04em; color: #5D5E56;
+    }
+
+    /* ── Live background demo ─────────────────────────────────────────── */
+    .demo { position: relative; margin-top: 8px; }
+    .demo__frame { position: relative; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(93,94,86,0.14); }
+    .demo canvas { display: block; width: 100%; height: 560px; }
+    .demo__hint {
+      position: absolute; left: 20px; bottom: 18px; padding: 7px 11px 6px;
+      background: rgba(255,255,253,0.86); border-radius: 6px; pointer-events: none;
+      transition: opacity 600ms ease;
+    }
+    .demo__hint.is-gone { opacity: 0; }
+    .demo__bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-top: 18px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-family: 'Azeret Mono', monospace; font-weight: 200; font-size: 15px; line-height: 1;
+      color: #5D5E56; background: transparent;
+      border: 1px solid rgba(93,94,86,0.35); border-radius: 999px;
+      padding: 9px 15px 9px 12px;
+      transition: color 200ms ease, border-color 200ms ease, background 200ms ease;
+    }
+    /* The chip's marker is the nav square, at 10px. */
+    .chip::before {
+      content: ''; width: 10px; height: 10px; border-radius: 2.5px;
+      background: currentColor; box-shadow: inset 0 0 0 1px currentColor;
+      transition: background 200ms ease;
+    }
+    .chip:hover { background: rgba(93,94,86,0.05); }
+    .chip[aria-pressed="false"] { color: rgba(93,94,86,0.55); border-color: rgba(93,94,86,0.22); }
+    .chip[aria-pressed="false"]::before { background: transparent; }
+    .chip.is-dependent { opacity: 0.45; }
+    .chip--fixed { pointer-events: none; }
+
+    /* Three short specs under the demo. */
+    .specs { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 48px; margin-top: 46px; }
+    .spec__label { font-family: 'Darker Grotesque', sans-serif; font-weight: 700; font-size: 23px; line-height: 100%; margin: 0 0 12px; }
+    .case-section .spec p { margin: 0; max-width: none; }
+
+    /* ── Figures ──────────────────────────────────────────────────────── */
+    .figure { margin-top: 8px; margin-bottom: 0; }
+    .figure img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 0 0 1px rgba(93,94,86,0.14); }
+    .figure figcaption { margin-top: 14px; }
+
+    /* ── "Not the first answer" callouts ──────────────────────────────── */
+    .callout {
+      background: #F3F3EE; border-radius: 16px;
+      padding: 56px 64px 64px; box-sizing: border-box;
+    }
+    .case-section p.callout__eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; text-transform: uppercase; letter-spacing: 0.12em; font-size: 14px; }
+    .callout__eyebrow::before { content: ''; width: 12px; height: 12px; border-radius: 3px; background: #5D5E56; }
+    .callout__title { font-family: 'Darker Grotesque', sans-serif; font-weight: 700; font-size: 46px; line-height: 100%; margin: 0 0 30px; color: #5D5E56; }
+    .case-section .callout p { margin-left: 0; margin-right: 0; max-width: 760px; }
+    .callout p + p { margin-top: 16px; }
+
+    /* Three-step strip: concept → first pass → shipped. */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 44px; }
+    .step img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 8px; box-shadow: 0 0 0 1px rgba(93,94,86,0.14); }
+    .step__tag { display: inline-flex; align-items: center; gap: 8px; margin: 16px 0 8px; text-transform: uppercase; letter-spacing: 0.1em; font-size: 12.5px; }
+    .step__tag::before { content: ''; width: 9px; height: 9px; border-radius: 2px; box-shadow: inset 0 0 0 1px #5D5E56; }
+    .step--kept .step__tag::before { background: #5D5E56; }
+    .case-section .step p { font-size: 19px; margin: 0; }
+
+    /* Colour exploration. */
+    .swatches { margin-top: 44px; display: grid; row-gap: 34px; }
+    .case-section p.swatch-row__label { margin: 0 0 14px; text-transform: uppercase; letter-spacing: 0.1em; font-size: 12.5px; }
+    .swatch-row__items { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
+    .swatch { width: 132px; }
+    .swatch__chip {
+      height: 84px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(93,94,86,0.14);
+      background: repeating-linear-gradient(to bottom, var(--c) 0 1px, #FFFFFD 1px 3px);
+    }
+    .swatch__meta { margin-top: 9px; font-size: 13px; display: flex; justify-content: space-between; }
+    .swatch--name .swatch__chip {
+      display: flex; align-items: center; justify-content: center;
+      background: repeating-linear-gradient(to bottom, #5D5E56 0 1px, #FFFFFD 1px 3px);
+      font-family: 'Darker Grotesque', sans-serif; font-weight: 700; font-size: 38px; color: var(--c);
+    }
+    .swatch.is-kept .swatch__chip { box-shadow: 0 0 0 2px #5D5E56; }
+    .swatch-arrow { align-self: center; margin: 0 4px 22px; font-size: 22px; font-family: 'Darker Grotesque', sans-serif; }
+    .cursors { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .cursors svg { display: block; }
+
+    /* Diagram frames (menu choreography, cursor states). */
+    .diagram { background: #F3F3EE; border-radius: 16px; padding: 44px 48px 36px; box-sizing: border-box; }
+    .diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .diagram + .diagram { margin-top: 24px; }
+    .case-section p.diagram__title { margin: 0 0 26px; max-width: none; text-transform: uppercase; letter-spacing: 0.12em; font-size: 13px; }
+    .try-it { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; }
+    .try-it::before { content: ''; width: 10px; height: 10px; border-radius: 2.5px; background: #5D5E56; }
+
+    /* Cutting-room floor. */
+    .cut { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .cut span {
+      font-family: 'Azeret Mono', monospace; font-weight: 200; font-size: 15px; line-height: 1;
+      padding: 9px 14px; border-radius: 999px; border: 1px dashed rgba(93,94,86,0.4);
+      text-decoration: line-through; text-decoration-thickness: 1px; color: rgba(93,94,86,0.75);
+    }
+
+    /* Narrow screens: stack the multi-column pieces and ease the padding. */
+    @media (max-width: 900px) {
+      .band, .hero-wrap { width: 100% !important; max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; }
+      .wide-left { margin-left: 0 !important; }
+      .case-hero__title { font-size: 72px; }
+      .case-hero__tagline { white-space: normal; font-size: 26px; }
+      .case-hero__meta { grid-template-columns: 1fr; row-gap: 6px; margin-top: 32px; }
+      .intro-grid { grid-template-columns: 1fr !important; row-gap: 40px !important; }
+      .specs, .steps { grid-template-columns: 1fr; row-gap: 28px; }
+      .callout, .diagram { padding: 32px 24px; }
+      .callout__title { font-size: 34px; }
+      .demo canvas { height: 420px; }
+      .demo__bar > .mono { display: none; }
+    }
+
+    /* Expand affordance on lightbox images — same as the other case studies. */
+    .lightbox-frame { position: relative; display: block; }
+    .lightbox-badge { position: absolute; top: -33.2646px; right: 12px; width: 21.2646px; height: 21.2646px; color: #CDCDB7; pointer-events: none; z-index: 2; }
+    .lightbox-badge svg { display: block; width: 21.2646px; height: 21.2646px; }
+      /* Its title sits 8px higher than the other case studies', so it needs 8px
+       more to clear the phone menu row by the same 32px (styles.css). */
+    :root { --case-pushdown: 58px; }
+  </style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Site navigation">
+  <a href="index.html#work" class="site-nav__item">
+    <span class="site-nav__label">Work</span><div class="site-nav__square"></div>
+  </a>
+  <a href="index.html#about" class="site-nav__item">
+    <span class="site-nav__label">About</span><div class="site-nav__square"></div>
+  </a>
+  <a href="mailto:gabrielgglasser@gmail.com" class="site-nav__item">
+    <span class="site-nav__label">Contact</span><div class="site-nav__square"></div>
+  </a>
+</nav>
+
+<main class="page">
+  <header class="case-hero">
+    <div class="container container--narrow">
+      <div class="hero-wrap" style="width:120%; max-width:none; margin-left:-10%; margin-right:0;">
+        <div class="hero-titles" style="display:flex; flex-direction:column; align-items:flex-start; gap:0;">
+          <h1 class="case-hero__title fade-in">Portfolio</h1>
+          <p class="case-hero__tagline fade-in">Designed and built with AI as my collaborator.</p>
+        </div>
+        <div class="case-hero__meta fade-in">
+          <div class="meta-item">
+            <div class="meta-item__label">Role</div>
+            <div class="meta-item__value">Designer</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-item__label">Timeline</div>
+            <div class="meta-item__value">Ongoing</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-item__label">Tools</div>
+            <div class="meta-item__value">Claude Code, Figma</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="case-body">
+    <div class="container container--narrow">
+
+      <!-- INTRO -->
+      <section class="case-section fade-in">
+        <div class="intro-grid band" style="display:grid; grid-template-columns:repeat(2, minmax(280px, 1fr)); align-items:baseline; column-gap:60px; row-gap:74px;">
+          <div>
+            <div class="case-section__label">Background</div>
+            <p>A portfolio is a design project too. I wanted this site to feel like ink on paper: quiet enough to let the work lead, with motion that rewards a closer look. I designed and built it with Claude Code as my pair.</p>
+          </div>
+          <div>
+            <div class="case-section__label">Approach</div>
+            <p>I direct, the AI builds, I judge. Rather than describe values in words, I had Claude build test pages with live sliders so I could tune by eye, then measure what my eye couldn't: contrast, timing, frame rate.</p>
+          </div>
+          <div>
+            <div class="case-section__label" style="margin-top:0; padding-top:0;">Problem</div>
+            <p>AI produces a confident first draft in seconds. The risk is accepting it. Speed only helps if taste decides what ships.</p>
+          </div>
+          <div>
+            <div class="case-section__label" style="margin-top:0; padding-top:0;">Solution</div>
+            <p>A tight loop: prototype, react, push back, refine. Most of what we built, I deleted. What survived is in the details.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- THE BACKGROUND -->
+      <section class="case-section fade-in">
+        <div class="case-section__label wide-left">The Background</div>
+        <p class="wide-left">Fine ink rules run across the page like ruled paper. Under the cursor they bend around a lens that trails behind, stretches when you move fast and settles back to round. A ripple travels left to right over a drifting tint and film grain, and dark glints catch on the waves.</p>
+
+        <div class="demo band">
+          <div class="demo__frame">
+            <canvas id="bg-demo" aria-label="Live demo of the site background. Move your pointer across it."></canvas>
+            <span class="demo__hint mono" id="bg-hint">Live — move your cursor across it</span>
+          </div>
+          <div class="demo__bar">
+            <div class="chips" role="group" aria-label="Background layers">
+              <span class="chip chip--fixed" aria-pressed="true">Ink rules</span>
+              <button type="button" class="chip" data-layer="lens" aria-pressed="true">Lens</button>
+              <button type="button" class="chip" data-layer="ripple" aria-pressed="true">Ripple</button>
+              <button type="button" class="chip" data-layer="grain" aria-pressed="true">Tint + grain</button>
+              <button type="button" class="chip" data-layer="reflection" aria-pressed="true">Dark reflection</button>
+            </div>
+            <span class="mono">Toggle the layers</span>
+          </div>
+          <div class="specs">
+            <div class="spec">
+              <div class="spec__label">Bends, never jumps</div>
+              <p>Lines curve around the lens instead of leaping over it.</p>
+            </div>
+            <div class="spec">
+              <div class="spec__label">A liquid edge</div>
+              <p>Three slow, out-of-phase waves shape its rim, so it never repeats.</p>
+            </div>
+            <div class="spec">
+              <div class="spec__label">Steps aside</div>
+              <p>Near the menu it fades out in 140ms, out of navigation's way.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INSTRUMENTS -->
+      <section class="case-section fade-in">
+        <div class="case-section__label wide-left">Instruments, Not Prompts</div>
+        <p class="wide-left">Describe a feeling in words and an AI gives you its average guess. So I had Claude build me a harness: every concept with its own slider panel, saved presets, and settings that survive a reload. Every value in the background was set here, by eye.</p>
+        <figure class="figure band">
+          <img src="images/Site harness.jpg" alt="The concept harness: a slider panel for the background beside the live effect" class="lightbox-trigger" style="cursor:zoom-in;" />
+          <figcaption class="mono">The concept harness, built with Claude. Sliders on the left; the live background on the right.</figcaption>
+        </figure>
+      </section>
+
+      <!-- CALLOUT 1 -->
+      <section class="case-section fade-in">
+        <div class="callout band">
+          <p class="callout__eyebrow mono">Not the first answer · 01</p>
+          <h2 class="callout__title">From moonlight to dark reflection</h2>
+          <p>I asked Claude what would read as moonlight glinting on a lake at night. It built a whole night scene. I didn't want the scene, but one idea in it was good: water only catches light where a wave tilts at just the right angle, so glints appear and wink out on their own. I asked for the inverse, in ink.</p>
+          <p>The first pass drew blocky columns at 6 fps. I pushed for fine, scattered dashes at full speed. Then I spotted a hard ring where the effect stopped at the lens edge; now the glints bend through it.</p>
+          <div class="steps">
+            <div class="step">
+              <img src="images/Site moonlit lake.jpg" alt="Moonlit Lake concept: white glints on dark water" />
+              <div class="step__tag mono">Concept · not used</div>
+              <p>The scene I didn't want, holding the idea I did.</p>
+            </div>
+            <div class="step">
+              <img src="images/Site dark reflection v1.jpg" alt="First pass: blocky vertical columns of dark marks" />
+              <div class="step__tag mono">First pass · rejected</div>
+              <p>Blocky columns, running at 6 fps.</p>
+            </div>
+            <div class="step step--kept">
+              <img src="images/Site dark reflection final.jpg" alt="Shipped: fine dark dashes scattered through the lines, bending around the lens" />
+              <div class="step__tag mono">Shipped</div>
+              <p>Fine, scattered glints that bend with the lens.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALLOUT 2 -->
+      <section class="case-section fade-in">
+        <div class="callout band">
+          <p class="callout__eyebrow mono">Not the first answer · 02</p>
+          <h2 class="callout__title">Every colour lost to ink</h2>
+          <p>We tried red, lapis and cobalt lines, a pale cream, lavender and yellow for my name, and eleven cursor colours. Instead of trusting the preview, I had Claude measure. My favourite yellow scored 1.7:1 against the textured page, far short of the 3:1 large text needs; the nearest passing yellow was a dark gold. Ink won, and the site is calmer for it.</p>
+
+          <div class="swatches">
+            <div class="swatch-row">
+              <p class="swatch-row__label mono">Lines</p>
+              <div class="swatch-row__items">
+                <div class="swatch"><div class="swatch__chip" style="--c:#DE2424"></div><div class="swatch__meta mono"><span>#DE2424</span></div></div>
+                <div class="swatch"><div class="swatch__chip" style="--c:#26619C"></div><div class="swatch__meta mono"><span>Lapis</span></div></div>
+                <div class="swatch"><div class="swatch__chip" style="--c:#183FB5"></div><div class="swatch__meta mono"><span>#183FB5</span></div></div>
+                <div class="swatch"><div class="swatch__chip" style="--c:#E6E6CE"></div><div class="swatch__meta mono"><span>#E6E6CE</span></div></div>
+                <div class="swatch"><div class="swatch__chip" style="--c:#1F4FA3"></div><div class="swatch__meta mono"><span>#1F4FA3</span></div></div>
+                <span class="swatch-arrow" aria-hidden="true">→</span>
+                <div class="swatch is-kept"><div class="swatch__chip" style="--c:#5D5E56"></div><div class="swatch__meta mono"><span>Ink</span><span>Kept</span></div></div>
+              </div>
+            </div>
+            <div class="swatch-row">
+              <p class="swatch-row__label mono">My name · contrast against the lines</p>
+              <div class="swatch-row__items">
+                <div class="swatch swatch--name"><div class="swatch__chip" style="--c:#8579F2">Gabriel</div><div class="swatch__meta mono"><span>1.9:1</span><span>Fail</span></div></div>
+                <div class="swatch swatch--name"><div class="swatch__chip" style="--c:#F4F744">Gabriel</div><div class="swatch__meta mono"><span>1.6:1</span><span>Fail</span></div></div>
+                <div class="swatch swatch--name"><div class="swatch__chip" style="--c:#DCDE37">Gabriel</div><div class="swatch__meta mono"><span>1.3:1</span><span>Fail</span></div></div>
+                <div class="swatch swatch--name"><div class="swatch__chip" style="--c:#FDFF89">Gabriel</div><div class="swatch__meta mono"><span>1.7:1</span><span>Fail</span></div></div>
+                <span class="swatch-arrow" aria-hidden="true">→</span>
+                <div class="swatch swatch--name is-kept"><div class="swatch__chip" style="--c:#5D5E56">Gabriel</div><div class="swatch__meta mono"><span>3.6:1</span><span>Pass</span></div></div>
+              </div>
+            </div>
+            <div class="swatch-row">
+              <p class="swatch-row__label mono">Cursor · eleven tries</p>
+              <div class="cursors" id="cursor-tries"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- THE MENU -->
+      <section class="case-section fade-in">
+        <div class="case-section__label wide-left">The Menu</div>
+        <p class="wide-left">Three squares in the corner. Hover one and its label springs in along a 42° diagonal, overshooting slightly; 25ms later the square shrinks and blurs, so you read the word before the shape changes. Past 250px of scroll, the stack folds into a row.</p>
+
+        <div class="diagram band">
+          <p class="diagram__title mono">Hover · the first 350ms</p>
+          <svg viewBox="0 0 1000 286" role="img" aria-label="Timeline: the label fades in from 30 to 160ms and springs into place from 30 to 309ms; the square shrinks to 61.8% and blurs from 55 to 255ms.">
+            <g font-family="Darker Grotesque, sans-serif" font-weight="600" font-size="19" fill="#5D5E56" text-anchor="end">
+              <text x="216" y="66">Label fades in</text>
+              <text x="216" y="116">Label springs in, 42°</text>
+              <text x="216" y="166">Square shrinks to 61.8%</text>
+              <text x="216" y="216">Square blurs 4.45px</text>
+            </g>
+            <!-- markers at 30ms and 55ms -->
+            <g stroke="#5D5E56" stroke-width="1" stroke-dasharray="3 4" opacity="0.6">
+              <line x1="303.4" y1="34" x2="303.4" y2="236" />
+              <line x1="356.3" y1="34" x2="356.3" y2="236" />
+            </g>
+            <g font-family="Azeret Mono, monospace" font-weight="200" font-size="13" fill="#5D5E56">
+              <text x="298" y="24" text-anchor="end">30ms · word</text>
+              <text x="362" y="24">55ms · shape</text>
+            </g>
+            <!-- bars -->
+            <rect x="303.4" y="50" width="274.9" height="20" rx="4" fill="#7A7B73" />
+            <rect x="303.4" y="100" width="589.9" height="20" rx="4" fill="#7A7B73" />
+            <rect x="356.3" y="150" width="422.8" height="20" rx="4" fill="#4E4F48" />
+            <rect x="356.3" y="200" width="422.8" height="20" rx="4" fill="#4E4F48" />
+            <g font-family="Azeret Mono, monospace" font-weight="200" font-size="12.5" fill="#FFFFFD">
+              <text x="314" y="64.5">130ms</text>
+              <text x="314" y="114.5">279ms · overshoots</text>
+              <text x="367" y="164.5">200ms</text>
+              <text x="367" y="214.5">200ms</text>
+            </g>
+            <!-- axis -->
+            <line x1="240" y1="252" x2="980" y2="252" stroke="#5D5E56" stroke-width="1" opacity="0.5" />
+            <g stroke="#5D5E56" stroke-width="1" opacity="0.5">
+              <line x1="240" y1="252" x2="240" y2="259" /><line x1="345.7" y1="252" x2="345.7" y2="259" />
+              <line x1="451.4" y1="252" x2="451.4" y2="259" /><line x1="557.1" y1="252" x2="557.1" y2="259" />
+              <line x1="662.9" y1="252" x2="662.9" y2="259" /><line x1="768.6" y1="252" x2="768.6" y2="259" />
+              <line x1="874.3" y1="252" x2="874.3" y2="259" /><line x1="980" y1="252" x2="980" y2="259" />
+            </g>
+            <g font-family="Azeret Mono, monospace" font-weight="200" font-size="12.5" fill="#5D5E56" text-anchor="middle" opacity="0.8">
+              <text x="240" y="278">0</text><text x="345.7" y="278">50</text><text x="451.4" y="278">100</text>
+              <text x="557.1" y="278">150</text><text x="662.9" y="278">200</text><text x="768.6" y="278">250</text>
+              <text x="874.3" y="278">300</text><text x="980" y="278">350ms</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="diagram band">
+          <p class="diagram__title mono">Scroll · the fold</p>
+          <svg viewBox="0 0 1000 220" role="img" aria-label="At rest the three squares stack vertically. Past 250px of scroll they fold into a row in 420ms.">
+            <!-- at rest -->
+            <g fill="#585851">
+              <rect x="150" y="30" width="42" height="42" rx="8" />
+              <rect x="150" y="98" width="42" height="42" rx="8" />
+              <rect x="150" y="166" width="42" height="42" rx="8" />
+            </g>
+            <g font-family="Azeret Mono, monospace" font-weight="200" font-size="19" fill="#585851" text-anchor="end" opacity="0.55">
+              <text x="132" y="58">Work</text><text x="132" y="126">About</text><text x="132" y="194">Contact</text>
+            </g>
+            <!-- arrow -->
+            <line x1="270" y1="119" x2="452" y2="119" stroke="#5D5E56" stroke-width="2" stroke-linecap="round" />
+            <path d="M 442 109 L 452 119 L 442 129" fill="none" stroke="#5D5E56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <g font-family="Azeret Mono, monospace" font-weight="200" font-size="13.5" fill="#5D5E56" text-anchor="middle">
+              <text x="361" y="100">past 250px</text>
+              <text x="361" y="150">420ms</text>
+            </g>
+            <!-- scrolled -->
+            <g fill="#585851">
+              <rect x="530" y="98" width="42" height="42" rx="8" />
+              <rect x="738.5" y="98" width="42" height="42" rx="8" />
+              <rect x="947" y="98" width="42" height="42" rx="8" />
+            </g>
+            <g font-family="Azeret Mono, monospace" font-weight="200" font-size="19" fill="#585851" text-anchor="middle" opacity="0.55">
+              <text x="551" y="178">Work</text><text x="759.5" y="178">About</text><text x="968" y="178">Contact</text>
+            </g>
+          </svg>
+        </div>
+        <p class="try-it mono wide-left" style="font-size:14px;">Try it: the menu is in the top right of this page.</p>
+
+        <h3 class="case-section__subheading wide-left" style="margin-top:72px;">The Cursor</h3>
+        <p class="wide-left">An arrowhead that points the way you scroll, turns sideways over links and becomes a square over the menu. It samples the pixels under its tip and turns paper white wherever ink would drop below 4.5:1 contrast.</p>
+        <div class="diagram band">
+          <svg viewBox="0 0 1000 196" role="img" aria-label="Five cursor states: scrolling down, scrolling up, over a link, over the menu, over dark images.">
+            <defs>
+              <path id="arrow" d="M0,0 L-15.16,-12.54 Q-17.16,-14.2 -14.56,-14.2 L14.56,-14.2 Q17.16,-14.2 15.16,-12.54 Z" />
+              <filter id="navblur" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="5" /></filter>
+            </defs>
+            <g fill="#ECECE6">
+              <rect x="0" y="0" width="180" height="140" rx="10" />
+              <rect x="205" y="0" width="180" height="140" rx="10" />
+              <rect x="410" y="0" width="180" height="140" rx="10" />
+              <rect x="615" y="0" width="180" height="140" rx="10" />
+            </g>
+            <rect x="820" y="0" width="180" height="140" rx="10" fill="#2B2C29" />
+            <use href="#arrow" fill="#5D5E56" transform="translate(90 70) rotate(0) scale(1.7) translate(0 7.1)" />
+            <use href="#arrow" fill="#5D5E56" transform="translate(295 70) rotate(180) scale(1.7) translate(0 7.1)" />
+            <use href="#arrow" fill="#5D5E56" transform="translate(500 70) rotate(90) scale(1.7) translate(0 7.1)" />
+            <rect x="693.3" y="58.3" width="23.4" height="23.4" rx="4" fill="#44443E" filter="url(#navblur)" />
+            <rect x="676.1" y="41.1" width="57.9" height="57.9" rx="6.8" fill="none" stroke="#585851" stroke-width="3" />
+            <use href="#arrow" fill="#FFFFFD" transform="translate(910 70) rotate(0) scale(1.7) translate(0 7.1)" />
+            <g font-family="Darker Grotesque, sans-serif" font-weight="600" font-size="19" fill="#5D5E56" text-anchor="middle">
+              <text x="90" y="176">Scrolling down</text>
+              <text x="295" y="176">Scrolling up</text>
+              <text x="500" y="176">Over a link</text>
+              <text x="705" y="176">Over the menu</text>
+              <text x="910" y="176">Over dark images</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- CUT -->
+      <section class="case-section fade-in">
+        <h3 class="case-section__subheading wide-left">Left on the cutting-room floor</h3>
+        <div class="cut wide-left">
+          <span>Ink bleeding from my name</span>
+          <span>Moonlit lake</span>
+          <span>Yellow name revealed by the lens</span>
+          <span>Click-and-drag pin</span>
+          <span>Accent-coloured cursor</span>
+        </div>
+      </section>
+
+      <!-- KEY LEARNINGS -->
+      <section class="case-section fade-in">
+        <div class="case-section__label wide-left">What I Learned</div>
+        <p class="wide-left">AI didn't replace my judgement; it raised the stakes on it. When a first draft costs seconds, the work moves to direction and editing: knowing what to ask for, noticing what's off, and deleting what doesn't earn its place.</p>
+      </section>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <a href="mailto:gabrielgglasser@gmail.com" class="footer__email">gabrielgglasser@gmail.com</a>
+        <div class="footer__social">
+          <a href="https://www.linkedin.com/in/gabriel-glasser-343a94193/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg class="icon-linkedin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect x="2" y="9" width="4" height="12"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<div id="lightbox-backdrop" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.6);">
+  <div id="lightbox-card" class="lightbox-overlay" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#FFFFFD;border-radius:12px;padding:32px;box-sizing:border-box;max-width:90vw;max-height:90vh;overflow:auto;">
+    <div id="lightbox-content" style="display:flex;align-items:center;gap:16px;"></div>
+  </div>
+</div>
+
+<script src="liquid-bg.js?v=11"></script>
+<script>
+(function () {
+  // ── Live background demo ──────────────────────────────────────────
+  var canvas = document.getElementById('bg-demo');
+  var hint = document.getElementById('bg-hint');
+  if (canvas && window.LiquidBG) {
+    var demo = LiquidBG.mount(canvas);
+    canvas.addEventListener('pointermove', function () { hint.classList.add('is-gone'); }, { once: true });
+
+    var chips = document.querySelectorAll('.chip[data-layer]');
+    var reflectionChip = document.querySelector('.chip[data-layer="reflection"]');
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var on = chip.getAttribute('aria-pressed') !== 'true';
+        chip.setAttribute('aria-pressed', String(on));
+        demo.layer(chip.dataset.layer, on);
+        // The glints live on the ripple's slope; without the ripple there is
+        // nothing for them to catch on.
+        if (chip.dataset.layer === 'ripple') {
+          reflectionChip.classList.toggle('is-dependent', !on);
+          reflectionChip.title = on ? '' : 'Needs the ripple';
+        }
+      });
+    });
+  }
+
+  // ── Eleven cursor colours, then ink ───────────────────────────────
+  var tries = ['#8579F2', '#FDFF89', '#FFFFFF', '#7EFFFF', '#00719A', '#D41518',
+               '#F6D73C', '#A18900', '#9DA213', '#DDFF00', '#10B2AC', '#065096'];
+  var row = document.getElementById('cursor-tries');
+  var ARROW = 'M0,0 L-15.16,-12.54 Q-17.16,-14.2 -14.56,-14.2 L14.56,-14.2 Q17.16,-14.2 15.16,-12.54 Z';
+  function arrow(fill, kept) {
+    return '<svg width="46" height="34" viewBox="-23 -17 46 34" aria-hidden="true">' +
+      '<path d="' + ARROW + '" transform="translate(0 7.1)" fill="' + fill + '"' +
+      (fill === '#FFFFFF' ? ' stroke="rgba(93,94,86,0.35)" stroke-width="1"' : '') + '/></svg>';
+  }
+  if (row) {
+    var html = '';
+    tries.slice(1).forEach(function (c) { html += arrow(c); });
+    html += '<span class="swatch-arrow" aria-hidden="true" style="margin:0 6px;">→</span>' + arrow('#5D5E56') +
+            '<span class="mono" style="font-size:13px; margin-left:4px;">Ink · kept</span>';
+    row.innerHTML = html;
+  }
+
+  // ── Lightbox (same behaviour as the other case studies) ───────────
+  var backdrop = document.getElementById('lightbox-backdrop');
+  var card = document.getElementById('lightbox-card');
+  var content = document.getElementById('lightbox-content');
+  function open(src, alt) {
+    content.innerHTML = '';
+    var img = document.createElement('img');
+    img.src = src; img.alt = alt || '';
+    img.style.cssText = 'display:block;max-width:calc(90vw - 64px);max-height:calc(90vh - 64px);object-fit:contain;pointer-events:none;';
+    content.appendChild(img);
+    backdrop.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  }
+  function close() { backdrop.style.display = 'none'; content.innerHTML = ''; document.body.style.overflow = ''; }
+  backdrop.addEventListener('click', close);
+  card.addEventListener('click', function (e) { e.stopPropagation(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  var BADGE = '<svg viewBox="0 0 24 24" fill="none" stroke="#CDCDB7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3H21V11"/><path d="M21 3L12.4 11.6"/><path d="M11 21H3V13"/><path d="M3 21L11.6 12.4"/></svg>';
+  document.querySelectorAll('.lightbox-trigger').forEach(function (img) {
+    img.addEventListener('click', function () { open(img.src, img.alt); });
+    var frame = document.createElement('span');
+    frame.className = 'lightbox-frame';
+    img.parentNode.insertBefore(frame, img);
+    frame.appendChild(img);
+    var b = document.createElement('span');
+    b.className = 'lightbox-badge';
+    b.innerHTML = BADGE;
+    frame.appendChild(b);
+  });
+})();
+</script>
+<script src="script.js?v=2"></script>
+<script src="nav-scroll.js?v=7"></script>
+<script src="nav-contrast.js?v=6"></script>
+<script>window.CURSOR_FLIP_DELAY_MS = 110;</script>
+<script src="cursor.js?v=35"></script>
+</body>
+</html>

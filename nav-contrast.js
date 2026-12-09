@@ -17,16 +17,28 @@
   var squares = Array.prototype.slice.call(nav.querySelectorAll('.site-nav__square'));
   if (!squares.length) return;
 
+  // Hoisted out of bgColorAt, which used to re-query it on every element of
+  // every hit-test stack, on every scroll frame.
+  var logo = document.querySelector('.brand-logo');
+
   // Default dark square colour and the light alternative (the site bg).
   var DEFAULT_RGB = [0x58, 0x58, 0x51];              // #585851
+  // Hover state swaps to an even darker square (#44443E) — same failure mode,
+  // needs the same contrast-aware treatment.
+  var HOVER_RGB = [0x44, 0x44, 0x3E];                // #44443E
   var bgVar = getComputedStyle(document.documentElement)
                 .getPropertyValue('--bg').trim();
   var ALT_HEX = bgVar || '#FFFFFD';
   var ALT_RGB = hexToRgb(ALT_HEX) || [255, 255, 253];
 
-  var CONTRAST_MIN = 3.0;   // below this, the default square is "hard to see"
+  // 4.5, not 3.0: #585851 is only mid-dark (relative luminance ~0.09), so even
+  // against pure black it still scores 3.2 — a 3.0 gate would leave the square
+  // dark on the darkest images. The `cAlt > cDefault` guard below stops the
+  // higher gate from flipping the square light on pale backgrounds.
+  var CONTRAST_MIN = 4.5;   // below this, the default square is "hard to see"
 
   var L_DEFAULT = luminance(DEFAULT_RGB);
+  var L_HOVER = luminance(HOVER_RGB);
   var L_ALT = luminance(ALT_RGB);
 
   // ── Colour helpers ──────────────────────────────────────────────
@@ -116,8 +128,9 @@
     for (var i = 0; i < stack.length; i++) {
       var el = stack[i];
       if (el === nav || nav.contains(el)) continue;  // ignore the nav itself
-      var lm = document.querySelector('.logomark');
-      if (lm && (el === lm || lm.contains(el))) continue;
+      // Same for the brand logo — it's chrome, not page background, and its
+      // <img> would otherwise be sampled as though it were content.
+      if (logo && (el === logo || logo.contains(el))) continue;
       if (el.tagName === 'IMG') {
         var s = sampleImage(el, x, y);
         if (s) return s;
@@ -130,17 +143,38 @@
   }
 
   // ── Per-square update ───────────────────────────────────────────
+  // Custom properties are set on the .site-nav__item (the square's and
+  // label's shared parent) rather than the square itself, so both the
+  // default/hover square background AND the label text colour — which are
+  // siblings, not descendants of each other — can read the same values via
+  // CSS inheritance.
   function updateSquare(sq) {
     var r = sq.getBoundingClientRect();
     if (!r.width) return;
+    var item = sq.closest('.site-nav__item') || sq.parentElement;
     var bg = bgColorAt(r.left + r.width / 2, r.top + r.height / 2);
     var Lbg = luminance(bg);
+
+    // Default (idle) square + label colour.
     var cDefault = contrast(L_DEFAULT, Lbg);
     var cAlt = contrast(L_ALT, Lbg);
     if (cDefault < CONTRAST_MIN && cAlt > cDefault) {
-      sq.style.setProperty('--sq-bg', ALT_HEX);
+      item.style.setProperty('--sq-bg', ALT_HEX);
+      item.style.setProperty('--label-color', ALT_HEX);
     } else {
-      sq.style.removeProperty('--sq-bg');
+      item.style.removeProperty('--sq-bg');
+      item.style.removeProperty('--label-color');
+    }
+
+    // Hover square colour — darker than the default, so it can fail
+    // contrast on backgrounds the default still passes on; judged
+    // independently against the same sampled background.
+    var cHoverDefault = contrast(L_HOVER, Lbg);
+    var cHoverAlt = contrast(L_ALT, Lbg);
+    if (cHoverDefault < CONTRAST_MIN && cHoverAlt > cHoverDefault) {
+      item.style.setProperty('--sq-bg-hover', ALT_HEX);
+    } else {
+      item.style.removeProperty('--sq-bg-hover');
     }
   }
   function updateAll() { squares.forEach(updateSquare); }

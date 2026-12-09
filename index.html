@@ -4,19 +4,98 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gabriel Glasser</title>
+  <meta name="description" content="Gabriel Glasser is a product designer focused on creating intuitive software experiences that connect people to new ways of living." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Gabriel Glasser — Product Designer" />
+  <meta property="og:description" content="Gabriel Glasser is a product designer focused on creating intuitive software experiences that connect people to new ways of living." />
+  <meta property="og:image" content="https://gabriel3711.github.io/portfolio/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@400;500;600;700;800;900&family=Fragment+Mono:ital@0&family=Azeret+Mono:wght@200&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@300;400;500;600;700;800;900&family=Fragment+Mono:ital@0&family=Azeret+Mono:wght@200&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <script>
+    /* Arriving from another page on a section link (index.html#about,
+       #work): jump straight there. The page's smooth scrolling would
+       otherwise glide down from the top, through the Work carousel's
+       pinned stretch, on the way to About. Smooth scrolling comes back once
+       the page has loaded, for links clicked on this page. */
+    (function () {
+      if (!location.hash) return;
+      var root = document.documentElement;
+      root.style.scrollBehavior = 'auto';
+      function go() {
+        var t = document.getElementById(location.hash.slice(1));
+        if (t) window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY);
+      }
+      document.addEventListener('DOMContentLoaded', go);
+      window.addEventListener('load', function () {
+        go();
+        setTimeout(function () { go(); root.style.scrollBehavior = ''; }, 150);
+      });
+    })();
+  </script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 100%; height: 100%; overflow: hidden; }
-    body { user-select: none; -webkit-user-select: none; }
+    html { scroll-behavior: smooth; }
+    html, body { width: 100%; }
+    body { user-select: none; -webkit-user-select: none; overflow-x: hidden; }
     .hero__name, .hero__desc { user-select: text; -webkit-user-select: text; }
+    /* The test page renders the hero with the browser's default smoothing;
+       the page-wide `antialiased` below draws it noticeably thinner on macOS. */
+    .hero__name, .hero__desc { -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }
 
     body {
       background: #FFFFFD;
+      color: #5D5E56;
       font-family: 'Darker Grotesque', sans-serif;
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* The site background (liquid-bg.js): a fixed, full-viewport canvas
+       behind everything, anchored to the page so it scrolls with it. Every
+       section is transparent, so the one field runs unbroken under the hero,
+       the work tiles, About and the footer. */
+    #bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-viewport, .work-section, .about, .footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero type, as tuned on the background test page. */
+    :root {
+      --name-size: 53px;
+      --name-weight: 700;
+      --name-lh: 96%;
+      --name-blur: 0.4px;
+      --name-scale: 0.6463;   /* 53 / 82 — scales the description's 8px drop */
+      --desc-size: 35px;
+      --desc-weight: 300;
+      --desc-w: 530px;
+      --desc-lh: 147%;
+      --desc-blur: 0.5px;
+      --desc-gap: 12px;
+      --hero-dy: -6.8;        /* % of the first screen's height, from centre */
+      /* White arrow cursor (cursor.js reads this live). Its square hover
+         state over the menu keeps its own grey. */
+      --cursor-arrow: #FFFFFF;
+    }
+
+    .hero-viewport {
+      position: relative;
+      height: 100vh;
+      min-height: 560px;
     }
 
     .logomark {
@@ -47,11 +126,14 @@
       background: #D9D9D9;
     }
     /* ── Hero container ── */
+    /* The name + description are placed as one block by layoutHero() (end
+       of the page), which measures the text and sets --hero-x/y so the block
+       sits centred in the first screen, nudged by --hero-dy. */
     .hero {
       position: absolute;
       top: 266px;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate(calc(-50% + var(--hero-x, 0px)), var(--hero-y, 0px));
       max-width: 742px;
       width: 100%;
       height: 166px;
@@ -63,20 +145,40 @@
       left: 53.5px;
       top: 0;
       font-family: 'Darker Grotesque', sans-serif;
-      font-weight: 700;
-      font-size: 82px;
-      line-height: 88%;
+      font-weight: var(--name-weight);
+      font-size: var(--name-size);
+      line-height: var(--name-lh);
       letter-spacing: 0%;
       color: #5D5E56;
       white-space: nowrap;
+      filter: blur(var(--name-blur));
     }
 
     /* ── Site nav ── */
     /* ── Site nav ── */
+    /* The menu's inset from the right edge: 67px, or 24px on phones to match
+       the page's side margin there. Everything lined up with the menu uses it. */
+    :root { --nav-right: 67px; }
+    @media (max-width: 767px) { :root { --nav-right: 24px; } }
+    /* Phones: the hero and section headings drop their soft-focus blur, and
+       the description goes from Light (300) to Medium (500). At phone size
+       (24px) the light weight plus blur left it washed out and hard to read.
+       Desktop keeps the tuned look. */
+    @media (max-width: 767px) {
+      :root { --name-blur: 0px; --desc-blur: 0px; }
+      html .hero__desc { font-weight: 500; }   /* html: outranks the base rule further down */
+      html .about__heading, html .wk__kicker { filter: none; }
+    }
+    /* Touch screens: no smoke, so no switch for the smoke sliders either. */
+    @media (hover: none) and (pointer: coarse) {
+      .corner-toggle, .smoke-sliders { display: none !important; }
+      /* No toggle to clear: the footer row ends on the menu's right edge. */
+      html footer.footer { padding-right: var(--nav-right); }
+    }
     .site-nav {
       position: fixed;
       top: 45px;
-      right: 67px;
+      right: var(--nav-right);
       z-index: 200;
       display: flex;
       flex-direction: column;
@@ -112,13 +214,17 @@
 
     /* Vertical (default, pre-scroll) stack only: push labels 3px further
        from their squares. Horizontal (scrolled) layout is untouched.
-       Hover gap re-declared at the same higher specificity so it still
-       wins over the new default-gap rule while hovered. */
+
+       The hover gap that used to live here (14px -> 28.55px) is gone. It
+       can't work any more: nav-scroll.js writes an inline
+       `transition: transform ...` onto every item for its collapse animation,
+       and an inline style outranks any rule here — so a gap transition
+       declared in this block would never run, and the extra space would snap
+       instantly while the label faded around it. That travel is folded into
+       the label's own transform below, where it shares that element's
+       timing. */
     .site-nav:not(.site-nav--horizontal) .site-nav__item {
       gap: 14px;
-    }
-    .site-nav:not(.site-nav--horizontal) .site-nav__item:hover {
-      gap: 19.95px;
     }
 
     .site-nav__square {
@@ -140,130 +246,1047 @@
     .site-nav__item:hover .site-nav__square {
       transition-delay: 55ms;
       transform: scale(0.6182);
-      background: #44443E;
+      background: #FFFFFF;
       filter: blur(4.45px);
+    }
+    /* While the cursor is grey (set by the Work-line script), the hover square
+       goes to the darker grey instead of white. */
+    html.cursor-is-grey .site-nav__item:hover .site-nav__square {
+      background: #44443E;   /* the darker hover grey the menu used before */
     }
 
     .site-nav__label {
-      font-family: 'IBM Plex Mono', monospace;
-      font-weight: 400;
+      font-family: 'Azeret Mono', monospace;
+      font-weight: 200;
       font-style: normal;
-      font-size: 20px;
+      font-size: 26px;
       line-height: 1;
       letter-spacing: 0;
-      color: #585851;
+      color: var(--label-color, #585851);
       white-space: nowrap;
       opacity: 0;
-      transform: translateX(8px);
-      transition: opacity 180ms ease, transform 180ms ease;
+      /* Rests 30px out along a 42° diagonal (22.3px across, 20.07px down) and
+         springs back to the settled position on hover. The 22.3px horizontal
+         leg carries the spacing the deleted hover-gap rule used to provide. */
+      transform: translateX(14.35px) translateY(17.57px);
+      transition: opacity 130ms cubic-bezier(.4,0,.2,1), transform 279ms cubic-bezier(.34,1.56,.64,1);
     }
 
     .site-nav__item:hover .site-nav__label {
-      transition-delay: 55ms;
+      transition-delay: 30ms;
       opacity: 1;
-      transform: translateX(0) translateY(-2.5px);
+      transform: translateX(-7.95px) translateY(-2.5px);
     }
 
     .site-nav > a:nth-child(2):hover .site-nav__label {
-      transform: translateX(0) translateY(-4px);
+      transform: translateX(-7.95px) translateY(-2px);
     }
 
     .site-nav--horizontal > a:nth-child(2):hover .site-nav__label {
       transform: translateX(-50%) translateY(-2px);
     }
 
-    /* Body text — 2px right of name, 8px down */
+    /* ── Contact panel ───────────────────────────────────────────────
+       A rectangle that grows out of the Contact square's lower-left corner and
+       stays attached to it. Fixed-positioned and pinned by its RIGHT and TOP
+       edges — set from the square's box by contact.js at open time — because
+       the corner that must not move is the top-right one. Anchoring by left or
+       by width would let rounding drift the join by a pixel, which on a
+       21.034px square is visible.
+
+       The growth is clip-path, not width/height: the content is laid out at
+       full size from the start and simply revealed, so nothing reflows mid
+       animation and the fields never appear squashed. inset(0 0 100% 100%)
+       collapses the visible area to the top-right corner — that is the
+       attachment point — and it opens down and to the left from there. */
+    .contact-panel {
+      position: fixed;
+      z-index: 199;
+      width: 332px;
+      box-sizing: border-box;
+      padding: 22px;
+      background: #FFFFFD;
+      border: 1px solid rgba(93, 94, 86, 0.15);
+      /* Square where it meets the nav square, rounded everywhere else — a
+         radius on the shared corner would open a gap and break the join. */
+      border-radius: 0 0 9px 9px;
+      border-top-left-radius: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      clip-path: inset(0 0 100% 100%);
+      transition: clip-path 420ms cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 260ms ease;
+    }
+
+    .contact-panel--open {
+      clip-path: inset(0 0 0 0);
+    }
+
+    /* The panel is dismissed by the grid coming up underneath it, so what it
+       does here is get out of the way — fade off, and stop taking clicks — over
+       roughly the dissolve's hold beat. It keeps its full clip while doing so:
+       re-collapsing it would read as the rectangle retracting, which is the
+       opposite of handing itself over. */
+    .contact-panel--sent {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 400ms ease;
+    }
+
+    .contact-panel__field {
+      font-family: 'Azeret Mono', monospace;
+      font-weight: 200;
+      font-size: 15px;
+      line-height: 1.3;
+      color: #FFFFFD;
+      background: #585851;
+      border: none;
+      border-radius: 5px;
+      padding: 11px 12px;
+      width: 100%;
+      box-sizing: border-box;
+      outline: none;
+      resize: none;
+    }
+
+    .contact-panel__field::placeholder {
+      color: #FFFFFD;
+      opacity: 0.55;
+    }
+
+    .contact-panel__field:focus {
+      background: #44443E;
+    }
+
+    .contact-panel__field--message {
+      min-height: 104px;
+    }
+
+    .contact-panel__send {
+      font-family: 'Azeret Mono', monospace;
+      font-weight: 200;
+      font-size: 15px;
+      line-height: 1;
+      color: #FFFFFD;
+      background: #585851;
+      border: none;
+      border-radius: 5px;
+      padding: 12px 18px;
+      align-self: flex-start;
+      cursor: pointer;
+      transition: background 200ms ease;
+    }
+
+    .contact-panel__send:hover {
+      background: #44443E;
+    }
+
+    /* Body text — beside the stacked name; its left edge is the name's
+       measured width plus --desc-gap (set by layoutHero()). */
     .hero__desc {
       position: absolute;
-      left: calc(53.5px + 242px + 2px);
-      top: 8px;
-      width: 391px;
+      left: var(--desc-left, calc(53.5px + 160px));
+      top: calc(8px * var(--name-scale));
+      width: var(--desc-w);
       font-family: 'Darker Grotesque', sans-serif;
-      font-weight: 500;
-      font-size: 24px;
-      line-height: 202%;
+      font-weight: var(--desc-weight);
+      font-size: var(--desc-size);
+      line-height: var(--desc-lh);
       letter-spacing: 0%;
       color: #5D5E56;
+      filter: blur(var(--desc-blur));
+    }
+
+    /* ── Work section (horizontal, full-width, stacked tiles) ── */
+    .work-section {
+      padding-top: clamp(3rem, 6vw, 5rem);
+    }
+    /* Full-width with the tile's own side padding, rather than a centred
+       1240px column. The heading has to start at the same x as the videos
+       below it, and the tiles are full-bleed — so the moment the viewport
+       passed 1240px a centred column pulled the heading inward by half the
+       overflow while the tiles stayed put, and the two stopped lining up. */
+    .work-section__inner {
+      width: 100%;
+      padding: 0 clamp(24px, 4vw, 4rem);
+    }
+    .work-hero__title {
+      font-family: 'Darker Grotesque', sans-serif;
+      font-size: 50px;
+      font-weight: 700;
+      color: #5D5E56;
+      letter-spacing: 0;
+      line-height: 100%;
+      margin-top: 20px;
+      margin-bottom: 0;
+    }
+    /* 5px of clearance between the heading and the first tile's rule. The two
+       margins collapse through .work-section__inner — it has no padding or
+       border of its own to stop them — so this single value is the whole gap,
+       and the heading's own margin-bottom is zeroed to keep it that way. */
+    .work-tiles {
+      width: 100%;
+      margin-top: 5px;
+    }
+    /* The tile is sized by the video it carries, not the other way round: 48px
+       of breathing room above and below the tallest of the three (Orthini, at
+       459.03px) plus the 1px rule sets the 557px floor — min-height is
+       border-box here, so anything under 556.03 would leave Orthini proud of
+       the other two. min-height rather than height so all three rows stay the
+       same height as each other even though their videos differ by a few px —
+       a single short row in a stack of three reads as a mistake. */
+    .work-tile {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      width: 100%;
+      min-height: 500px;
+      padding: 48px clamp(24px, 4vw, 4rem);
+      text-decoration: none;
+      position: relative;
+    }
+    /* The tile is an invisible hover target. The hovered one is lifted above
+       its neighbours so the enlarged video can spill over them. */
+    .work-tile:hover { z-index: 2; }
+    .work-tile__text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    /* Logo height is 18% of the device video's resting height (196.34px wide
+       × each file's aspect ratio), set per tile with --logo-h. */
+    .work-tile__logo {
+      display: block;
+      height: var(--logo-h, 72px);
+      width: auto;
+    }
+    .work-tile__desc {
+      font-family: 'Darker Grotesque', sans-serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: #5D5E56;
+      line-height: 130%;
+      max-width: 420px;
+    }
+    /* The final-design recording from the case study, at 74.37% of the 300px
+       it runs at there — 67%, then 11% up from that — with height left to the
+       file's own aspect ratio exactly as on the case page. The ratio is
+       declared inline per video so the tile reserves the right box before any
+       metadata arrives; without it the row would jump 450px on load. The 8px
+       corner scales with everything else, 8 × 0.7437. It leads the row, in the
+       slot the logo used to hold. */
+    .work-tile__live {
+      display: block;
+      width: 196.34px;
+      height: 403.95px;
+      flex-shrink: 0;
+      border-radius: 5.24px;
+      box-shadow: 0 0 0 1px rgba(93, 94, 86, 0.14);
+    }
+    .work-tile__media {
+      display: block;
+      width: 196.34px;
+      height: auto;
+      flex-shrink: 0;
+      border-radius: 5.24px;
+      transform-origin: center;
+      /* Slight overshoot so the device pops out rather than just growing. */
+      transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+    }
+    .work-tile:hover .work-tile__media,
+    .work-tile:focus-visible .work-tile__media {
+      transform: scale(1.33);
+      transition-duration: 480ms;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .work-tile__media { transition: none; }
+      .work-tile:hover .work-tile__media,
+      .work-tile:focus-visible .work-tile__media { transform: none; }
+    }
+
+    /* ── About section ── */
+    .about {
+      padding: 70px clamp(24px, 4vw, 4rem) clamp(4rem, 8vw, 8rem);
+    }
+    .about__inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    /* Mirrors the Work heading: right-aligned at the section's side padding
+       (the same clamp(24px, 4vw, 4rem) as Work), 90% of the name size,
+       weight 400, the same slight blur, and 70px below the section's top. */
+    .about__heading {
+      font-family: 'Darker Grotesque', sans-serif;
+      font-size: calc(var(--name-size) * 0.9);
+      font-weight: var(--name-weight);   /* same as the name (700) */
+      color: #5D5E56;
+      letter-spacing: 0;
+      line-height: 100%;
+      text-align: right;
+      filter: blur(0.4px);
+      margin: 0 0 clamp(2rem, 4vw, 3.5rem);
+      /* Right edge of the ink on the right edge of the rightmost menu square
+         (67px in from the screen edge). The section's side padding is
+         clamp(24px, 4vw, 4rem), so the heading is pulled in by the
+         difference; the "t" has 1.91px of space after its ink at this
+         size, so that much less. */
+      margin-right: calc(67px - 1.91px - clamp(24px, 4vw, 4rem));
+    }
+    /* Matches the hero description: same size, weight, line spacing, blur
+       and smoothing, read from the hero's own variables. */
+    .about__body p {
+      font-family: 'Darker Grotesque', sans-serif;
+      font-size: calc(var(--desc-size) * 0.8);          /* 28px: smaller than the hero line */
+      font-weight: calc(var(--desc-weight) + 100);       /* 400: one step heavier */
+      line-height: var(--desc-lh);
+      letter-spacing: 0;
+      color: #5D5E56;
+      filter: blur(var(--desc-blur));
+      -webkit-font-smoothing: auto;
+      -moz-osx-font-smoothing: auto;
+      margin-bottom: 20px;
+      max-width: 820px;                                  /* wider column */
+    }
+
+    /* ── Corner toggle ── */
+    /* Off: dark-grey track, light-grey knob. On: the cursor smoke's pink
+       (hue 332° at the smoke's saturation/lightness = #CE2272). It is always
+       position:fixed; until the visitor reaches the bottom of the page a
+       script pushes it down by the remaining scroll distance, so it rests in
+       the page's bottom-right corner, then it stays in the screen's corner. */
+    /* Horizontal again, knob (off) on the left. Length is twice the knob's
+       width (2 × 16.6 = 33.2px), height 21.58px. Square knob and corners echo
+       the nav squares (21.034px, radius 4px). Its centre sits on the
+       vertical nav's square column: right 67px + half a square (10.517px) =
+       77.517px from the edge, minus half the track's length. The pinning
+       script moves it with the `translate` property. */
+    .corner-toggle {
+      position: fixed;
+      right: calc(var(--nav-right) + 10.517px - 16.6px);
+      bottom: 40px;          /* twice its old 20px */
+      z-index: 150;
+      width: 33.2px;
+      height: 21.58px;
+      padding: 0;
+      border: 0;
+      border-radius: 4.1px;
+      background: #585851;
+      cursor: pointer;
+      transition: background 220ms ease;
+      will-change: transform;
+    }
+    .corner-toggle::after {
+      content: '';
+      position: absolute;
+      top: 2.49px;
+      left: 2.49px;
+      width: 16.6px;
+      height: 16.6px;
+      border-radius: 3.16px;
+      background: #D6D6D0;
+      transition: transform 220ms cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .corner-toggle[aria-checked="true"] { background: #CE2272; }
+    /* travel = 33.2 − 16.6 − 2 × 2.49 */
+    .corner-toggle[aria-checked="true"]::after { transform: translateX(11.62px); }
+    .corner-toggle:focus-visible { outline: 2px solid #585851; outline-offset: 3px; }
+
+    /* ── Smoke sliders (revealed by the corner toggle) ── */
+    /* Top-left, 67px in from the edge (mirroring the nav's right inset). Each
+       slider's centre line is placed level with a square of the VERTICAL menu
+       by the script below, which measures the squares' untransformed layout
+       positions, so it holds even while the menu is horizontal.
+       Width = 75% of the horizontal menu's span: 2 × (21.034 + 83.2) + 21.034
+       = 229.502px → 172.13px. Thumb = a nav square at 75% size (15.78px,
+       radius 3px), in the smoke's pink. */
+    /* absolute, not fixed: the sliders belong to the top of the page and
+       scroll away with it. The nav is fixed, so the square centres the
+       script measures are the same numbers in page coordinates at the top. */
+    .smoke-sliders {
+      position: absolute;
+      top: 0;
+      left: 67px;
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 260ms ease, transform 260ms ease, visibility 0s linear 260ms;
+    }
+    :root[data-toggle-on] .smoke-sliders {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: opacity 260ms ease, transform 260ms ease, visibility 0s;
+    }
+    .smoke-sliders input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      position: absolute;
+      left: 0;
+      display: block;
+      width: 172.13px;
+      height: 21.034px;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .smoke-sliders input[type="range"]:focus { outline: none; }
+    .smoke-sliders input[type="range"]:focus-visible { outline: 1px solid #585851; outline-offset: 2px; }
+    .smoke-sliders input[type="range"]::-webkit-slider-runnable-track {
+      height: 2px;
+      border-radius: 1px;
+      background: #C1C1BA;
+    }
+    .smoke-sliders input[type="range"]::-moz-range-track {
+      height: 2px;
+      border-radius: 1px;
+      background: #C1C1BA;
+    }
+    .smoke-sliders input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 15.78px;
+      height: 15.78px;
+      margin-top: -6.89px;   /* centres the 15.78px square on the 2px line */
+      border: 0;
+      border-radius: 3px;
+      background: #CE2272;
+    }
+    .smoke-sliders input[type="range"]::-moz-range-thumb {
+      width: 15.78px;
+      height: 15.78px;
+      border: 0;
+      border-radius: 3px;
+      background: #CE2272;
+    }
+
+    /* ── Work: depth-of-field carousel ── */
+    .wk { position: relative; z-index: 1; height: 420vh; }
+    .wk__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+    .wk__kicker {
+      position: absolute; top: 70px; right: 0; z-index: 200; margin: 0;
+      /* Right edge on the right edge of the rightmost menu square, 67px in
+         from the screen edge ("k" has no space after its ink). */
+      padding: 0 var(--nav-right) 0 clamp(24px, 4vw, 4rem); text-align: right;
+      font-family: 'Darker Grotesque', sans-serif; font-weight: var(--name-weight);
+      font-size: calc(var(--name-size) * 0.9); line-height: 100%; color: #5D5E56;
+      filter: blur(0.4px);
+    }
+    .wk-phone {
+      position: absolute; left: 0; top: 0; width: 223.11px; display: block;
+      transform-origin: 50% 50%; will-change: transform, filter, opacity;
+    }
+    .wk-phone video { display: block; width: 100%; height: auto; }
+    .wk__text { position: absolute; left: 56%; top: 52%; width: min(340px, 30vw); transform-origin: 0 0; }
+    .wk-copy {
+      position: absolute; left: 0; top: 0; width: 100%; display: block;
+      text-decoration: none; will-change: opacity, filter, transform;
+    }
+    .wk-copy img { display: block; width: auto; margin-bottom: 18px; }
+    .wk-copy p {
+      font-family: 'Darker Grotesque', sans-serif;
+      font-weight: calc(var(--desc-weight) + 200);
+      font-size: var(--desc-size); line-height: 130%; color: #6E6F68;
+      -webkit-font-smoothing: auto;
+    }
+    .wk-stack { display: none; }
+    @media (max-width: 820px) {
+      .wk { height: auto; padding: 4rem clamp(24px, 4vw, 4rem); }
+      .wk__stage { position: static; height: auto; overflow: visible; }
+      .wk__kicker { position: static; padding: 0; margin-bottom: 2rem; text-align: left; }
+      .about__heading { margin-right: 0; }
+      .wk-phone, .wk__text { display: none; }
+      .wk-stack { display: flex; flex-direction: column; gap: 4rem; }
+      .wk-stack__item { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; text-decoration: none; }
+      .wk-stack__item video { width: 196px; height: auto; }
+      .wk-stack__item img { height: 56px; width: auto; }
+      .wk-stack__item p {
+        font-family: 'Darker Grotesque', sans-serif; font-weight: calc(var(--desc-weight) + 200);
+        font-size: 26px; line-height: 130%; color: #6E6F68;
+      }
+      /* Footer: stays on the right, allowed to wrap, clear of the corner toggle. */
+      footer.footer { padding-left: 24px; padding-right: calc(var(--nav-right) + 27.117px + 24px); }
+      .footer .footer__inner { height: auto; flex-wrap: wrap; justify-content: flex-end; gap: 8px 16px; }   /* half the wide layout's spacing, as there */
+    }
+    /* Hero: the line drops under the name only once the two no longer fit
+       side by side: the pair is 695.5px wide, plus 24px a side = 743.5px. */
+    @media (max-width: 743px) {
+      .hero { width: calc(100% - 48px); max-width: 560px; height: auto; }
+      .hero__name { position: relative; left: 0; }
+      .hero__desc {
+        position: relative; left: 0; top: 0; width: 100%;
+        font-size: clamp(24px, 6.4vw, 35px);
+        /* The visible space between the name and this line (ink to ink) was
+           18.69px + 0.5545 × the font size with a 14px margin: 38px at 35px,
+           32px at 24px. This margin takes 25% off it at every size. */
+        margin-top: calc(9.33px - 0.1386 * clamp(24px, 6.4vw, 35px));
+      }
+    }
+
+    /* ── Footer ── */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 clamp(24px, 4vw, 4rem);
+    }
+    .footer {
+      border-top: 1px solid rgba(93, 94, 86, 0.15);
+      /* Bottom padding puts the 22px row's centre on the corner toggle's
+         centre line: 40px + 21.58 / 2 = 50.79px up, minus half the row. */
+      padding: 2rem clamp(24px, 4vw, 4rem) calc(50.79px - 11px);
+      /* Email, LinkedIn and the corner toggle sit together on the right,
+         64px apart. The toggle's left edge is 60.917 + 33.2 =
+         94.117px from the right edge, so the row ends 64px before it. */
+      padding-right: calc(var(--nav-right) + 27.117px + 64px);
+    }
+    .footer .container { max-width: none; padding: 0; }
+    .footer__inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 32px;             /* email to LinkedIn: half the 64px they used to share with the toggle */
+      max-width: none;
+      height: 22px;          /* the LinkedIn icon's height; both items centre in it */
+    }
+    .footer__email {
+      font-family: 'Darker Grotesque', sans-serif;
+      font-size: 22px;       /* same size as the 22px LinkedIn icon */
+      line-height: 1;
+      font-weight: 700;
+      color: #5D5E56;
+      text-decoration: none;
+      transition: opacity 0.22s ease;
+    }
+    .footer__email:hover { opacity: 0.6; }
+    .footer__social { display: flex; align-items: center; height: 22px; }
+    .footer__social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #5D5E56;
+      transition: opacity 0.22s ease;
+      position: relative; top: 1.5px;   /* nudged down to sit level with the email */
+    }
+    .footer__social a:hover { opacity: 0.6; }
+    .icon-linkedin { width: 22px; height: 22px; }
+
+    /* ── Scroll fade-in ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.45s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── Horizontal nav mode (applied by nav-scroll.js after 250px scroll) ── */
+    .site-nav--horizontal .site-nav__item {
+      position: relative;
+      overflow: visible;
+      min-height: 21.034px;
+    }
+    .site-nav--horizontal .site-nav__item::after {
+      content: '';
+      position: absolute;
+      left: -10px;
+      right: -10px;
+      top: -33.892771px;
+      height: calc(100% + 33.892771px);
+    }
+    .cursor-facing-down .site-nav--horizontal .site-nav__item::before { bottom: -19.889px; }
+    .cursor-facing-up   .site-nav--horizontal .site-nav__item::before { top:    -19.889px; }
+    .site-nav--horizontal .site-nav__label {
+      position: absolute;
+      bottom: 31.392771px;
+      top: auto;
+      left: 50%;
+      /* Same 30px / 42° diagonal entrance as vertical mode. Only the RESTING
+         transform changes — the settled position stays where it was, so the
+         label still lands centred under its square, which is what the calc()
+         preserves. Duration, curve and delay come from the rules above. */
+      transform: translateX(calc(-50% + 22.3px)) translateY(18.07px);
+      opacity: 0;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .site-nav--horizontal .site-nav__item:hover .site-nav__label {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-2px);
+    }
+    .site-nav--horizontal .site-nav__label::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: -52.427px;
     }
   </style>
 </head>
 <body>
-<a href="index.html" class="home-square" aria-label="Home" style="position:fixed;top:45px;left:56px;width:44.86px;height:44.86px;border-radius:9px;background:#7B9C29;z-index:300;"></a>
-
+<canvas id="bg" aria-hidden="true"></canvas>
+<!-- Brand logo. Sized off the nav, not off itself: its top edge is the top edge
+     of the first nav square and its bottom edge is the bottom edge of the last
+     one, which makes its height 146.219 - 47.484 = 98.734px. The 47.484 is not
+     the nav's own 45px top — in the vertical stack each item is as tall as its
+     26px label line box and the 21.034px square is centred in it, so every square
+     sits (26 - 21.034) / 2 = 2.484px lower than the item holding it.
+     Width follows from the file's native 198:207 aspect; setting both edges and
+     letting the width fall out is what keeps the glyph from squashing. -->
 <nav class="site-nav" aria-label="Site navigation">
-    <a href="work.html" class="site-nav__item">
+    <a href="#work" class="site-nav__item">
       <span class="site-nav__label">Work</span>
       <div class="site-nav__square"></div>
     </a>
-    <a href="about.html" class="site-nav__item">
+    <a href="#about" class="site-nav__item">
       <span class="site-nav__label">About</span>
       <div class="site-nav__square"></div>
     </a>
-    <a href="mailto:gabrielgglasser@gmail.com" class="site-nav__item">
+    <a href="mailto:gabrielgglasser@gmail.com" class="site-nav__item" data-contact>
       <span class="site-nav__label">Contact</span>
       <div class="site-nav__square"></div>
     </a>
   </nav>
 
+  <!-- Kept outside .site-nav so the nav's flex column doesn't try to lay it out,
+       and so the grid's nav dead-zone box — which encloses everything matching
+       .site-nav — isn't stretched to cover the panel's whole area. Positioned
+       against the Contact square by contact.js.
+       It is a real <form> and the anchor above is still a real mailto:, so with
+       JS off the Contact link behaves exactly as it did before. -->
+  <form class="contact-panel" id="contact-panel" hidden novalidate data-cursor-default>
+    <input class="contact-panel__field" type="email" name="email"
+           placeholder="Email" autocomplete="email" required>
+    <input class="contact-panel__field" type="text" name="name"
+           placeholder="Name" autocomplete="name">
+    <textarea class="contact-panel__field contact-panel__field--message"
+              name="message" placeholder="Message" required></textarea>
+    <button class="contact-panel__send" type="submit">Send</button>
+  </form>
+
+  <div class="hero-viewport">
   <div class="hero">
     <p class="hero__name">Gabriel<br>Glasser</p>
     <p class="hero__desc">is a product designer focused on creating intuitive software experiences that connect people to new ways of living.</p>
-
-    <!--
-      Arrow rule: 26px below "Glasser"
-      - Arrowhead: 50° from horizontal, 8px horizontal reach, 2px stroke
-      - tan(50°) ≈ 1.19175 → vertical spread = 8 × 1.19175 ≈ 9.53px per arm
-      - SVG center y = 10; arrowhead tip at x=741, arms end at x=733
-    -->
-    <svg
-      width="800" height="90"
-      viewBox="0 -35 800 90"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      style="position:absolute; top:126px; left:0;"
-    >
-      <!-- Horizontal shaft up to the branch point (741,10) -->
-      <line
-        x1="1" y1="10"
-        x2="741" y2="10"
-        stroke="#5D5E56"
-        stroke-width="2"
-        stroke-linecap="round"
-      />
-      <!-- Branch 1: upper-right toward the nav, 45px at 45° -->
-      <line
-        x1="741" y1="10"
-        x2="772.82" y2="-21.82"
-        stroke="#5D5E56"
-        stroke-width="2"
-        stroke-linecap="round"
-      />
-      <path
-        d="M 773.90 -9.425 L 772.82 -21.82 L 760.42 -32.90"
-        stroke="#5D5E56"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        fill="none"
-      />
-      <!-- Branch 2: straight down, 28px -->
-      <line
-        x1="741" y1="10"
-        x2="741" y2="38"
-        stroke="#5D5E56"
-        stroke-width="2"
-        stroke-linecap="round"
-      />
-      <path
-        d="M 731.47 30 L 741 38 L 750.53 30"
-        stroke="#5D5E56"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        fill="none"
-      />
-    </svg>
   </div>
+  </div>
+
+  <!-- Work: a depth-of-field carousel. The section pins for a few screens
+       while the page scrolls; the focus moves from one phone to the next.
+       Built by the script below from WORK_PROJECTS. Under 820px wide it falls
+       back to a simple stacked list (.wk-stack). -->
+  <section class="wk" id="work" aria-label="Work">
+    <div class="wk__stage" id="wkStage">
+      <h2 class="wk__kicker">Work</h2>
+      <div class="wk__text" id="wkText"></div>
+    </div>
+    <div class="wk-stack" id="wkStack"></div>
+  </section>
+
+  <script>
+  (function () {
+    'use strict';
+    var PROJECTS = [
+      { name: 'Orthini', href: 'orthini.html', desc: 'A mobile app for knee replacement patients.',
+        logo: 'images/OrthiniLogoNew.png', logoH: 132.50, src: 'images/orthini-exercise-mode.mp4',
+        ar: '418 / 860', clip: 'inset(4.1px 6.3px 3.6px 6.3px round 21px)', start: 0 },
+      { name: 'Eos', href: 'eos.html', desc: 'Flight search, booking, and check-in for a fictional airline.',
+        logo: 'images/EosLogoBlue.png', logoH: 80.68, src: 'images/EosFinalDesignVideo_Booking.mp4',
+        ar: '416 / 842', clip: 'inset(3.7px 3.7px 5.9px 4.8px round 37px)', start: 0 },
+      { name: 'Odyssey', href: 'spotify.html', desc: 'A new feature concept for Spotify.',
+        logo: 'images/SpotifyLogoGreen.png', logoH: 107.30, src: 'images/SpotifyFinalDesignRecording2.mp4',
+        ar: '410 / 834', clip: 'inset(3.2px 4.3px 4.8px 3.8px round 37px)', start: 4 }
+    ];
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var narrow = matchMedia('(max-width: 820px)');
+    var sec = document.getElementById('work');
+    var stage = document.getElementById('wkStage');
+    var textHost = document.getElementById('wkText');
+    var stack = document.getElementById('wkStack');
+    if (!sec || !stage || !textHost) return;
+
+    function ratio(ar) { ar = ar.split('/'); return ar[1] / ar[0]; }
+    function makeVideo(p) {
+      var v = document.createElement('video');
+      v.src = p.src; v.muted = true; v.playsInline = true; v.preload = 'metadata';
+      v.style.aspectRatio = p.ar; v.style.clipPath = p.clip;
+      v.setAttribute('aria-label', p.name);
+      // An in-point for recordings that open on something not worth showing;
+      // looped by hand so it wraps to the in-point, not to 0.
+      if (p.start) v.addEventListener('loadedmetadata', function () { v.currentTime = p.start; });
+      v.addEventListener('ended', function () { v.currentTime = p.start; v.play().catch(function(){}); });
+      return v;
+    }
+    function play(v)  { if (!reduce && v.paused) v.play().catch(function(){}); }
+    function pause(v) { if (!v.paused) v.pause(); }
+
+    // ---- Carousel pieces: a phone and a text block per project ----
+    var phones = PROJECTS.map(function (p) {
+      var a = document.createElement('a');
+      a.className = 'wk-phone'; a.href = p.href; a.tabIndex = -1;
+      var v = makeVideo(p); a.appendChild(v); stage.appendChild(a);
+      return { el: a, v: v, h: 223.11 * ratio(p.ar) };
+    });
+    var copies = PROJECTS.map(function (p) {
+      var c = document.createElement('a');
+      c.className = 'wk-copy'; c.href = p.href;
+      c.innerHTML = '<img alt="' + p.name + '" src="' + p.logo + '" style="height:' + p.logoH + 'px"><p>' + p.desc + '</p>';
+      // The logo's centre sits on the phone's centre line; the text hangs below.
+      c.dataset.y = -(p.logoH / 2);
+      c.style.transform = 'translateY(' + c.dataset.y + 'px)';
+      textHost.appendChild(c);
+      // Text column: twice the logo's width, but never past the screen's
+      // right edge (the layout loop sets the room left, in unscaled px).
+      var img = c.querySelector('img'), para = c.querySelector('p');
+      c._logoW = function () {
+        return img.naturalHeight ? p.logoH * img.naturalWidth / img.naturalHeight : 0;
+      };
+      c._fit = function (room) {
+        var w = 2 * Math.max(120, c._logoW());
+        para.style.width = Math.max(160, Math.min(w, room)) + 'px';
+      };
+      return c;
+    });
+    var n = PROJECTS.length;
+
+    // ---- Narrow screens: a plain stacked list ----
+    var stackVids = [];
+    if (stack) PROJECTS.forEach(function (p) {
+      var a = document.createElement('a');
+      a.className = 'wk-stack__item'; a.href = p.href;
+      var v = makeVideo(p); stackVids.push(v);
+      a.appendChild(v);
+      a.insertAdjacentHTML('beforeend', '<img alt="' + p.name + '" src="' + p.logo + '"><p>' + p.desc + '</p>');
+      stack.appendChild(a);
+    });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting && narrow.matches) play(e.target); else pause(e.target); });
+      }, { threshold: 0.6 });
+      stackVids.forEach(function (v) { io.observe(v); });
+    }
+
+    // ---- The Work line ----
+    // A line across the screen through the middle of the "Work" heading.
+    // Below it: no new cursor smoke, and the cursor goes grey
+    // (data-cursor-default on <html>, honoured by cursor.js over the white
+    // arrow). It moves with the heading; while the heading is still below
+    // the screen nothing is affected.
+    var kicker = stage.querySelector('.wk__kicker');
+    function workLineY() {
+      if (narrow.matches) { var t = sec.getBoundingClientRect().top; return t; }
+      var rg = document.createRange(); rg.selectNodeContents(kicker);
+      var r = rg.getBoundingClientRect();
+      return r.height ? r.top + r.height / 2 : Infinity;
+    }
+    window.WORK_LINE_Y = workLineY;
+    var px = -1, py = -1;
+    function syncCursor() {
+      var root = document.documentElement;
+      var below = py >= 0 && py >= workLineY();
+      root.toggleAttribute('data-cursor-default', below);
+      // "cursor-is-grey": true wherever cursor.js draws the grey arrow — below
+      // the Work line, or over anything marked [data-cursor-default] (About,
+      // the footer, the contact panel). The nav's square hover follows it.
+      var grey = below;
+      if (!grey && px >= 0) {
+        var stack = document.elementsFromPoint(px, py);
+        for (var i = 0; i < stack.length; i++) {
+          if (stack[i] !== root && stack[i].closest && stack[i].closest('[data-cursor-default]')) { grey = true; break; }
+        }
+      }
+      root.classList.toggle('cursor-is-grey', grey);
+    }
+    window.addEventListener('pointermove', function (e) { px = e.clientX; py = e.clientY; syncCursor(); }, { passive: true });
+    window.addEventListener('scroll', syncCursor, { passive: true });
+
+    // ---- The background holds still while the carousel is pinned ----
+    window.WORK_BG_SCROLL = function (y) {
+      if (narrow.matches) return y;
+      var pinStart = sec.offsetTop;
+      var pinLen = Math.max(0, sec.offsetHeight - innerHeight);
+      if (y <= pinStart) return y;
+      if (y <= pinStart + pinLen) return pinStart;
+      return y - pinLen;
+    };
+
+    // ---- Layout, every frame ----
+    // Focused phone 1.3875× (a 223.11px-wide recording); upcoming phones queue
+    // up and to the left: 60% then 50% of its size, opacity 0.598 / 0.6,
+    // 87.96px apart edge to edge, the next one keeping some colour, the one
+    // after fully grey. A leaving phone drops straight down; text slides in
+    // from and out to the right edge of the screen.
+    var SC0 = 1.3875, LIFT = -2, GAP = 104.72 * 0.84;   // 16% tighter: 87.96px
+    var SZ = [1, 0.6, 0.5], OP = [1, 0.598, 0.6];
+    function lerp(a, b, f) { return a + (b - a) * f; }
+    (function loop(t) {
+      if (!narrow.matches) {
+        var r = sec.getBoundingClientRect();
+        var H = innerHeight, W = document.documentElement.clientWidth;
+        if (r.bottom > -50 && r.top < H + 50) {
+          var travel = sec.offsetHeight - H;
+          var prog = Math.min(1, Math.max(0, -r.top / travel));
+          // The focus eases between phones so it lingers on each one.
+          var raw = prog * (n - 1), k = Math.floor(raw), f = raw - k;
+          var fs = f < 0.5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2;
+          var focus = Math.min(n - 1, k + fs);
+
+          // Responsive fit: one scale S for the whole carousel (phones, gaps,
+          // logos, text) so nothing is cut off on a small window. S = 1 when
+          // everything fits at full size.
+          var M = 24;                                   // margin to the screen edges
+          var kr = document.createRange(); kr.selectNodeContents(kicker);
+          var kb = kr.getBoundingClientRect().bottom - stage.getBoundingClientRect().top;
+          var gap0 = Math.max(16, (W * 0.18 - 223.11 * 1.25 / 2) / 2.3) * 0.77 * 2.5;   // phone-to-text gap, 2.5x
+          var PW = 223.11 * SC0, PH = PW * 2.06;
+          var logoW = 0;
+          copies.forEach(function (c) { logoW = Math.max(logoW, c._logoW() || 0); });
+          // Height: from 16px under "Work" (the furthest-back frame's top) to
+          // the focused phone's bottom, plus its float.
+          var sH = (H - M - 7 - kb - 16 + LIFT) / (1.12 * PH);
+          // Width, left: the furthest-back frame. Right: phone, gap and logo.
+          var sL = (W / 2 - M) / (1.6 * PW + 2 * GAP);
+          var sR = (W / 2 - M - gap0) / (PW / 2 + Math.max(logoW, 160));
+          var S = Math.max(0.35, Math.min(1, sH, sL, sR));
+
+          var phW0 = PW * S, phH0 = phW0 * 2.05;
+          var cy = H * 0.52;
+          // Drop the carousel so its highest point (the furthest-back frame at
+          // the start) clears the bottom of "Work" by 16px.
+          var startTop = cy + (-0.37 * phH0 - LIFT) - 0.25 * phH0;
+          cy += Math.max(0, kb + 16 - startTop);
+          var cx = W / 2;
+          // Phone-to-text gap (23% tighter than before).
+          var gap = gap0 * S;
+          var textLeft = cx + phW0 / 2 + gap;
+          textHost.style.top = cy + 'px';
+          textHost.style.left = textLeft + 'px';
+          textHost.style.transform = 'scale(' + S.toFixed(4) + ')';
+          var room = (W - M - textLeft) / S;
+          copies.forEach(function (c) { c._fit(room); });
+          var OX = [0, -0.8 * phW0 - GAP * S, -1.35 * phW0 - 2 * GAP * S];
+          var OY = [0, -0.26 * phH0 - LIFT, -0.37 * phH0 - LIFT];
+
+          phones.forEach(function (ph, i) {
+            var o = i - focus, d = Math.abs(o), sc, ox, oy, op;
+            if (o >= 0) {
+              var a0 = Math.min(2, Math.floor(o)), a1 = Math.min(2, a0 + 1), fo = Math.min(1, o - a0);
+              sc = SC0 * S * lerp(SZ[a0], SZ[a1], fo);
+              ox = lerp(OX[a0], OX[a1], fo);
+              oy = lerp(OY[a0], OY[a1], fo);
+              op = o <= 2 ? lerp(OP[a0], OP[a1], fo) : Math.max(0, OP[2] * (3 - o));
+            } else {
+              sc = SC0 * S; ox = 0; oy = 0.75 * H * d; op = Math.max(0, 1 - d);
+            }
+            var drift = reduce ? 0 : Math.sin(t * 0.0005 + i * 2.1) * 7 * Math.max(0, 1 - d);
+            var blur = d <= 1 ? d * 8 : Math.min(26, 8 + (d - 1) * 14);
+            var g = Math.min(1, d);
+            var grey = d <= 1 ? 0.5 * d : Math.min(1, 0.5 + 0.5 * (d - 1));
+            ph.el.style.transform = 'translate(' + (cx + ox - 111.55) + 'px,' + (cy + oy - ph.h / 2 + drift) + 'px) scale(' + sc + ')';
+            ph.el.style.filter = 'blur(' + blur.toFixed(2) + 'px) grayscale(' + grey.toFixed(3) + ') contrast(' + (1 - 0.25 * g).toFixed(3) + ')';
+            ph.el.style.opacity = op.toFixed(3);
+            ph.el.style.zIndex = String(100 - Math.round(d * 10));
+            // Only the focused phone is a live link.
+            ph.el.style.pointerEvents = d < 0.3 ? 'auto' : 'none';
+            if (d < 0.35) play(ph.v); else pause(ph.v);
+
+            var cd = Math.min(1, d * 1.5);
+            var tx = cd * Math.max(140, W - textLeft) / S;
+            var cp = copies[i];
+            cp.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + cp.dataset.y + 'px)';
+            cp.style.opacity = (1 - Math.pow(cd, 3)).toFixed(3);
+            cp.style.filter = 'blur(' + (Math.pow(cd, 2) * 10).toFixed(2) + 'px)';
+            cp.style.pointerEvents = d < 0.3 ? 'auto' : 'none';
+            cp.tabIndex = d < 0.5 ? 0 : -1;
+          });
+        } else {
+          phones.forEach(function (ph) { pause(ph.v); });
+        }
+      }
+      requestAnimationFrame(loop);
+    })(0);
+  })();
+  </script>
+
+  <section class="about" id="about" data-cursor-default>
+    <h2 class="about__heading fade-in">About</h2>
+    <div class="about__inner">
+      <div class="about__body">
+        <p class="fade-in">
+          I'm excited by software's ability to connect people and to introduce them to new ways of seeing and doing. I'm driven by a desire to create effective experiences that respect the participant as a whole person.
+        </p>
+        <p class="fade-in">
+          I'm a Pacific Northwest native who spends my time off reading, riding motorcycles and training judo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" data-cursor-default>
+    <div class="container">
+      <div class="footer__inner">
+        <a href="mailto:gabrielgglasser@gmail.com" class="footer__email">gabrielgglasser@gmail.com</a>
+        <div class="footer__social">
+          <a href="https://www.linkedin.com/in/gabriel-glasser-343a94193/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg class="icon-linkedin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect x="2" y="9" width="4" height="12"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="corner-toggle" type="button" role="switch" aria-checked="false" aria-label="Smoke controls"></button>
+  <div class="smoke-sliders" aria-label="Cursor smoke controls">
+    <!-- Calm (smooth, lazy column) → turbulent (tight, churning eddies). -->
+    <input type="range" data-macro="turb" min="0" max="1" step="0.001" aria-label="Smoke turbulence">
+    <!-- Pull: push away from the cursor (left) → none (centre) → draw toward it (right). -->
+    <input type="range" data-param="sm_pull" min="-1" max="1" step="0.01" aria-label="Smoke pull">
+    <!-- Smoke speed: near-frozen (left) → normal (centre) → fast (right). -->
+    <input type="range" data-macro="time" min="-1" max="1" step="0.001" aria-label="Smoke speed">
+  </div>
+  <script>
+    // Each slider starts at the page's own setting and writes straight into
+    // the background as it moves. Turning the switch off puts everything back.
+    (function () {
+      // Calm ↔ turbulent moves two settings through three poses: calm (0),
+      // the page's normal smoke (TURB_REST, filled in at start), turbulent (1).
+      var TURB_REST = 0.35;
+      var TURB = {
+        sm_turb:  [0,   null, 230],   // swirl strength
+        sm_scale: [400, null, 45]     // swirl size: big lazy → small tight
+      };
+      function turb(bg, v) {
+        Object.keys(TURB).forEach(function (k) {
+          var p = TURB[k], mid = p[1];
+          var val = v <= TURB_REST
+            ? p[0] + (mid - p[0]) * (v / TURB_REST)
+            : mid + (p[2] - mid) * ((v - TURB_REST) / (1 - TURB_REST));
+          bg.set(k, val);
+        });
+      }
+      // Smoke speed: the slider is −1…1. Centre is normal speed; the left half
+      // slows to 1/6 speed (6^v) and the right half speeds up to 2× (2^v) —
+      // the speed the old 4.5× slider gave about 73% of the way along.
+      var FAST = 2;
+      function time(bg, v) { bg.set('sm_time', Math.pow(v < 0 ? 6 : FAST, v)); }
+
+      var KEYS = ['sm_turb', 'sm_scale', 'sm_pull', 'sm_time'];
+      var DEFAULTS = {};
+      function restPos(inp) {
+        if (inp.dataset.macro === 'turb') return TURB_REST;
+        if (inp.dataset.macro === 'time') {
+          var t0 = DEFAULTS.sm_time || 1;
+          return Math.log(t0) / Math.log(t0 < 1 ? 6 : FAST);
+        }
+        return DEFAULTS[inp.dataset.param];
+      }
+      function reset() {
+        var bg = window.siteBG;
+        if (!bg) return;
+        KEYS.forEach(function (k) { if (k in DEFAULTS) bg.set(k, DEFAULTS[k]); });
+        document.querySelectorAll('.smoke-sliders input').forEach(function (inp) { inp.value = restPos(inp); });
+      }
+      window.addEventListener('corner-toggle', function (e) { if (!e.detail.on) reset(); });
+
+      function init() {
+        var bg = window.siteBG;
+        if (!bg || !bg.params) return;
+        KEYS.forEach(function (k) { DEFAULTS[k] = bg.params[k]; });
+        Object.keys(TURB).forEach(function (k) { TURB[k][1] = bg.params[k]; });
+        document.querySelectorAll('.smoke-sliders input').forEach(function (inp) {
+          inp.value = restPos(inp);
+          inp.addEventListener('input', function () {
+            var v = parseFloat(inp.value);
+            if (inp.dataset.macro === 'turb') turb(bg, v);
+            else if (inp.dataset.macro === 'time') time(bg, v);
+            else bg.set(inp.dataset.param, v);
+          });
+        });
+      }
+      // Line each slider up with a vertical-menu square: the square's measured
+      // centre, minus whatever vertical shift nav-scroll.js has applied to its
+      // item to fold the menu sideways — so it is the vertical-menu position
+      // whatever state the menu is in.
+      function place() {
+        var nav = document.querySelector('.site-nav');
+        if (!nav) return;
+        var items = nav.querySelectorAll('.site-nav__item');
+        document.querySelectorAll('.smoke-sliders input').forEach(function (inp, i) {
+          var it = items[i]; if (!it) return;
+          var r = it.querySelector('.site-nav__square').getBoundingClientRect();
+          var tf = getComputedStyle(it).transform;
+          var shift = (tf && tf !== 'none') ? new DOMMatrixReadOnly(tf).m42 : 0;
+          var cy = r.top + r.height / 2 - shift;
+          inp.style.top = (cy - inp.offsetHeight / 2) + 'px';
+        });
+      }
+      function start() { init(); place(); }
+      window.addEventListener('resize', place);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+      else start();
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.querySelector('.corner-toggle');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var on = btn.getAttribute('aria-checked') !== 'true';
+        btn.setAttribute('aria-checked', on ? 'true' : 'false');
+        // Hook for whatever the switch ends up controlling.
+        document.documentElement.toggleAttribute('data-toggle-on', on);
+        window.dispatchEvent(new CustomEvent('corner-toggle', { detail: { on: on } }));
+      });
+      // Rest in the page's bottom-right corner until the visitor scrolls down
+      // to it; from then on, stay pinned to the screen's bottom-right.
+      var pinned = false;
+      function place() {
+        if (pinned) return;
+        var doc = document.documentElement;
+        var below = doc.scrollHeight - (window.scrollY + window.innerHeight);
+        if (below <= 1) { pinned = true; btn.style.translate = ''; return; }
+        btn.style.translate = '0 ' + below + 'px';
+      }
+      place();
+      window.addEventListener('scroll', place, { passive: true });
+      window.addEventListener('resize', place);
+      window.addEventListener('load', place);
+
+      // The footer row (email, LinkedIn) is centred on the pinned toggle only
+      // when the page is scrolled all the way down. Resizing the window
+      // changes the page's height (text re-wraps; past 820px the Work
+      // carousel pins and the page grows by screens), while the browser keeps
+      // the old scroll position, so the footer slid away from the toggle. If
+      // the visitor was at the bottom, keep them at the bottom.
+      var atBottom = false;
+      function noteBottom() {
+        var doc = document.documentElement;
+        atBottom = doc.scrollHeight - (window.scrollY + window.innerHeight) <= 2;
+      }
+      function holdBottom() {
+        if (!atBottom) return;
+        var doc = document.documentElement;
+        window.scrollTo({ top: doc.scrollHeight - window.innerHeight, behavior: 'instant' });
+      }
+      noteBottom();
+      window.addEventListener('scroll', noteBottom, { passive: true });
+      window.addEventListener('resize', holdBottom);
+      if ('ResizeObserver' in window) new ResizeObserver(holdBottom).observe(document.body);
+    })();
+  </script>
 
 <style>
   /* Suppress native selection highlight — replaced by JS overlay */
@@ -428,7 +1451,73 @@
   animateWater();
 </script>
 
-<script src="nav-contrast.js"></script>
-<script src="cursor.js"></script>
+<script src="script.js?v=2"></script>
+<script src="nav-scroll.js?v=7"></script>
+<!-- nav-contrast.js is not loaded on the homepage, so the squares stay grey here. Case-study pages still use it. -->
+<script src="cursor.js?v=35"></script>
+<script src="contact.js?v=2"></script>
+<script src="liquid-bg.js?v=11"></script>
+<script>
+  // The page background: the Liquid Lens field, full-page and scrolling with
+  // the document. The lens backs off near the menu.
+  (function () {
+    var cv = document.getElementById('bg');
+    if (cv && window.LiquidBG) window.siteBG = LiquidBG.mount(cv, {
+      page: true, barrier: LiquidBG.navBarrier,
+      // No smoke below the line through the middle of the "Work" heading.
+      noSmoke: function (x, y) { return window.WORK_LINE_Y ? y >= window.WORK_LINE_Y() : false; },
+      // Hold the background still while the Work carousel is pinned.
+      scrollMap: function (y) { return window.WORK_BG_SCROLL ? window.WORK_BG_SCROLL(y) : y; },
+      // Sinking smoke settles on the top edge of the Work section.
+      floor: (function () {
+        var work = document.getElementById('work');
+        return function () { return work ? work.getBoundingClientRect().top : Infinity; };
+      })()
+    });
+  })();
+
+  // Hero placement: the description follows the name's real width, then the
+  // two are centred as one block in the first screen — measured on the TEXT
+  // (not the boxes, whose line-height adds empty space) — and nudged up by
+  // --hero-dy percent of the screen height.
+  (function () {
+    var root = document.documentElement;
+    var n = document.querySelector('.hero__name');
+    var d = document.querySelector('.hero__desc');
+    var vp = document.querySelector('.hero-viewport');
+    if (!n || !d || !vp) return;
+    function layoutHero() {
+      var cs = getComputedStyle(root);
+      var gap = parseFloat(cs.getPropertyValue('--desc-gap')) || 0;
+      var dy = parseFloat(cs.getPropertyValue('--hero-dy')) || 0;
+      root.style.setProperty('--desc-left', (n.offsetLeft + n.offsetWidth + gap) + 'px');
+      root.style.setProperty('--hero-x', '0px');
+      root.style.setProperty('--hero-y', '0px');
+      var L = Infinity, T = Infinity, R = -Infinity, B = -Infinity;
+      [n, d].forEach(function (el) {
+        var rg = document.createRange();
+        rg.selectNodeContents(el);
+        Array.prototype.forEach.call(rg.getClientRects(), function (r) {
+          if (!r.width) return;
+          L = Math.min(L, r.left); R = Math.max(R, r.right);
+          T = Math.min(T, r.top);  B = Math.max(B, r.bottom);
+        });
+      });
+      if (L === Infinity) return;
+      var v = vp.getBoundingClientRect();
+      root.style.setProperty('--hero-x', ((v.left + v.width / 2) - (L + R) / 2).toFixed(2) + 'px');
+      root.style.setProperty('--hero-y', ((v.top + v.height / 2) - (T + B) / 2 + dy / 100 * v.height).toFixed(2) + 'px');
+    }
+    layoutHero();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutHero);
+    window.addEventListener('resize', layoutHero);
+  })();
+
+  // Work tile for the Portfolio case study: the background itself, scaled to
+  // the tile. Smaller lens and reflection path so they read at this size.
+  document.querySelectorAll('.work-tile__live').forEach(function (cv) {
+    if (window.LiquidBG) LiquidBG.mount(cv, { track: cv.closest('.work-tile'), params: { radius: 44, dr_path: 70 } });
+  });
+</script>
 </body>
 </html>

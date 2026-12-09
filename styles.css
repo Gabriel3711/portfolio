@@ -471,7 +471,7 @@ a {
 .meta-item__label {
   font-family: 'Darker Grotesque', sans-serif;
   font-size: 28px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0;
   line-height: 100%;
   text-transform: none;
@@ -486,7 +486,7 @@ a {
   line-height: 100%;
   letter-spacing: 0;
   color: var(--case-text);
-  margin-top: 7px;
+  margin-top: 14px;
 }
 
 .meta-item__value a {
@@ -500,7 +500,6 @@ a {
 /* Case body */
 .case-body {
   padding: var(--space-16) var(--site-gutter) var(--space-32);
-  counter-reset: section-num;
 }
 
 .case-body__inner {
@@ -529,32 +528,11 @@ a {
   max-width: var(--text-max-width);
   margin-left: auto;
   margin-right: auto;
-  margin-bottom: 40px;
-  counter-increment: section-num;
+  margin-bottom: 0;
+  padding-top: 22px;
+  padding-bottom: 42px;
 }
 
-/* Numbered square marker, 32px to the left of each section header */
-.case-section__label::before {
-  content: counter(section-num);
-  position: absolute;
-  top: 50%;
-  left: -73px; /* 41px square + 32px gap */
-  transform: translateY(-50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 41px;
-  height: 41px;
-  border: 1.35px solid #2A2A2A;
-  border-radius: 4px;
-  font-family: 'Azeret Mono', monospace;
-  font-weight: 200;
-  font-style: normal;
-  font-size: 28px;
-  line-height: 100%;
-  letter-spacing: 0;
-  color: #2A2A2A;
-}
 
 .case-section__heading {
   font-family: 'Darker Grotesque', sans-serif;
@@ -566,12 +544,14 @@ a {
   max-width: var(--text-max-width);
   margin-left: auto;
   margin-right: auto;
-  margin-bottom: 40px;
+  margin-bottom: 0;
+  padding-top: 22px;
+  padding-bottom: 42px;
 }
 
 .case-section__subheading {
   font-family: 'Darker Grotesque', sans-serif;
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 700;
   letter-spacing: 0;
   line-height: 100%;
@@ -580,7 +560,8 @@ a {
   margin-left: auto;
   margin-right: auto;
   margin-top: var(--space-8);
-  margin-bottom: 10px;
+  margin-bottom: 0;
+  padding-bottom: 5px;
 }
 
 .case-section p {
@@ -949,7 +930,7 @@ blockquote {
    LEGACY CLASS ALIASES (case study pages from first build)
    ============================================================ */
 
-/* .container and .container--narrow are used in orthini/belonghere/spotify/eos */
+/* .container and .container--narrow are used in orthini/spotify/eos */
 .container {
   width: 100%;
   max-width: var(--site-max-width);
@@ -1107,11 +1088,12 @@ blockquote {
 
 /* Pull label out of flow and position it above the square.
    bottom = (item_height - square_height)/2 + square_height + gap
-          = (21.034 - 21.034)/2  +  21.034  +  12.858771  =  33.892771px
+          = (21.034 - 21.034)/2  +  21.034  +  12.858771  =  33.892771px,
+   moved 2.5px closer to the square per request = 31.392771px.
    left: 50% + translateX(-50%) centres it on the square. */
 .site-nav--horizontal .site-nav__label {
   position: absolute;
-  bottom: 33.892771px;
+  bottom: 31.392771px;
   top: auto;
   left: 50%;
   transform: translateX(-50%) translateY(-6px);   /* start 6px above, fades down to -2px */
@@ -1141,7 +1123,7 @@ blockquote {
   left: 0;
   right: 0;
   top: 0;
-  bottom: -54.927px;   /* 33.892771 gap + 21.034 square, down over the square */
+  bottom: -52.427px;   /* 31.392771 gap + 21.034 square, down over the square */
 }
 
 /* ============================================================
@@ -1244,4 +1226,114 @@ blockquote {
     opacity: 1;
     transition: none;
   }
+}
+
+/* ============================================================
+   CASE STUDIES — RESPONSIVE BLEED
+   Several blocks break out of the content column at 120% width with -10%
+   margins. That only fits on wide screens; narrower than ~1440px they ran
+   off both edges. Width is now capped at the screen minus 32px a side and
+   re-centred on the column, so at full size nothing changes (it resolves to
+   120% / -10% exactly), and on smaller windows it stops at the screen edge.
+   !important because most of these widths are inline styles.
+   ============================================================ */
+[style*="width:120%"],
+.band,
+.orthini-layout .case-hero__inner {
+  width: min(120%, calc(100vw - 64px)) !important;
+  max-width: none !important;
+  margin-left: calc((100% - min(120%, calc(100vw - 64px))) / 2) !important;
+  margin-right: 0 !important;
+}
+/* Other bleed widths (123% carousel, 132% image, 850px journey map):
+   same treatment — capped at the screen, centred on the column. */
+.ui-carousel,
+.lofi-carousel,
+[style*="width:132.081%"],
+img[style*="width:1103px"],
+img[style*="width:850px"] {
+  width: min(var(--bleed-w, 120%), calc(100vw - 64px)) !important;
+  max-width: none !important;
+  margin-left: calc((100% - min(var(--bleed-w, 120%), calc(100vw - 64px))) / 2) !important;
+  margin-right: 0 !important;
+}
+.ui-carousel, .lofi-carousel { --bleed-w: 123%; }
+[style*="width:132.081%"] { --bleed-w: 132.081%; }
+img[style*="width:850px"] { --bleed-w: 850px; }
+img[style*="width:1103px"] { --bleed-w: 1103px; left: auto !important; transform: none !important; }
+/* Text pulled out to the left edge of the bleed column follows that edge. */
+main [style*="margin-left:-10%"]:not([style*="width:120%"]),
+main .wide-left {
+  margin-left: calc((100% - min(120%, calc(100vw - 64px))) / 2) !important;
+}
+/* Eos brand notes sit beside their screenshot; when there isn't room for
+   that, they drop underneath it. */
+@media (max-width: 1320px) {
+  .brand-annotation {
+    position: static !important; transform: none !important;
+    width: auto !important; max-width: 442.26px; margin: 16px 0 0 !important;
+  }
+}
+/* Rows of side-by-side screenshots: tighter, and wrap, before they run
+   off the screen. */
+@media (max-width: 1200px) {
+  .case-hero__tagline { white-space: normal !important; }
+  .brand-swatches { margin-left: 0 !important; }
+  [style*="gap:189px"] { gap: 48px !important; flex-wrap: wrap; }
+  [style*="flex-direction:row"][style*="gap:0"] { flex-wrap: wrap; }
+  [style*="flex-direction:row"][style*="gap:0"] > img { flex: 0 1 auto !important; max-width: 100%; }
+}
+/* Big images and video never wider than the screen. */
+main img, main video { max-width: 100%; }
+
+@media (max-width: 760px) {
+  /* Two-column text grids become one column. */
+  .intro-grid, .brand-notes { grid-template-columns: 1fr !important; row-gap: 40px !important; }
+  /* Role / Timeline / Tools: wrap instead of one long row. */
+  .case-hero__meta { grid-template-columns: 1fr !important; row-gap: 10px !important; }
+  .case-hero__inner { gap: 48px !important; }
+  /* Rows of side-by-side images wrap with a sensible gap. */
+  [style*="gap:173px"] { gap: 32px !important; }
+  .case-hero__tagline { white-space: normal !important; }
+  .brand-swatches { margin-left: 0 !important; }
+  .brand-swatch-label { white-space: normal !important; }
+  header.case-hero p { white-space: normal !important; }
+  /* Before/after row with the arrow: lets the pair wrap too. */
+  [style*="flex-direction:row"][style*="align-items:center"][style*="flex:0 0 auto"] { flex-wrap: wrap; flex: 0 1 auto !important; max-width: 100%; }
+  [style*="flex-direction:row"] > svg { max-width: 100%; }
+  /* Spotify brand notes: one column, items in source order. */
+  .brand-notes > * { grid-row: auto !important; grid-column: auto !important; max-width: 100% !important; }
+  .brand-notes img { max-width: 100%; }
+  /* Orthini palette: smaller swatches so a row fits. */
+  .brand-swatches { zoom: 0.62; }
+  /* Orthini old → new logo comparison, and Spotify's type samples. */
+  .logo-compare { zoom: 0.55; }
+  [style*="gap:173px"] { flex-wrap: wrap; }
+  [style*="gap:173px"] [style*="gap:48px"] { flex-wrap: wrap; gap: 24px !important; }
+}
+@media (min-width: 761px) and (max-width: 940px) {
+  .logo-compare { zoom: 0.8; }
+}
+@media (max-width: 480px) {
+  .logo-compare { zoom: 0.4; }
+}
+@media (max-width: 360px) {
+  .brand-swatches { zoom: 0.5; }
+  .logo-compare { zoom: 0.33; }
+  .case-hero__meta .meta-item { flex-wrap: wrap; }
+  .case-hero__meta .meta-item__value { white-space: normal; }
+}
+
+/* Case studies: the menu sits 24px from the right edge on phones (67px
+   elsewhere), matching the page's side margin there. !important because
+   each page sets right: 67px in its own styles. */
+@media (max-width: 767px) {
+  .site-nav { right: 24px !important; }
+}
+
+/* Case studies on phones: the menu stays folded into a row across the top
+   (nav-scroll.js), its squares ending 66px down, so the page starts lower
+   to clear it: the title begins about 32px below the squares. */
+@media (hover: none) and (pointer: coarse) and (max-width: 767px) {
+  body:has(.case-hero) { padding-top: var(--case-pushdown, 50px); }
 }

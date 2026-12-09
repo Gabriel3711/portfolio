@@ -4,11 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Orthini Case Study — Gabriel Glasser</title>
+  <meta name="description" content="A mobile app for a wearable-augmented knee replacement recovery platform. A product design case study by Gabriel Glasser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Orthini Case Study — Gabriel Glasser" />
+  <meta property="og:description" content="A mobile app for a wearable-augmented knee replacement recovery platform. A product design case study by Gabriel Glasser." />
+  <meta property="og:image" content="https://gabriel3711.github.io/portfolio/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Poppins:ital,wght@0,400;0,500;0,700;1,400;1,700&family=Montserrat:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@600;700&family=DM+Sans:wght@400&family=Fragment+Mono:ital@0&family=Azeret+Mono:wght@200&family=IBM+Plex+Mono:wght@300;400&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=11" />
+  <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700&family=Crimson+Pro:wght@200;400&family=Fragment+Mono:ital@0&family=Azeret+Mono:wght@200&family=IBM+Plex+Mono:wght@300;400&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     body { background: #FFFFFD !important; color: #5D5E56; }
     .logomark { position: fixed; left: 56px; top: 56px; z-index: 200; text-decoration: none; }
@@ -20,78 +30,163 @@
       align-items: flex-start;
       flex-wrap: wrap;
       gap: 150px;
-      width: fit-content;
-      max-width: 100%;
-      margin: 0 auto;
+      /* Shrink-to-fit, like the Eos hero. It used to be capped at
+         --text-max-width (680px), which was right when the meta was a 2x2 grid
+         of 20px type. As one row of four max-content pairs it needs 1233.8px,
+         and a 680px cap doesn't shrink that — it just lets it overflow.
+         `max-width: none` rather than 100% for the same reason one level up:
+         .orthini-layout is a 1100px column with 57px of padding, so 100% here
+         resolves to 986px and clamps the row straight back. The hero is the one
+         block on the page that deliberately breaks that column (that's what the
+         -10% margin is), so it measures itself against its own content. */
+      width: 120%;   /* the content column's full span, like .intro-grid below */
+      max-width: none;
+      margin-left: -10%;
+      margin-right: auto;
     }
     .case-hero__left {
       flex: 0 0 auto;
-      width: fit-content;
-      max-width: 100%;
-      transform: translateY(-4px);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end; /* anchor title+PODs to bottom */
-      height: 550px;
-    }
-    /* Logo + "Orthini" title on one row, logo to the left with a 28px gap */
-    .case-hero__titlerow {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-    .case-hero__logo {
-      height: 128px;           /* matches the 128px title */
-      width: auto;
-      flex-shrink: 0;
-      display: block;
-      transform: translateY(23px); /* center logo with the word's visual glyphs */
-    }
-    .case-hero__left .case-hero__title {
-      margin-bottom: 0;
-      font-size: 128px;
-      white-space: nowrap;     /* keep "Orthini" on one line */
-    }
-    .case-hero__tagline {
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 400;
-      font-size: 20px;
-      line-height: 100%;
-      letter-spacing: 0;
-      color: var(--case-text);
-      width: 490.125px;         /* spans logo left edge to "Orthini" right edge (logo 127.91 + 28 gap + word 334.21) */
-      margin: 23px 0 32px 0;    /* 10px below the (visually shifted) logo, left-aligned to the logo */
-    }
-    .case-hero .case-hero__meta {
-      display: flex;
-      flex-direction: row;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 24px;
       width: 100%;
       max-width: none;
-      margin-top: 48px;
     }
+    .case-hero__left .case-hero__title {
+      margin-top: -8px;        /* shifts title + tagline up 8px; meta's margin-top below is compensated to stay put */
+      margin-bottom: 0;
+      font-weight: 700;
+      font-size: 115px;
+      white-space: nowrap;     /* keep "Orthini" on one line */
+      /* The title's box already starts on the same x as "Role". What doesn't
+         line up is the ink: a glyph's left side bearing scales with its size,
+         so the O at 115px/700 sits 2.03px inside its box while the R at
+         23px/700 sits 1.29px inside. Pulling the box left by the 0.74px
+         difference puts the two letterforms on one edge, which is the edge the
+         eye actually reads. The number is small here only because O is round
+         and overshoots its box; re-measure whenever EITHER the title or the
+         meta label changes size or weight — both bearings move. */
+      margin-left: -0.74px;
+    }
+    /* Tagline sits beside the title on one baseline (see the flex row in the
+       markup), not beneath it. Body face at display size — the weight drop to
+       200 is what keeps it from competing with the 700 title. */
+    .case-hero__tagline {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 200;
+      font-size: 36px;
+      line-height: 134%;
+      letter-spacing: 0;
+      color: var(--case-text);
+      margin: 0;
+      /* Orthini: the tagline now sits UNDER the title, on one line. */
+      /* Eos's tagline is 27 characters and fits on one line at this size. This
+         one is 73 and measures 1282.7px unwrapped at 43px, so it has to break.
+         The width is set to put it on two lines rather than letting it choose:
+         left alone it would drive the hero's whole width. The first line's
+         baseline is what aligns with the title. Two lines start at 669px —
+         the width where the last word stops being pushed to a third line — so
+         this sits 31px past that threshold rather than on it. It stays well
+         under the 1233.8px the meta row needs, so it isn't what sets the
+         hero's width either way. Re-measure if the tagline size changes. */
+      white-space: nowrap;
+      width: auto;
+    }
+    /* One row of four label/value pairs rather than a 2x2 block. max-content
+       columns so each pair is only as wide as its own text, and the 68px gap
+       is the interval between groups. */
+    .case-hero .case-hero__meta {
+      display: grid;
+      grid-template-columns: repeat(3, max-content);
+      justify-content: start;  /* one tight row (64px between items), left-aligned with the title, matching Odyssey */
+      column-gap: 64px;
+      row-gap: 0;
+      width: auto;
+      max-width: none;
+      margin-top: 58.5px;
+    }
+    /* Label and value sit on one line. `baseline` rather than `center` because
+       the two are different faces at different sizes — centring their boxes
+       would leave the two runs of text visibly off each other, while their
+       baselines are the line they actually share. */
     .case-hero .case-hero__meta .meta-item {
-      flex: 1 1 0;
       min-width: 0;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
     }
+    .case-hero .case-hero__meta .meta-item__label {
+      font-family: 'Darker Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 23px;
+      line-height: 100%;
+      letter-spacing: 0;
+      margin-bottom: 0;
+      white-space: nowrap;
+    }
+    .case-hero .case-hero__meta .meta-item__value {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 134%;
+      letter-spacing: 0;
+      margin-top: 0;   /* the pair is a row now, not a stack */
+      white-space: nowrap;
+    }
+
+    /* Section headers and subheaders (base template is 48px / 700). */
+    .case-section__label { font-size: 46px; }
+    .case-section__subheading { font-size: 34px; font-weight: 600; }
+
+    /* Body copy — Crimson Pro 400 / 21px / 134% / 0 tracking. */
+    .case-section p {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 400;
+      font-style: normal;
+      font-size: 21px;
+      line-height: 134%;
+      letter-spacing: 0;
+    }
+
+    /* Every section header and subheader clears 39px before whatever follows.
+       The base stylesheet spends that space two different ways — a label puts
+       37.17px into its own padding-bottom, a subheading puts 5px there and
+       leans on the next element's .mt-8 (32px) for the rest — so the gap was
+       never one number you could set. Both are normalised here: the heading
+       owns the whole 39px, and anything directly after it has its top margin
+       zeroed so nothing stacks on top. */
+    .case-section__label,
+    .case-section__subheading {
+      padding-bottom: 39px;
+      margin-bottom: 0;
+    }
+    /* Section headers sit closer to their content than subheaders: 30px. */
+    .case-section__label { padding-bottom: 22.06px; }  /* 30px less 13.5%, then 15% */
+    .case-section__label + *,
+    .case-section__subheading + *,
+    .case-section__label + * > *,
+    .case-section__subheading + * > * {
+      margin-top: 0;
+    }
+    .intro-grid .case-section__label { padding-bottom: 22.06px; }  /* 30px less 13.5%, then 15% */
+    .intro-grid .case-section__subheading { padding-bottom: 39px; }
+
+    /* The space below the meta row and the hero's bottom rule. The hero has no
+       fixed height, so this padding IS the hero's bottom growth. */
+    .case-hero { padding-bottom: 39px; }
     .case-hero__screenshot {
       width: 265px;
       max-width: 100%;
-      height: 550px;
-      object-fit: cover;
+      height: auto;
+      object-fit: contain;
       object-position: top center;
       flex-shrink: 0;
       border-radius: 8px;
     }
 
-    /* Overall page wrapper — hero stays a bespoke centered element (fit-content);
-       body content widens to house image spreads up to --media-max-width,
-       while text within it (via shared .case-section rules) caps at --text-max-width. */
+    /* Hero stays a bespoke centered element (fit-content); the body below
+       uses the shared single-column .case-body / .container--narrow pattern
+       (same as spotify.html), so no page-wide wrapper is needed there. */
     .orthini-layout {
       width: 100%;
-      max-width: var(--site-max-width);
+      max-width: var(--media-max-width);
       margin: 0 auto;
       padding: 0 var(--site-gutter);
       box-sizing: border-box;
@@ -100,27 +195,43 @@
       padding-left: 0;
       padding-right: 0;
     }
-    .orthini-layout .case-body {
-      padding-left: 0;
-      padding-right: 0;
-    }
-    .orthini-body-content {
-      width: 100%;
-      max-width: var(--media-max-width);
-      margin: 0 auto;
-    }
     .site-nav { position: fixed; top: 45px; right: 67px; z-index: 200; display: flex; flex-direction: column; gap: 12.858771px; align-items: flex-end; }
-    .site-nav__item { position: relative; display: flex; align-items: center; gap: 11px; text-decoration: none; } .site-nav__item::before { content: ''; position: absolute; inset: -7px; } .site-nav:not(.site-nav--horizontal) .site-nav__item { gap: 14px; } .site-nav:not(.site-nav--horizontal) .site-nav__item:hover { gap: 19.95px; } .site-nav__square { width: 21.034px; height: 21.034px; border-radius: 4px; background: var(--sq-bg, #585851); flex-shrink: 0; transform-origin: center; transition: transform 200ms ease, background 200ms ease, filter 200ms ease; } .site-nav__item:hover { gap: 16.95px; } .site-nav__item:hover .site-nav__square { transition-delay: 55ms; transform: scale(0.6182); background: #44443E; filter: blur(4.45px); }
-    .site-nav__label { font-family: 'IBM Plex Mono', monospace; font-weight: 400; font-style: normal; font-size: 20px; line-height: 1; letter-spacing: 0; color: #585851; white-space: nowrap; opacity: 0; transform: translateX(8px); transition: opacity 180ms ease, transform 180ms ease; }
-    .site-nav__item:hover .site-nav__label { transition-delay: 55ms; opacity: 1; transform: translateX(0) translateY(-2.5px); } .site-nav > a:nth-child(2):hover .site-nav__label { transform: translateX(0) translateY(-4px); } .site-nav--horizontal > a:nth-child(2):hover .site-nav__label { transform: translateX(-50%) translateY(-2px); }
-    .brand-swatches { display: flex; flex-direction: column; gap: 30px; }
-    .brand-swatch-row { display: flex; gap: 30px; align-items: center; }
-    .brand-swatch { width: 85px; height: 85px; border-radius: 20px; box-sizing: border-box; flex-shrink: 0; }
-    .brand-swatch-label { font-family: 'Darker Grotesque', sans-serif; font-size: 20px; font-weight: 500; line-height: 100%; letter-spacing: 0; color: var(--case-text); white-space: nowrap; }
-    /* Drop the "simplicity + motion" label to sit level with the 30px gap
-       between swatch rows 3 and 4 (half a row + half the gap = 57.5px). */
-    .brand-swatch-label--gap { transform: translateY(57.5px); }
-    .brand-type { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; margin-top: 45px; }
+    .site-nav__item { position: relative; display: flex; align-items: center; gap: 11px; text-decoration: none; } .site-nav__item::before { content: ''; position: absolute; inset: -7px; } .site-nav:not(.site-nav--horizontal) .site-nav__item { gap: 14px; } /* The vertical nav's hover spacing used to open the flex `gap` from 14px to
+       19.95px. It can't live there any more: nav-scroll.js writes an inline
+       `transition: transform ...` onto every item for its collapse animation,
+       and an inline style outranks any rule here — so a gap transition declared
+       in this block would never run, and the 5.95px would snap instantly while
+       the label faded around it. The same 5.95px is folded into the label's own
+       transform below, where it shares that element's timing. */ .site-nav__square { width: 21.034px; height: 21.034px; border-radius: 4px; background: var(--sq-bg, #585851); flex-shrink: 0; transform-origin: center; transition: transform 200ms ease, background 200ms ease, filter 200ms ease; } .site-nav__item:hover { gap: 16.95px; } .site-nav__item:hover .site-nav__square { transition-delay: 55ms; transform: scale(0.6182); background: var(--sq-bg-hover, #44443E); filter: blur(4.45px); }
+    .site-nav__label { font-family: 'Azeret Mono', monospace; font-weight: 200; font-style: normal; font-size: 26px; line-height: 1; letter-spacing: 0; color: var(--label-color, #585851); white-space: nowrap; opacity: 0; transform: translateX(14.35px) translateY(17.57px); transition: opacity 130ms cubic-bezier(.4,0,.2,1), transform 279ms cubic-bezier(.34,1.56,.64,1); }
+    .site-nav__item:hover .site-nav__label { transition-delay: 30ms; opacity: 1; transform: translateX(-7.95px) translateY(-2.5px); } .site-nav > a:nth-child(2):hover .site-nav__label { transform: translateX(-7.95px) translateY(-2px); } .site-nav--horizontal > a:nth-child(2):hover .site-nav__label { transform: translateX(-50%) translateY(-2px); }
+    /* Horizontal mode gets the same entrance as vertical: in from the lower
+       right, 30px along a 42° diagonal. Only the RESTING transform is set here
+       — the settled position stays whatever styles.css says it is, so the
+       label still lands centred under its square. The travel vector (22.3px
+       across, 20.07px down) is therefore expressed as an offset FROM that
+       landing point, and the -50% centring has to survive it, which is what
+       the calc() is for. Duration, curve, overshoot and delay all come from
+       the shared rules above; nothing about the motion is restated. */
+    .site-nav--horizontal .site-nav__label { transform: translateX(calc(-50% + 22.3px)) translateY(18.07px); }
+    /* Color palette is displayed 18% larger than its original size (85px ->
+       100.3px swatches, 30px -> 35.4px gaps, etc — every value below is the
+       original scaled by 1.18 so the annotations stay in the exact same
+       relative position to the swatches). The whole card sits inside a
+       680px-wide reference box (--text-max-width, matching the body copy
+       column) and is nudged right via margin-left so the green swatch
+       (2nd swatch, 2nd row) lands exactly on that box's horizontal center:
+       340px (box center) - 185.85px (green swatch's own center offset from
+       the card's left edge) = 154.15px. */
+    .brand-swatches-center { width: 100%; max-width: var(--text-max-width); margin: 0 auto; }
+    .brand-swatches { display: flex; flex-direction: column; gap: 35.4px; width: fit-content; margin-left: 154.15px; }
+    .brand-swatch-row { display: flex; gap: 35.4px; align-items: center; }
+    .brand-swatch { width: 100.3px; height: 100.3px; border-radius: 23.6px; box-sizing: border-box; flex-shrink: 0; }
+    .brand-swatch-label { font-family: 'Darker Grotesque', sans-serif; font-size: 23.6px; font-weight: 500; line-height: 100%; letter-spacing: 0; color: var(--case-text); white-space: nowrap; }
+    /* Drop the "simplicity + motion" label to sit level with the gap
+       between swatch rows 3 and 4 (half a row + half the gap, scaled). */
+    .brand-swatch-label--gap { transform: translateY(67.85px); }
+    .brand-type { display: flex; flex-direction: column; align-items: center; gap: 20px; margin-top: 106.2px; }
     .brand-type__item { font-family: 'Roboto', sans-serif; color: var(--case-text); line-height: 100%; letter-spacing: 0; }
     .brand-type__item--primary-btn { font-weight: 700; font-size: 30px; }
     .brand-type__item--secondary-btn { font-weight: 500; font-size: 26px; }
@@ -130,28 +241,27 @@
     .brand-type__item--label2 { font-weight: 600; font-size: 18px; }
     .brand-type__item--label3 { font-weight: 500; font-size: 16px; }
     .brand-type__item--label4 { font-weight: 400; font-size: 16px; }
-    .hifi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; justify-content: start; }
-    .hifi-row__img { width: 100%; height: auto; aspect-ratio: 221 / 458; object-fit: cover; border-radius: 6px; display: block; }
-    /* Aligns the user-flow visual with the "User Flow" subheader in the copy column */
-    #orthini-userflow-img { margin-top: 272px; }
-    #orthini-userflow-heading { margin-bottom: 102px; }
-    .flow-grid { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
-    .flow-grid__row { display: flex; gap: 20px; width: 100%; }
-    .flow-grid__img { width: calc((100% - 40px) / 3); height: auto; aspect-ratio: 221 / 458; object-fit: contain; border-radius: 6px; display: block; }
     /* Old Orthini wordmark, recreated in CSS so it sits on the case-study
        background instead of the original grey box. The 5th letter (i) is drawn
        as a blue stem with a hollow blue ring for its tittle. */
-    .logo-compare { display: flex; align-items: flex-start; justify-content: flex-start; gap: 40px; }
-    .old-wordmark { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 56px; line-height: 1; color: #808184; letter-spacing: 0; display: inline-flex; align-items: baseline; user-select: none; }
+    /* Grid (not flex) so the arrow — the visual anchor between old and new
+       logo — always lands exactly in the horizontal center of the column,
+       regardless of how wide the wordmark or logo happen to be: the two 1fr
+       side columns always claim equal space, pinning the auto-width arrow
+       column dead center. */
+    .logo-compare { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: flex-start; column-gap: 46px; width: 100%; max-width: var(--text-max-width); margin: 186.4px auto 0; }
+    .logo-compare > .old-wordmark { justify-self: end; }
+    .logo-compare > .logo-arrow { justify-self: center; }
+    /* The new logo is intentionally shown much larger than its grid column;
+       minmax(0, 1fr) on that column keeps the arrow perfectly centered
+       instead of letting the oversized image force the track to grow, and
+       justify-self:start lets it overflow past the container's right edge. */
+    .logo-compare > img { justify-self: start; overflow: visible; }
+    .old-wordmark { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 64.4px; line-height: 1; color: #808184; letter-spacing: 0; display: inline-flex; align-items: baseline; user-select: none; }
     .old-wordmark__i { position: relative; display: inline-block; width: 0.13em; height: 0.72em; }
     .old-wordmark__i::after { content: ''; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 0.115em; height: 0.5em; background: #2884EF; border-radius: 0.06em; }
     .old-wordmark__i::before { content: ''; position: absolute; left: 50%; bottom: 0.56em; transform: translateX(-50%); width: 0.32em; height: 0.32em; border: 0.075em solid #2884EF; border-radius: 50%; box-sizing: border-box; }
-    .logo-arrow { display: block; flex-shrink: 0; margin-top: 18px; }
-    /* When collapsed to a single column, nudge the logo comparison visual
-       (old wordmark, arrow, new logo) down 18px; internal alignment unchanged. */
-    @media (max-width: 1260px) {
-      .logo-compare { margin-top: 18px; }
-    }
+    .logo-arrow { display: block; flex-shrink: 0; margin-top: 20.7px; }
     @media (max-width: 767px) {
       .case-hero__inner { justify-content: center; gap: 0; }
       .case-hero__left { height: auto; justify-content: flex-start; transform: none; }
@@ -163,80 +273,93 @@
     /* Expand affordance — aspect_ratio icon in the upper-right of every
        expandable lightbox trigger. */
     .lightbox-frame { position: relative; display: block; }
-    .lightbox-badge { position: absolute; top: -21.2646px; right: 12px; width: 21.2646px; height: 21.2646px; color: #CDCDB7; pointer-events: none; z-index: 2; }
+    .lightbox-badge { position: absolute; top: -33.2646px; right: 12px; width: 21.2646px; height: 21.2646px; color: #CDCDB7; pointer-events: none; z-index: 2; }
     .lightbox-badge svg { display: block; width: 21.2646px; height: 21.2646px; }
-    /* hi-fi grid overflows its container to the right; nudge the badge up 15px
-       and align its right edge to the far-right screenshot (JS sets `right`). */
-    .lightbox-badge--hifi { top: -36.2646px; }
-    /* component-library image: match the hi-fi margins — up 15px above the top
-       edge, right edge flush with the visual's right edge. */
-    .lightbox-badge--flush { top: -36.2646px; right: 0; }
+    /* hi-fi grid overflows its container to the right; align the badge's right
+       edge to the far-right screenshot (JS sets `right`). Bottom margin (gap
+       to the visual below) matches every other badge: 12px. */
+    .lightbox-badge--hifi { top: -33.2646px; }
+    /* component-library image: right edge flush with the visual's right edge;
+       same 12px bottom margin to the visual below as every other badge. */
+    .lightbox-badge--flush { top: -33.2646px; right: 0; }
     .lightbox-group { position: relative; }
 
-    /* Final Design video carousel — one looping video at a time, green chevrons */
-    .final-carousel {
-      position: relative;
-      width: 100%;
-      height: 618px;
-      margin: 0 auto;
+    /* Low/Mid Fidelity horizontal parallax carousel — identical settings to
+       the ones used in spotify.html (frame width, container width, mask
+       fade, scroll/drag/parallax behavior all shared via the JS below).
+       23% wider than the shared 680px column, breaking out of the narrow
+       text column, with a long, multi-stop mask fade on both edges so the
+       fade-out reads as a soft gradient instead of a visible cutoff line.
+       Shared by every .lofi-carousel instance (Low/Mid, High Fidelity, and
+       the final exercise-mode video carousel). */
+    .lofi-carousel {
+      width: 123%;
+      max-width: 123%;
+      margin-left: -11.5%;
+      margin-right: -11.5%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 40px 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      cursor: grab;
+      -webkit-mask-image: linear-gradient(to right, transparent, rgba(0,0,0,0.06) 20px, rgba(0,0,0,0.16) 45px, rgba(0,0,0,0.3) 75px, rgba(0,0,0,0.48) 110px, rgba(0,0,0,0.68) 145px, rgba(0,0,0,0.86) 180px, black 220px, black calc(100% - 220px), rgba(0,0,0,0.86) calc(100% - 180px), rgba(0,0,0,0.68) calc(100% - 145px), rgba(0,0,0,0.48) calc(100% - 110px), rgba(0,0,0,0.3) calc(100% - 75px), rgba(0,0,0,0.16) calc(100% - 45px), rgba(0,0,0,0.06) calc(100% - 20px), transparent);
+      mask-image: linear-gradient(to right, transparent, rgba(0,0,0,0.06) 20px, rgba(0,0,0,0.16) 45px, rgba(0,0,0,0.3) 75px, rgba(0,0,0,0.48) 110px, rgba(0,0,0,0.68) 145px, rgba(0,0,0,0.86) 180px, black 220px, black calc(100% - 220px), rgba(0,0,0,0.86) calc(100% - 180px), rgba(0,0,0,0.68) calc(100% - 145px), rgba(0,0,0,0.48) calc(100% - 110px), rgba(0,0,0,0.3) calc(100% - 75px), rgba(0,0,0,0.16) calc(100% - 45px), rgba(0,0,0,0.06) calc(100% - 20px), transparent);
     }
-    .final-carousel__stage {
-      position: absolute;
-      top: 0;
-      left: 38px;        /* shifted right so the left arrow's tip aligns with the column's content edge */
-      width: 547.9px;    /* main 298 + 11.5px gap + peek 238.4 (no overlap) */
-      height: 618px;
+    .lofi-carousel::-webkit-scrollbar { display: none; }
+    .lofi-carousel.is-dragging { cursor: grabbing; }
+    .lofi-carousel__track {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      width: max-content;
+      padding: 0 calc(50% - 148.26px);
     }
-    .final-carousel__video {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 298px;
-      height: 618px;
-      border-radius: 8px;
-      object-fit: cover;
-      display: block;
-      transform-origin: top left;
-      transition: transform 520ms cubic-bezier(0.4, 0, 0.2, 1),
-                  opacity 520ms cubic-bezier(0.4, 0, 0.2, 1);
+    .lofi-carousel__frame {
+      flex: 0 0 auto;
+      width: 296.52px;
+      transform: scale(1);
+      transform-origin: top center;
+      opacity: 1;
       will-change: transform, opacity;
     }
-    .final-carousel__arrow {
-      position: absolute;
-      top: 50%;
-      z-index: 5;
-      width: 24px;    /* 25% smaller than 32 */
-      height: 39px;   /* 25% smaller than 52 */
-      padding: 0;
-      border: none;
-      background: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 160ms ease;
+    .lofi-carousel__frame img,
+    .lofi-carousel__frame video {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      pointer-events: none;
+      user-select: none;
     }
-    /* Carousel shifted +38px right; arrows sit 18.6px clear of each image (images span 38–585.9) */
-    .final-carousel__arrow--prev { left: -4.6px;   transform: translateY(-50%); }
-    .final-carousel__arrow--next { left: 604.5px;  transform: translateY(-50%); }
-    .final-carousel__arrow:hover { opacity: 0.65; }
-    /* Invisible hover catcher: extends the clickable/hover area 10px on all sides */
-    .final-carousel__arrow::before {
-      content: '';
-      position: absolute;
-      inset: -10px;
-    }
-    .final-carousel__arrow svg { width: 100%; height: 100%; display: block; }
+
+    /* Divider rules are drawn by divider-grid.js as a row of matrix squares —
+       the same lattice, size and pitch as the homepage grid and the Eos case
+       study. The original hairlines are kept in the box model (so nothing
+       shifts) but made transparent. Keeping this here rather than in
+       divider-grid.js means a failure to load the script leaves the plain
+       rules visible instead of leaving the page with no dividers at all. */
+    .case-hero { border-bottom-color: transparent; }
+    .case-section + .case-section { border-top-color: transparent; }
+    .footer { border-top-color: transparent; }
   </style>
 </head>
 <body>
-<a href="index.html" class="home-square" aria-label="Home" style="position:fixed;top:45px;left:56px;width:44.86px;height:44.86px;border-radius:9px;background:#7B9C29;z-index:300;"></a>
-
+<!-- Brand logo. Sized off the nav, not off itself: its top edge is the top edge
+     of the first nav square and its bottom edge is the bottom edge of the last
+     one, which makes its height 146.219 - 47.484 = 98.734px. The 47.484 is not
+     the nav's own 45px top — in the vertical stack each item is as tall as its
+     26px label line box and the 21.034px square is centred in it, so every square
+     sits (26 - 21.034) / 2 = 2.484px lower than the item holding it.
+     Width follows from the file's native 198:207 aspect; setting both edges and
+     letting the width fall out is what keeps the glyph from squashing. -->
 <nav class="site-nav" aria-label="Site navigation">
-  <a href="work.html" class="site-nav__item">
+  <a href="index.html#work" class="site-nav__item">
     <span class="site-nav__label">Work</span><div class="site-nav__square"></div>
   </a>
-  <a href="about.html" class="site-nav__item">
+  <a href="index.html#about" class="site-nav__item">
     <span class="site-nav__label">About</span><div class="site-nav__square"></div>
   </a>
   <a href="mailto:gabrielgglasser@gmail.com" class="site-nav__item">
@@ -253,110 +376,96 @@
   <header class="case-hero">
       <div class="case-hero__inner">
         <div class="case-hero__left">
-          <div class="case-hero__titlerow fade-in">
-            <img src="images/orthini-logo.svg" alt="Orthini logo" class="case-hero__logo" />
-            <h1 class="case-hero__title">Orthini</h1>
+          <div style="display:flex; flex-direction:column; align-items:flex-start; gap:0;">
+            <h1 class="case-hero__title case-hero__title--logo fade-in" style="line-height:0; margin:0 0 14px;"><img src="images/OrthiniLogoNew.png" alt="Orthini" style="display:block; width:300.63px; max-width:100%; height:auto;"></h1>
+            <p class="case-hero__tagline fade-in" style="margin-top:-4px;">A mobile app for a wearable-augmented knee replacement recovery platform.</p>
           </div>
-          <p class="case-hero__tagline fade-in">A mobile app for a wearable-augmented knee replacement recovery platform.</p>
-        </div>
-        <img src="images/orthini-screenshot.png" alt="Orthini Patient App" class="case-hero__screenshot fade-in" />
-      </div>
-      <div class="case-hero__meta fade-in">
-        <div class="meta-item">
-          <div class="meta-item__label">Role</div>
-          <div class="meta-item__value">Product Designer</div>
-        </div>
-        <div class="meta-item">
-          <div class="meta-item__label">Timeline</div>
-          <div class="meta-item__value">12 weeks (MVP), ongoing</div>
-        </div>
-        <div class="meta-item">
-          <div class="meta-item__label">Tools</div>
-          <div class="meta-item__value">Figma</div>
-        </div>
-        <div class="meta-item">
-          <div class="meta-item__label">Prototype</div>
-          <div class="meta-item__value" style="display:flex; align-items:center; gap:11px;">
-            <a href="#" target="_blank" rel="noopener" style="white-space:nowrap;">Patient App&nbsp;↗</a>
-            <a href="#" target="_blank" rel="noopener" style="white-space:nowrap;">Surgeon's Portal&nbsp;↗</a>
+          <div class="case-hero__meta fade-in">
+            <div class="meta-item">
+              <div class="meta-item__label">Role</div>
+              <div class="meta-item__value">Product Designer</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-item__label">Timeline</div>
+              <div class="meta-item__value">12 weeks (MVP), ongoing</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-item__label">Tools</div>
+              <div class="meta-item__value">Figma</div>
+            </div>
           </div>
         </div>
       </div>
   </header>
 
-  <!-- BODY -->
+  </div><!-- /.orthini-layout -->
+
+  <!-- BODY — single column (copy + images stacked, fade in on scroll), same
+       pattern as spotify.html -->
   <div class="case-body">
-    <!-- 2 column layout — copy left, visuals right (fade in on scroll) -->
-    <div class="case-split">
+    <div class="container container--narrow">
 
-      <!-- BACKGROUND (copy only) -->
-      <div class="case-split__row">
-        <div class="case-split__copy case-section">
-          <div class="case-section__label">Background</div>
-          <p>Each year, roughly 800,000 Americans undergo knee replacement surgery. 56–64% don't adhere to their prescribed physical therapy — leading to persistent pain, limited mobility, and sometimes another surgery.</p>
-          <p>Patients don't skip PT because they forget. They skip it because it hurts, and without accountability, it's easy to rationalize the avoidance of something that's painful.</p>
-          <p>Orthini is building an orthopedic connected-care platform to solve this: the Knee Coach, a sensor-equipped fabric sleeve, and pressure-sensing insoles that bring lab-grade gait analysis to the patient's home. Both connect via Bluetooth to the Orthini Patient App.</p>
-          <p>I designed the Patient App MVP, then the Surgeon's Portal, and am iterating on both as part of the founding team.</p>
-
-          <h3 class="case-section__subheading">The problem</h3>
-          <p>Knee replacement patients need a way to stay consistent with painful, unfamiliar daily exercises over a long recovery period. Surgeons and physical therapists need visibility into real-time patient recovery data.</p>
-
-          <h3 class="case-section__subheading">The solution</h3>
-          <p>A mobile-first guided exercise app that supports patients through their PT routine with structured guidance, real-time wearable feedback, and progress tracking — connected to a surgeon's portal that creates patient accountability, and gives providers visibility into how their patients are actually recovering.</p>
-        </div>
-      </div>
-
-      <!-- RESEARCH (copy only) -->
-      <div class="case-split__row">
-        <div class="case-split__copy case-section">
-          <div class="case-section__label">Research</div>
-          <p>I interviewed people who'd gone through physical therapy after an injury. One insight stood out: pain was the single biggest factor in whether patients stayed consistent with their routine.</p>
-          <p>Nearly every Orthini user would be in pain while using the app. That meant the design couldn't stop at structure and reminders — it had to actively counter pain as a reason to quit.</p>
-
-          <h3 class="case-section__subheading">Insights</h3>
-          <p>How do you build an encouraging experience for someone who is in pain and doesn't want to do the thing your app is asking them to do?</p>
-          <p>The answer that I arrived at was a combination of progress visibility and an immersive exercise mode.</p>
-          <p>If patients could see that their pain was following a predictable arc, they would be more likely to push through it.</p>
-          <p>And if I could leverage the sensors to create a PT experience that was immersive through being responsive and calming, it would help distract from the pain. This aligns with research showing that VR distraction reduces post-op pain.</p>
-        </div>
-      </div>
-
-      <!-- IDEATION — Feature Set + wireframes -->
-      <div class="case-split__row">
-        <div class="case-split__copy case-section">
-          <div class="case-section__label">Ideation</div>
-          <h3 class="case-section__subheading">Feature Set</h3>
-          <p>I prioritized must-haves: wearable connection indicators, daily reminder notifications, a pain survey after each session, guided exercises, and a progress tracking section.</p>
-          <p>Because I was designing an experience that involved hardware that hadn't yet been fully built, maintaining a regular feedback loop with hardware and software engineers was crucial — but there was an inherent risk in designing around technology that was still aspirational. I was transparent about this with stakeholders throughout.</p>
-          <h3 class="case-section__subheading" id="orthini-userflow-heading">User Flow</h3>
-          <h3 class="case-section__subheading">Low and Mid-Fidelity Wireframing</h3>
-        </div>
-        <div class="case-split__visual">
-          <img src="images/orthini-journey-map.svg" alt="Orthini user flow" class="case-img lightbox-trigger" id="orthini-userflow-img" style="cursor:zoom-in;" />
-          <div class="flow-grid lightbox-group mt-8" style="cursor:zoom-in;" aria-label="Orthini wireframe screens">
-            <div class="flow-grid__row">
-              <img src="images/orthini-flow-1.png" alt="Orthini wireframe — home check-in" class="flow-grid__img" />
-              <img src="images/orthini-flow-2.png" alt="Orthini wireframe — leg extensions instructions" class="flow-grid__img" />
-            </div>
-            <div class="flow-grid__row">
-              <img src="images/orthini-flow-3.png" alt="Orthini wireframe — leg extensions in progress" class="flow-grid__img" />
-              <img src="images/orthini-flow-4.png" alt="Orthini wireframe — pain survey" class="flow-grid__img" />
-              <img src="images/orthini-flow-5.png" alt="Orthini wireframe — recovery forecast" class="flow-grid__img" />
-            </div>
+      <!-- BACKGROUND / RESEARCH / PROBLEM / SOLUTION — one 2x2 grid, the same
+           shape as the Eos intro block, so divider-grid.js can find it by the
+           .intro-grid class and draw the matrix cross through its two gaps.
+           The script needs exactly four cells in two rows; it bails otherwise.
+           It was two flex columns, which put Problem and Solution wherever the
+           copy above them happened to end. Making it a real grid (rows, not
+           columns) is what makes Problem and Solution start on the same line
+           regardless of how long the Background/Research copy runs: both sit
+           in row 2, and their own top padding/margin is zeroed so the row edge
+           IS the top of the type. -->
+      <section class="case-section fade-in">
+        <div class="intro-grid" style="display:grid; grid-template-columns:repeat(2, minmax(280px, 1fr)); align-items:baseline; column-gap:60px; row-gap:74px; width:120%; max-width:120%; margin-left:-10%; margin-right:-10%;">
+          <div>
+            <div class="case-section__label">Background</div>
+            <p>Roughly 800,000 Americans undergo knee replacement surgery each year, and 56–64% don't adhere to prescribed physical therapy, leading to persistent pain and, sometimes, another surgery. Patients don't skip PT because they forget; they skip it because it hurts, and without accountability, it's easy to rationalize avoidance.</p>
+            <p>Orthini is building an orthopedic connected-care platform to solve this: a sensing knee-sleeve and pressure-sensing insoles that bring lab-grade gait analysis into the patient's home. I designed the Patient App MVP and Surgeon's Portal as part of the founding team.</p>
+          </div>
+          <div>
+            <div class="case-section__label">Research</div>
+            <p>I interviewed people who'd been through physical therapy after an injury. The finding that reframed the project: pain, not forgetfulness, drove consistency. That raised the real design question — how do you build an encouraging experience for someone in pain who doesn't want to do what you're asking? My answer: progress visibility, so patients could see their pain following a predictable arc, plus an immersive exercise mode using our hardware to distract from it.</p>
+          </div>
+          <div>
+            <div class="case-section__label" style="margin-top:0; padding-top:0;">Problem</div>
+            <p>Patients need to stay consistent with painful exercises over a long recovery; surgeons and PTs need real visibility into that recovery.</p>
+          </div>
+          <div>
+            <div class="case-section__label" style="margin-top:0; padding-top:0;">Solution</div>
+            <p>A mobile-first guided exercise app with structured guidance, real-time wearable feedback, and progress tracking — connected to a surgeon's portal for accountability and provider visibility.</p>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- BRAND DESIGN — style tile -->
-      <div class="case-split__row case-split__row--brand">
-        <div class="case-split__copy case-section">
-          <h2 class="case-section__label">Brand Design</h2>
-          <h3 class="case-section__subheading">Color Palette and Typography</h3>
-          <p>I chose a primary brand blue and two secondary colors (green and purple) to give the interface some visual energy, since this was a product people would be looking at every day during a difficult period of their life.</p>
-          <p>Orthini had a single existing brand asset — a wordmark that was six years old.</p>
-          <p>I designed the new logo around a circle to evoke the name, with increasing sections that progress clockwise — meant to evoke how momentum builds the more you do hard things. It also contains imagery of a horizon, evoking hope in a better tomorrow.</p>
+      <!-- DESIGN STRATEGY — copy, then User Flow, then Low/Mid-Fi Wireframing -->
+      <section class="case-section fade-in">
+        <div class="case-section__label" style="margin-left:-10%; margin-right:auto;">Design Strategy</div>
+        <p style="margin-left:-10%; margin-right:auto;">I prioritized a lean feature set — wearable connection indicators, daily reminders, a post-session pain survey, guided exercises, and progress tracking. Designing around hardware that wasn't yet built meant a constant feedback loop with our engineers, and staying transparent with stakeholders about what was proven versus aspirational.</p>
+
+        <h3 class="case-section__subheading" style="margin-top:36.8px; margin-left:-10%; margin-right:auto;">User Flow</h3>
+        <img src="images/orthini-journey-map.svg" alt="Orthini user flow" class="case-img lightbox-trigger mt-8" style="cursor:zoom-in; width:850px; max-width:none; margin-left:auto; margin-right:auto;" />
+
+        <div class="case-section__label" style="margin-top:80px; margin-left:-10%; margin-right:auto;">Low/Mid Fidelity</div>
+        <div class="lofi-carousel fade-in mt-8" id="lofi-carousel">
+          <div class="lofi-carousel__track">
+            <div class="lofi-carousel__frame"><img src="images/Orthini%20lofi1.png" alt="Orthini low-fidelity wireframe 1" /></div>
+            <div class="lofi-carousel__frame"><img src="images/Orthini%20lofi2.png" alt="Orthini low-fidelity wireframe 2" /></div>
+            <div class="lofi-carousel__frame"><img src="images/Orthini%20lofi3.png" alt="Orthini low-fidelity wireframe 3" /></div>
+            <div class="lofi-carousel__frame"><img src="images/Orthini%20lofi4.png" alt="Orthini low-fidelity wireframe 4" /></div>
+            <div class="lofi-carousel__frame"><img src="images/Orthini%20lofi5.png" alt="Orthini low-fidelity wireframe 5" /></div>
+            <div class="lofi-carousel__frame"><img src="images/Orthini%20lofi6.png" alt="Orthini low-fidelity wireframe 6" /></div>
+            <div class="lofi-carousel__frame"><img src="images/Orthini%20lofi7.png" alt="Orthini low-fidelity wireframe 7" /></div>
+            <div class="lofi-carousel__frame"><img src="images/Orthini%20lofi8.png" alt="Orthini low-fidelity wireframe 8" /></div>
+          </div>
         </div>
-        <div class="case-split__visual" style="transform:translateY(2px);">
+      </section>
+
+      <!-- BRAND DESIGN — style tile + logo redesign -->
+      <section class="case-section fade-in">
+        <div class="case-section__label" style="margin-left:-10%; margin-right:auto;">Brand Design</div>
+        <p style="margin-left:-10%; margin-right:auto;">For brand, I chose a primary blue with green and purple accents for visual energy. Orthini's only existing asset was a six-year-old wordmark, so I redesigned the logo around a circle with clockwise-progressing sections — evoking the momentum of doing hard things, plus a horizon motif for hope ahead.</p>
+
+        <div class="brand-swatches-center" style="margin-top:75.52px;">
           <div class="brand-swatches" aria-label="Orthini colour palette">
             <div class="brand-swatch-row">
               <div class="brand-swatch" style="background:#3BA6FF;"></div>
@@ -368,8 +477,8 @@
               <span class="brand-swatch-label">focus + perseverance</span>
             </div>
             <div class="brand-swatch-row">
-              <div class="brand-swatch" style="background:#FFFEFC; border:1.5px solid #585851;"></div>
-              <div class="brand-swatch" style="background:#F9FCFF; border:1.5px solid #585851;"></div>
+              <div class="brand-swatch" style="background:#FFFEFC; border:1.77px solid #585851;"></div>
+              <div class="brand-swatch" style="background:#F9FCFF; border:1.77px solid #585851;"></div>
               <div class="brand-swatch" style="background:#E3F2FF;"></div>
               <span class="brand-swatch-label brand-swatch-label--gap">simplicity + motion</span>
             </div>
@@ -379,126 +488,109 @@
               <div class="brand-swatch" style="background:#4D667A;"></div>
             </div>
           </div>
-          <div class="brand-type" aria-label="Orthini type styles">
-            <span class="brand-type__item brand-type__item--primary-btn">Primary button text - Roboto, bold, 30px</span>
-            <span class="brand-type__item brand-type__item--secondary-btn">Secondary button text - Roboto, medium, 26px</span>
-            <span class="brand-type__item brand-type__item--nav1">Navigation1 - Roboto, regular, 28px</span>
-            <span class="brand-type__item brand-type__item--nav2">Navigation2 - Roboto, semibold, 18px</span>
-            <span class="brand-type__item brand-type__item--label1">Label1 - Roboto, medium, 26px</span>
-            <span class="brand-type__item brand-type__item--label2">Label2 - Roboto, semibold, 18px</span>
-            <span class="brand-type__item brand-type__item--label3">Label3 - Roboto, medium, 16px</span>
-            <span class="brand-type__item brand-type__item--label4">Label4 - Roboto, regular, 16px</span>
-          </div>
         </div>
-      </div>
+        <div class="brand-type" aria-label="Orthini type styles">
+          <span class="brand-type__item brand-type__item--primary-btn">Primary button text - Roboto, bold, 30px</span>
+          <span class="brand-type__item brand-type__item--secondary-btn">Secondary button text - Roboto, medium, 26px</span>
+          <span class="brand-type__item brand-type__item--nav1">Navigation1 - Roboto, regular, 28px</span>
+          <span class="brand-type__item brand-type__item--nav2">Navigation2 - Roboto, semibold, 18px</span>
+          <span class="brand-type__item brand-type__item--label1">Label1 - Roboto, medium, 26px</span>
+          <span class="brand-type__item brand-type__item--label2">Label2 - Roboto, semibold, 18px</span>
+          <span class="brand-type__item brand-type__item--label3">Label3 - Roboto, medium, 16px</span>
+          <span class="brand-type__item brand-type__item--label4">Label4 - Roboto, regular, 16px</span>
+        </div>
 
-      <!-- LOGO REDESIGN -->
-      <div class="case-split__row">
-        <div class="case-split__copy case-section">
-          <h3 class="case-section__subheading">Logo redesign</h3>
-          <p>I designed the new logo around a circle to evoke the name, with increasing sections that progress clockwise — meant to evoke how momentum builds as you continue doing hard things. It also contains imagery of a horizon, evoking hope in a better tomorrow.</p>
+        <div class="logo-compare">
+          <span class="old-wordmark" role="img" aria-label="Orthini original wordmark">orth<span class="old-wordmark__i" aria-hidden="true"></span>ni</span>
+          <svg class="logo-arrow" width="299" height="23" viewBox="0 0 260 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="1" y1="10" x2="259" y2="10" stroke="#5D5E56" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M 251 0.47 L 259 10 L 251 19.53" stroke="#5D5E56" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </svg>
+          <img src="images/orthini-logo.svg" alt="Orthini redesigned logo" style="width:241.5px;height:241.5px;max-width:none;display:block;transform:translateY(-86.94px);" />
         </div>
-        <div class="case-split__visual">
-          <div class="logo-compare">
-            <span class="old-wordmark" role="img" aria-label="Orthini original wordmark">orth<span class="old-wordmark__i" aria-hidden="true"></span>ni</span>
-            <svg class="logo-arrow" width="260" height="20" viewBox="0 0 260 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <line x1="1" y1="10" x2="259" y2="10" stroke="#5D5E56" stroke-width="2.5" stroke-linecap="round" />
-              <path d="M 251 0.47 L 259 10 L 251 19.53" stroke="#5D5E56" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-            </svg>
-            <img src="images/orthini-logo.svg" alt="Orthini redesigned logo" style="width:200px;height:200px;display:block;transform:translateY(-72px);" />
-          </div>
-        </div>
-      </div>
+      </section>
 
       <!-- HIGH FIDELITY WIREFRAMING — Healing Breath -->
-      <div class="case-split__row">
-        <div class="case-split__copy case-section">
-          <h2 class="case-section__label">High Fidelity Wireframing</h2>
-          <p>Hardware-responsive exercise mode, designed to soothe the patient and give them something hypnotic to focus on to distract from their pain. I called it the Healing Breath Animation.</p>
-          <p>As they move their leg, the knee coach records the movement and translates it into an expanding circle, which also changes color, giving a satisfying sense of progression. The patient becomes engrossed in making the circle grow and change color, taking their attention off their pain. The rhythmic action is calming.</p>
-          <p>I worked with our software engineer to ensure that the knee movement that constituted one full cycle of the circle animation was variable, and was calibrated by the first repetition of that day. In other words, what one successful rep looked like in week 1 of recovery is way different than week 8. If we didn't account for this difference, patients early in recovery would feel discouraged by not being able to "grow the circle," and may push past where they should and cause injury.</p>
-        </div>
-        <div class="case-split__visual">
-          <div class="hifi-row lightbox-group" style="cursor:zoom-in;">
-            <img src="images/orthini-hifi-2.png" alt="Orthini hi-fi screen 2" class="hifi-row__img" />
-            <img src="images/orthini-hifi-3.png" alt="Orthini hi-fi screen 3" class="hifi-row__img" />
-            <img src="images/orthini-hifi-4.png" alt="Orthini hi-fi screen 4" class="hifi-row__img" />
-            <img src="images/orthini-hifi-5.png" alt="Orthini hi-fi screen 5" class="hifi-row__img" />
-            <img src="images/orthini-hifi-6.png" alt="Orthini hi-fi screen 6" class="hifi-row__img" />
-            <img src="images/orthini-hifi-7.png" alt="Orthini hi-fi screen 7" class="hifi-row__img" />
-            <div class="hifi-caption" style="display:none;">
-              <p>Hardware-responsive exercise mode, designed to soothe the patient and give them something hypnotic to focus on to distract from their pain. I called it the Healing Breath Animation.</p>
-              <p>As they move their leg, the knee coach records the movement and translates it into an expanding circle, which also changes color, giving a satisfying sense of progression. The patient becomes engrossed in making the circle grow and change color, taking their attention off their pain. The rhythmic action is calming.</p>
-              <p>I worked with our software engineer to ensure that the knee movement that constituted one full cycle of the circle animation was variable, and was calibrated by the first repetition of that day. In other words, what one successful rep looked like in week 1 of recovery is way different than week 8. If we didn't account for this difference, patients early in recovery would feel discouraged by not being able to "grow the circle," and may push past where they should and cause injury.</p>
-            </div>
+      <section class="case-section fade-in">
+        <h2 class="case-section__label" style="margin-left:-10%; margin-right:auto;">High Fidelity</h2>
+        <p style="margin-left:-10%; margin-right:auto;">The centerpiece is the Healing Breath Animation: a hardware-responsive exercise mode giving patients something hypnotic to focus on instead of their pain. As they move their leg, the sleeve translates the movement into an expanding, color-shifting circle.</p>
+        <h3 class="case-section__subheading" style="margin-top:36.8px; margin-left:-10%; margin-right:auto;">A Moving Target, By Design</h3>
+        <p style="margin-left:-10%; margin-right:auto;">I worked with our engineer to make the threshold for one rep variable, calibrated fresh each day — knee range of motion in week 1 and week 8 of recovery look nothing alike, and without that calibration, early patients would either feel discouraged by an unreachable target (trying to grow the circle) or push past their limits chasing it.</p>
+
+        <div class="lofi-carousel fade-in mt-8" id="hifi-carousel">
+          <div class="lofi-carousel__track">
+            <div class="lofi-carousel__frame"><img src="images/orthini-hifi-2.png" alt="Orthini hi-fi screen 2" /></div>
+            <div class="lofi-carousel__frame"><img src="images/orthini-hifi-3.webp" alt="Orthini hi-fi screen 3" /></div>
+            <div class="lofi-carousel__frame"><img src="images/orthini-hifi-4.png" alt="Orthini hi-fi screen 4" /></div>
+            <div class="lofi-carousel__frame"><img src="images/orthini-hifi-5.png" alt="Orthini hi-fi screen 5" /></div>
+            <div class="lofi-carousel__frame"><img src="images/orthini-hifi-6.png" alt="Orthini hi-fi screen 6" /></div>
+            <div class="lofi-carousel__frame"><img src="images/orthini-hifi-7.png" alt="Orthini hi-fi screen 7" /></div>
           </div>
         </div>
-      </div>
-
-      <!-- UI COMPONENT LIBRARY -->
-      <div class="case-split__row">
-        <div class="case-split__copy case-section">
-          <h2 class="case-section__label">UI Component Library</h2>
-          <p>The library became large as it grew to include components used to prototype animation states as well as reusable components of the design system.</p>
-        </div>
-        <div class="case-split__visual" style="transform:translateY(4px);">
-          <img src="images/orthini-components.png" alt="Orthini UI component library" class="case-img lightbox-trigger" style="cursor:zoom-in;" />
-        </div>
-      </div>
+      </section>
 
       <!-- PROTOTYPING & USABILITY TESTING -->
-      <div class="case-split__row">
-        <div class="case-split__copy case-section">
-          <div class="case-section__label">Prototyping &amp; Usability Testing</div>
-          <p>Iterations made through two rounds of usability testing.</p>
-          <p>I removed "exercise mode" as a fixed element at the bottom of the screen and replaced it with a more familiar menu pattern.</p>
-        </div>
-        <div class="case-split__visual">
-          <img src="images/Orthini iterations 2.png" alt="Orthini design iterations" class="case-img lightbox-trigger" style="cursor:zoom-in;" />
-        </div>
-      </div>
+      <section class="case-section fade-in">
+        <div class="case-section__label" style="margin-left:-10%; margin-right:auto;">Prototyping &amp; Usability Testing</div>
+        <p style="margin-left:-10%; margin-right:auto;">Two rounds of usability testing drove changes. Most notably, dropping "exercise mode" as a fixed bottom element and adding a familiar menu pattern instead.</p>
+        <img src="images/Orthini iterations 2.webp" alt="Orthini design iterations" class="case-img mt-8" style="width:1103px; max-width:none; display:block; position:relative; left:50%; transform:translateX(-50%); margin-top:64px;" />
+      </section>
 
       <!-- FINAL DESIGN -->
-      <div class="case-split__row">
-        <div class="case-split__copy case-section">
-          <div class="case-section__label">Final Design</div>
-          <p>The final prototype covered the full MVP of the Patient App — guided exercises with live wearable feedback, pain survey, and progress tracking. I delivered this to stakeholders in a presentation alongside a recommended roadmap for the next phase of development.</p>
-          <p>I then went on to design the surgeon and physical therapist-facing side of this product, a desktop web app.</p>
-        </div>
-        <div class="case-split__visual">
-          <div class="final-carousel">
-            <button class="final-carousel__arrow final-carousel__arrow--prev" type="button" aria-label="Previous video">
-              <svg viewBox="0 0 32 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M26 4 L8 26 L26 48" stroke="#7B9C29" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter"/>
-              </svg>
-            </button>
-            <div class="final-carousel__stage">
-              <video class="final-carousel__video is-active" data-index="0" src="images/orthini-exercise-mode.mov" muted loop playsinline preload="auto"></video>
-              <video class="final-carousel__video" data-index="1" src="images/orthini-recovery.mov" muted loop playsinline preload="auto"></video>
+      <section class="case-section fade-in">
+        <div class="case-section__label" style="margin-left:-10%; margin-right:auto;">Final Design</div>
+        <p style="margin-left:-10%; margin-right:auto;">The final prototype covered the full Patient App MVP, presented to stakeholders with a roadmap for next steps.</p>
+        <p style="margin-left:-10%; margin-right:auto;">I then moved to the surgeon and PT-facing side: a desktop web app.</p>
+
+        <div style="display:flex; flex-direction:row; justify-content:center; align-items:flex-start; gap:200px; flex-wrap:wrap; margin-top:53.44px;">
+          <div style="display:flex; flex-direction:column; align-items:center; position:relative; margin-top:29px;">
+            <!-- Title, with "Hover to play" centred under it. -->
+            <div class="hover-hint" style="display:flex; flex-direction:column; align-items:center; gap:6px; margin:0 0 29.58px;">
+              <div style="display:flex; flex-direction:row; align-items:center; gap:10px;">
+                <h3 class="case-section__subheading" style="margin:0; padding-bottom:0; width:auto; text-align:center; white-space:nowrap;">Exercise Mode</h3>
+              </div>
+              <span style="font-family:'Darker Grotesque', sans-serif; font-weight:600; font-size:19px; line-height:100%; letter-spacing:0.02em; color:#5D5E56;">Hover to play</span>
             </div>
-            <button class="final-carousel__arrow final-carousel__arrow--next" type="button" aria-label="Next video">
-              <svg viewBox="0 0 32 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M6 4 L24 26 L6 48" stroke="#7B9C29" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter"/>
-              </svg>
-            </button>
+            <div style="position:relative;">
+              <video class="final-design-video" src="images/orthini-exercise-mode.mp4" style="display:block; width:300px; max-width:100%; height:auto; clip-path: inset(5.3px 8.2px 5.3px 8.2px round 28px);" muted loop playsinline preload="auto"></video>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center; position:relative; margin-top:29px;">
+            <!-- Title, with "Hover to play" centred under it. -->
+            <div class="hover-hint" style="display:flex; flex-direction:column; align-items:center; gap:6px; margin:0 0 29.58px;">
+              <div style="display:flex; flex-direction:row; align-items:center; gap:10px;">
+                <h3 class="case-section__subheading" style="margin:0; padding-bottom:0; width:auto; text-align:center; white-space:nowrap;">Recovery Forecast</h3>
+              </div>
+              <span style="font-family:'Darker Grotesque', sans-serif; font-weight:600; font-size:19px; line-height:100%; letter-spacing:0.02em; color:#5D5E56;">Hover to play</span>
+            </div>
+            <div style="position:relative;">
+              <video class="final-design-video" src="images/orthini-recovery.mp4" data-cursor-default style="display:block; width:300px; max-width:100%; height:auto; clip-path: inset(5.3px 8.2px 5.3px 8.2px round 28px);" muted loop playsinline preload="auto"></video>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- KEY LEARNINGS (copy only) -->
-      <div class="case-split__row">
-        <div class="case-split__copy case-section">
-          <div class="case-section__label">Key Learnings</div>
-          <p>The most important thing this project taught me was the difference between designing for a task and designing for a state of mind. On most products, you're designing for a person who is neutral — maybe a little impatient, but not in pain, scared, or uncertain about whether what they're doing is working.</p>
-          <p>With Orthini, the emotional context was central to almost every design decision. What would feel encouraging to someone who was hurting? What would feel overwhelming? What would make them trust the process?</p>
-          <p>The research finding about pain changed how I approached the whole project. I went in expecting compliance to be mainly a habit and reminder problem. It became clear it was more of an emotional one. It's why the exercise mode became the main focus, the progress tracking and the recovery expectation visuals became so important, and why the tone of the interface needed to feel supportive rather than only clinical.</p>
-          <p>I also learned a lot from working with a real client and a real engineering team. Designing in close collaboration with hardware and software engineers — knowing what was technically feasible, what was aspirational, and where those lines were blurry — was a different kind of constraint than I had worked with before. It required ongoing communication, and the willingness to take steps back repeatedly when interactions with hardware changed how I approached thinking about an experience.</p>
-        </div>
-      </div>
+      <!-- WHAT I LEARNED -->
+      <section class="case-section fade-in">
+        <div class="case-section__label" style="margin-left:-10%; margin-right:auto;">What I Learned</div>
+        <p style="margin-left:-10%; margin-right:auto;">This project taught me the difference between designing for a task and designing for a state of mind — most products are for someone neutral, not someone in pain, scared, or unsure their effort is working. I'd assumed compliance was mostly a habit problem; the research made clear it was emotional, which is why the exercise mode became the central feature and the interface needed to feel supportive, not just clinical.</p>
+        <p style="margin-left:-10%; margin-right:auto;">Working this closely with a real hardware team taught me a different constraint: knowing what was feasible versus aspirational, and staying willing to rethink the experience as that line moved.</p>
+      </section>
+
+      <!-- Hover-to-play for the Final Design clips. This lives after the last
+           .case-section rather than between two of them: the section dividers
+           are drawn on `.case-section + .case-section`, and an element of any
+           kind sitting between two sections breaks that adjacent-sibling match
+           — which silently cost "What I Learned" its rule above. -->
+      <script>
+        document.querySelectorAll('.final-design-video').forEach(function (v) {
+          v.addEventListener('mouseenter', function () { v.play(); });
+          v.addEventListener('mouseleave', function () { v.pause(); v.currentTime = 0; });
+        });
+      </script>
 
     </div>
   </div>
-  </div><!-- /.orthini-layout -->
 
   <footer class="footer">
     <div class="container">
@@ -518,88 +610,148 @@
   </footer>
 </main>
 
-<script src="script.js"></script>
-<script src="nav-scroll.js"></script>
-<script src="nav-contrast.js"></script>
-<script src="cursor.js"></script>
-<script src="case-split.js"></script>
+<script src="script.js?v=2"></script>
+<script src="nav-scroll.js?v=7"></script>
+<script src="nav-contrast.js?v=6"></script>
+<script src="cursor.js?v=35"></script>
 
-<!-- Align each right-column visual's top edge with the top of the first
-     paragraph of body copy in its section. The copy column leads with a
-     section label (and sometimes a subheading), so the visual is pushed down
-     by the first <p>'s offset from the row top. -->
 <script>
 (function () {
-  'use strict';
-  var rows = Array.prototype.slice.call(document.querySelectorAll('.case-split__row'));
-  if (!rows.length) return;
+  // Parallax carousel behavior: as each frame's center moves away from the
+  // carousel's center, it shrinks to 85% scale and fades to 40% opacity;
+  // the centered frame stays at 100% scale/opacity. Identical settings to
+  // the ".lofi-carousel" instances in spotify.html.
+  var carousels = Array.prototype.slice.call(document.querySelectorAll('.lofi-carousel'));
+  carousels.forEach(function (carousel) {
+    var frames = Array.prototype.slice.call(carousel.querySelectorAll('.lofi-carousel__frame'));
+    var MIN_SCALE = 0.85;
+    var MIN_OPACITY = 0.4;
 
-  function align(row) {
-    var visual = row.querySelector('.case-split__visual');
-    var copy = row.querySelector('.case-split__copy');
-    if (!visual || !copy) return;
-    visual.style.marginTop = '';                 // reset before measuring
-    // Only offset in the two-column desktop layout; the mobile layout stacks
-    // the visual below the copy, where a top margin would just add a gap.
-    var twoCol = getComputedStyle(row).gridTemplateColumns.split(' ').length > 1;
-    if (!twoCol) return;
-    var firstP = copy.querySelector('p');
-    if (!firstP) return;
-    var offset = firstP.getBoundingClientRect().top - row.getBoundingClientRect().top;
-    if (offset > 0) visual.style.marginTop = offset + 'px';
-  }
+    function updateCarousel() {
+      var containerRect = carousel.getBoundingClientRect();
+      var containerCenter = containerRect.left + containerRect.width / 2;
+      frames.forEach(function (frame) {
+        var rect = frame.getBoundingClientRect();
+        var frameCenter = rect.left + rect.width / 2;
+        var step = rect.width + 20; // one frame + gap = distance to the next slot
+        var DEADZONE = 0.35; // fraction of step that stays at full opacity/scale
+        var raw = Math.abs(frameCenter - containerCenter) / step;
+        var t = raw <= DEADZONE ? 0 : Math.min((raw - DEADZONE) / (1 - DEADZONE), 1);
+        var scale = 1 - (1 - MIN_SCALE) * t;
+        var opacity = 1 - (1 - MIN_OPACITY) * t;
+        frame.style.transform = 'scale(' + scale.toFixed(4) + ')';
+        frame.style.opacity = opacity.toFixed(4);
 
-  function alignAll() { rows.forEach(align); }
+        // Video frames: only the fully-focused (t === 0, full opacity) frame
+        // plays/loops. The moment a frame starts fading out, stop it and
+        // snap back to its first frame instead of looping unseen.
+        var video = frame.querySelector('video');
+        if (video) {
+          if (t === 0) {
+            if (video.paused) {
+              var playPromise = video.play();
+              if (playPromise && playPromise.catch) playPromise.catch(function () {});
+            }
+          } else if (!video.paused || video.currentTime !== 0) {
+            video.pause();
+            try { video.currentTime = 0; } catch (e) {}
+          }
+        }
+      });
+    }
 
-  if ('ResizeObserver' in window) {
-    var ro = new ResizeObserver(function () { alignAll(); });
-    rows.forEach(function (r) {
-      var c = r.querySelector('.case-split__copy'); if (c) ro.observe(c);
+    var ticking = false;
+    function requestUpdate() {
+      if (!ticking) {
+        window.requestAnimationFrame(function () {
+          updateCarousel();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }
+    carousel.addEventListener('scroll', requestUpdate, { passive: true });
+
+    // Eased "cushy" scrolling: wheel/trackpad input nudges a target position,
+    // and an animation loop glides the carousel toward it instead of jumping
+    // straight there.
+    var target = carousel.scrollLeft;
+    var raf = null;
+    var animating = false;
+    var maxScroll = 0;
+    function refreshMaxScroll() {
+      maxScroll = carousel.scrollWidth - carousel.clientWidth;
+    }
+    refreshMaxScroll();
+    window.addEventListener('resize', refreshMaxScroll);
+
+    function glide() {
+      var current = carousel.scrollLeft;
+      var diff = target - current;
+      if (Math.abs(diff) < 0.5) {
+        carousel.scrollLeft = target;
+        animating = false;
+        raf = null;
+        requestUpdate();
+        return;
+      }
+      animating = true;
+      carousel.scrollLeft = current + diff * 0.14; // easing factor — lower = softer/cushier
+      requestUpdate();
+      raf = window.requestAnimationFrame(glide);
+    }
+    function animateTo(newTarget) {
+      target = Math.max(0, Math.min(newTarget, maxScroll));
+      if (!raf) raf = window.requestAnimationFrame(glide);
+    }
+    // Keep the glide target in sync with scroll positions we didn't drive
+    // ourselves (native touch momentum, scrollbar drag, etc).
+    carousel.addEventListener('scroll', function () {
+      if (!animating) target = carousel.scrollLeft;
+    }, { passive: true });
+
+    // Convert vertical wheel input into horizontal scroll so desktop mouse
+    // users (not just trackpad users) can scrub through the carousel. Input
+    // is damped and eased rather than applied 1:1, so it feels soft instead
+    // of jerky.
+    carousel.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        animateTo(target + e.deltaY * 0.5);
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    // Click-and-drag support for desktop mouse users (no trackpad / wheel).
+    var isDown = false;
+    var dragStartX = 0;
+    var dragStartScroll = 0;
+    carousel.addEventListener('mousedown', function (e) {
+      isDown = true;
+      animating = false;
+      raf = null;
+      carousel.classList.add('is-dragging');
+      dragStartX = e.pageX;
+      dragStartScroll = carousel.scrollLeft;
     });
-  }
-  window.addEventListener('resize', alignAll);
-  window.addEventListener('load', alignAll);
-  document.querySelectorAll('.case-split__row img').forEach(function (img) {
-    if (!img.complete) img.addEventListener('load', alignAll);
-  });
-  alignAll();
-})();
+    window.addEventListener('mousemove', function (e) {
+      if (!isDown) return;
+      e.preventDefault();
+      carousel.scrollLeft = dragStartScroll - (e.pageX - dragStartX);
+      target = carousel.scrollLeft;
+    });
+    window.addEventListener('mouseup', function () {
+      isDown = false;
+      carousel.classList.remove('is-dragging');
+    });
+    carousel.addEventListener('mouseleave', function () {
+      isDown = false;
+      carousel.classList.remove('is-dragging');
+    });
 
-// Push the wireframe screenshot grid so its top edge sits 20px below the
-// bottom of the "Low and Mid-Fidelity Wireframing" subheading. The subheading
-// lives in the left copy column and the grid in the right visual column, so
-// the vertical offset has to be measured and applied via margin-top.
-(function () {
-  'use strict';
-  var grid = document.querySelector('.flow-grid');
-  if (!grid) return;
-  var row = grid.closest('.case-split__row');
-  if (!row) return;
-  var sub = Array.prototype.slice
-    .call(row.querySelectorAll('.case-section__subheading'))
-    .filter(function (h) { return /low and mid-fidelity/i.test(h.textContent); })[0];
-  if (!sub) return;
-
-  function align() {
-    grid.style.marginTop = '';                    // revert to the mt-8 default
-    var twoCol = getComputedStyle(row).gridTemplateColumns.split(' ').length > 1;
-    if (!twoCol) return;                           // mobile stacks; leave as-is
-    var desiredTop = sub.getBoundingClientRect().bottom + 20;
-    var gridTop = grid.getBoundingClientRect().top;
-    var cur = parseFloat(getComputedStyle(grid).marginTop) || 0;
-    grid.style.marginTop = (cur + (desiredTop - gridTop)) + 'px';
-  }
-  if ('ResizeObserver' in window) {
-    var ro = new ResizeObserver(align);
-    var copy = row.querySelector('.case-split__copy');
-    if (copy) ro.observe(copy);
-  }
-  window.addEventListener('resize', align);
-  window.addEventListener('load', align);
-  row.querySelectorAll('img').forEach(function (img) {
-    if (!img.complete) img.addEventListener('load', align);
+    window.addEventListener('resize', updateCarousel);
+    window.addEventListener('load', updateCarousel);
+    updateCarousel();
   });
-  align();
 })();
 </script>
 
@@ -629,9 +781,49 @@
     document.body.style.overflow = 'hidden';
   }
 
+  // UI component library: shown 25% larger than its normal fit-to-viewport
+  // ("contain") size, scrolling vertically since the enlarged image usually
+  // exceeds the available modal height.
+  function openScaledUp(src, alt, natW, natH, scale) {
+    lbContent.innerHTML = '';
+    lbContent.style.cssText = 'display:block;';
+    var maxW = window.innerWidth * 0.9 - 64;
+    var maxH = window.innerHeight * 0.9 - 64;
+    var aspect = (natW && natH) ? (natW / natH) : (maxW / maxH);
+    var containedW, containedH;
+    if (aspect < maxW / maxH) {
+      containedH = maxH;
+      containedW = maxH * aspect;
+    } else {
+      containedW = maxW;
+      containedH = maxW / aspect;
+    }
+    var w = containedW * scale;
+    var h = containedH * scale;
+    // Card widens to fit the enlarged image (up to 99vw) so the lightbox only
+    // ever needs to scroll vertically, never horizontally. (max-width is
+    // normally capped at 90vw inline on the card; raise it here so width can
+    // actually reach the wider value below.) +17px on the scroller so the
+    // vertical scrollbar sits in its own space instead of overlapping the image.
+    var SCROLLBAR_W = 17;
+    card.style.maxWidth = '99vw';
+    card.style.width = 'min(' + (w + SCROLLBAR_W + 64) + 'px, 99vw)';
+    const scroller = document.createElement('div');
+    scroller.style.cssText = 'width:' + (w + SCROLLBAR_W) + 'px;max-height:' + IMG_MAX_H + ';overflow-y:auto;overflow-x:hidden;';
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = alt || '';
+    img.style.cssText = 'display:block;width:' + w + 'px;max-width:none;height:' + h + 'px;pointer-events:none;';
+    scroller.appendChild(img);
+    lbContent.appendChild(scroller);
+    backdrop.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  }
+
   // Tall single image (e.g. the UI component library) shown at 3× its contained
   // size inside a wider card, scrolling vertically.
-  function openTall(src, alt, natW, natH) {
+  function openTall(src, alt, natW, natH, scale) {
+    scale = scale || 1;
     lbContent.innerHTML = '';
     lbContent.style.cssText = 'display:block;';
     // Modal WIDTH is always fixed to the component-library image's aspect ratio
@@ -639,12 +831,13 @@
     // follows each image's own aspect ratio (so it isn't stretched/squashed) —
     // any extra height simply scrolls, same as the component library.
     var BASE_ASPECT = 12848 / 27528;       // ≈ 0.46672 — fixes the shared width
-    var IMG_W  = 'calc((90vh - 64px) * 3 * ' + BASE_ASPECT + ')';
+    var MULT = 3 * scale;
+    var IMG_W  = 'calc((90vh - 64px) * ' + MULT + ' * ' + BASE_ASPECT + ')';
     var ownAspect = (natW && natH) ? (natW / natH) : BASE_ASPECT;
-    var IMG_H  = 'calc((90vh - 64px) * 3 * ' + BASE_ASPECT + ' / ' + ownAspect + ')';
+    var IMG_H  = 'calc((90vh - 64px) * ' + MULT + ' * ' + BASE_ASPECT + ' / ' + ownAspect + ')';
     const scroller = document.createElement('div');
     // +17px so the vertical scrollbar doesn't clip the image's right edge.
-    scroller.style.cssText = 'max-height:' + IMG_MAX_H + ';width:calc((90vh - 64px) * 3 * ' + BASE_ASPECT + ' + 17px);overflow-y:auto;overflow-x:hidden;';
+    scroller.style.cssText = 'max-height:' + IMG_MAX_H + ';width:calc((90vh - 64px) * ' + MULT + ' * ' + BASE_ASPECT + ' + 17px);overflow-y:auto;overflow-x:hidden;';
     const img = document.createElement('img');
     img.src = src;
     img.alt = alt || '';
@@ -657,18 +850,40 @@
     document.body.style.overflow = 'hidden';
   }
 
-  function openGroup(imgs, caption) {
+  // Wide single image (the user flow journey map) shown at 60% of its natural
+  // size inside a fixed-width card, scrolling horizontally since 60% of its
+  // native size is wider than the viewport-contained size it shows at inline.
+  function openWide(src, alt, natW, natH) {
+    lbContent.innerHTML = '';
+    lbContent.style.cssText = 'display:block;';
+    const scroller = document.createElement('div');
+    scroller.style.cssText = 'width:calc(90vw - 64px);overflow-x:auto;overflow-y:hidden;';
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = alt || '';
+    var w = (natW || 0) * 0.6;
+    var h = (natH || 0) * 0.6;
+    img.style.cssText = 'display:block;width:' + w + 'px;max-width:none;height:' + h + 'px;flex-shrink:0;pointer-events:none;';
+    scroller.appendChild(img);
+    lbContent.appendChild(scroller);
+    backdrop.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function openGroup(imgs, caption, scale) {
+    scale = scale || 1;
     lbContent.innerHTML = '';
     lbContent.style.cssText = 'display:flex;flex-direction:column;gap:24px;width:100%;';
 
     // Images row
     const row = document.createElement('div');
     row.style.cssText = 'display:flex;gap:16px;width:100%;align-items:flex-start;';
+    var groupMaxH = scale === 1 ? IMG_MAX_H : 'calc((90vh - 64px) * ' + scale + ')';
     imgs.forEach(function (imgEl) {
       const img = document.createElement('img');
       img.src = imgEl.src;
       img.alt = imgEl.alt || '';
-      img.style.cssText = 'flex:1 1 0;min-width:0;max-height:' + IMG_MAX_H + ';width:100%;height:auto;object-fit:contain;object-position:top;pointer-events:none;';
+      img.style.cssText = 'flex:1 1 0;min-width:0;max-height:' + groupMaxH + ';width:100%;height:auto;object-fit:contain;object-position:top;pointer-events:none;';
       row.appendChild(img);
     });
     lbContent.appendChild(row);
@@ -681,7 +896,7 @@
       lbContent.appendChild(textDiv);
     }
 
-    card.style.width = '90vw';
+    card.style.width = scale === 1 ? '90vw' : 'min(' + (90 * scale) + 'vw, 96vw)';
     backdrop.style.display = 'block';
     document.body.style.overflow = 'hidden';
   }
@@ -691,6 +906,7 @@
     lbContent.innerHTML = '';
     lbContent.style.cssText = 'display:flex;align-items:center;gap:16px;';
     card.style.width = '';
+    card.style.maxWidth = '';
     document.body.style.overflow = '';
   }
 
@@ -709,13 +925,23 @@
   }
 
   // Images whose lightbox opens via openTall (fixed shared width, vertical scroll).
-  var TALL_TRIGGER_RE = /orthini-components\.png|Orthini iterations 2\.png/i;
+  var TALL_TRIGGER_RE = /orthini-components\.png/i;
+  var TALL_XL_TRIGGER_RE = /^$/;
+  // Images whose lightbox opens via openWide (60% natural size, horizontal scroll).
+  var WIDE_TRIGGER_RE = /orthini-journey-map/i;
+  // UI component library: opens via openScaledUp (25% larger, vertical scroll).
+  var SCALED_TRIGGER_RE = /orthini components/i;
 
   document.querySelectorAll('.lightbox-trigger').forEach(function (img) {
     var decodedSrc = decodeURIComponent(img.src);
     var isTall = TALL_TRIGGER_RE.test(decodedSrc);
+    var isTallXL = TALL_XL_TRIGGER_RE.test(decodedSrc);
+    var isWide = WIDE_TRIGGER_RE.test(decodedSrc);
+    var isScaled = SCALED_TRIGGER_RE.test(decodedSrc);
     img.addEventListener('click', function () {
-      if (isTall) { openTall(img.src, img.alt, img.naturalWidth, img.naturalHeight); }
+      if (isTall) { openTall(img.src, img.alt, img.naturalWidth, img.naturalHeight, isTallXL ? 1.15 : 1); }
+      else if (isWide) { openWide(img.src, img.alt, img.naturalWidth, img.naturalHeight); }
+      else if (isScaled) { openScaledUp(img.src, img.alt, img.naturalWidth, img.naturalHeight, 1.25); }
       else { openSingle(img.src, img.alt); }
     });
     var frame = document.createElement('span');
@@ -734,101 +960,14 @@
     group.addEventListener('click', function () {
       const imgs    = Array.from(group.querySelectorAll('img'));
       const caption = group.querySelector('.hifi-caption');
-      openGroup(imgs, caption);
+      openGroup(imgs, caption, 1);
     });
     var badge = makeBadge();
     group.appendChild(badge);
-
-    // The hi-fi grid overflows its container, so anchor the badge's right edge
-    // to the far-right screenshot rather than the container edge.
-    if (group.classList.contains('hifi-row')) {
-      badge.classList.add('lightbox-badge--hifi');
-      var placeHifi = function () {
-        var imgs = Array.from(group.querySelectorAll('img'));
-        if (!imgs.length) return;
-        var maxRight = Math.max.apply(null, imgs.map(function (im) {
-          return im.getBoundingClientRect().right;
-        }));
-        badge.style.right = (group.getBoundingClientRect().right - maxRight) + 'px';
-      };
-      placeHifi();
-      window.addEventListener('resize', placeHifi);
-      window.addEventListener('load', placeHifi);
-      group.querySelectorAll('img').forEach(function (im) {
-        if (!im.complete) im.addEventListener('load', placeHifi);
-      });
-      if (window.ResizeObserver) { new ResizeObserver(placeHifi).observe(group); }
-    }
   });
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') close();
-  });
-})();
-</script>
-<script>
-/* Final Design video carousel — active video full-size/opaque, the other
-   peeks beside it at 80% size / 20% opacity with its inner 15% tucked behind
-   the main. Clicking an arrow slides + merges the peek forward into place. */
-(function () {
-  var carousel = document.querySelector('.final-carousel');
-  if (!carousel) return;
-  var videos = Array.prototype.slice.call(carousel.querySelectorAll('.final-carousel__video'));
-  var prev = carousel.querySelector('.final-carousel__arrow--prev');
-  var next = carousel.querySelector('.final-carousel__arrow--next');
-  if (videos.length < 2) return;
-
-  // Geometry (must match CSS): main 298x618, peek scaled 0.8, 18px gap, no overlap.
-  var MAIN = { x: 0, y: 0, s: 1, o: 1, z: 2 };
-  // Peek right (shown when video 0 is active): left edge = 298 + 11.5 gap.
-  var PEEK_R = { x: 309.5, y: 61.8, s: 0.8, o: 0.2, z: 1 };
-  // Peek left (shown when video 1 is active): peek at x=0, main sits after peek+gap.
-  var PEEK_L = { x: 0,     y: 61.8, s: 0.8, o: 0.2, z: 1 };
-  var MAIN_R = { x: 249.9, y: 0,    s: 1,   o: 1,   z: 2 };
-
-  // STATES[active][videoIndex] -> placement
-  var STATES = {
-    0: [ MAIN,   PEEK_R ],   // video 0 main (left), video 1 peeks right
-    1: [ PEEK_L, MAIN_R ]    // video 1 main (right), video 0 peeks left
-  };
-
-  var current = 0;
-
-  function place(v, p) {
-    v.style.transform = 'translate(' + p.x + 'px, ' + p.y + 'px) scale(' + p.s + ')';
-    v.style.opacity = p.o;
-    v.style.zIndex = p.z;
-  }
-
-  function render(index) {
-    current = (index % videos.length + videos.length) % videos.length;
-    videos.forEach(function (v, i) {
-      var p = STATES[current][i];
-      place(v, p);
-      if (p.o === 1) {              // this is the main / looping one
-        var pr = v.play();
-        if (pr && pr.catch) pr.catch(function () {});
-      } else {                     // peek: freeze on the first frame
-        v.pause();
-        try { v.currentTime = 0; } catch (e) {}
-      }
-    });
-  }
-
-  if (prev) prev.addEventListener('click', function () { render(current - 1); });
-  if (next) next.addEventListener('click', function () { render(current + 1); });
-
-  // Clicking the smaller, non-playing peek switches to that video.
-  videos.forEach(function (v, i) {
-    v.style.cursor = 'pointer';
-    v.addEventListener('click', function () { if (i !== current) render(i); });
-  });
-
-  // Instant initial placement (no slide on load).
-  videos.forEach(function (v) { v.style.transition = 'none'; });
-  render(0);
-  requestAnimationFrame(function () {
-    videos.forEach(function (v) { v.style.transition = ''; });
   });
 })();
 </script>
