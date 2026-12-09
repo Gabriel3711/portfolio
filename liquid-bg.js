@@ -689,7 +689,9 @@
           tx += pdx / pd * pf;
           ty += pdy / pd * pf;
         }
-        var grounded = q.y >= floorY - 2;
+        // Only puffs at the floor (not ones born below it, e.g. when the Work
+        // section's top edge has scrolled above the cursor) count as grounded.
+        var grounded = q.y >= floorY - 2 && q.y <= floorY + 2;
         if (grounded) {
           // Pooling: no more falling, and each puff slides off to its own side.
           ty = Math.min(0, ty);
@@ -697,9 +699,14 @@
         }
         q.vx += (tx - q.vx) * kv;
         q.vy += (ty - q.vy) * kv;
+        var qy0 = q.y;
         q.x += q.vx * s;
         q.y += q.vy * s;
-        if (q.y > floorY) { q.y = floorY; if (q.vy > 0) q.vy = 0; }
+        // Stop a puff that sinks onto the floor from above. A puff that is
+        // already below it is left where it is: snapping it up to the floor
+        // is what made smoke appear far above the cursor once the Work
+        // section's top had scrolled up past it.
+        if (qy0 <= floorY && q.y > floorY) { q.y = floorY; if (q.vy > 0) q.vy = 0; }
       }
 
       ctx.save();
