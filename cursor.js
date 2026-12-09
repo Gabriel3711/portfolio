@@ -600,11 +600,18 @@
 
     // Spring
     if (springActive) {
-      const dt = Math.min((now - springPrevT) / 1000, 0.05);
+      let dt = Math.min((now - springPrevT) / 1000, 0.05);
       springPrevT = now;
-      const force = SPRING_K * (springTarget - springPos) - SPRING_D * springVel;
-      springVel  += force * dt;
-      springPos  += springVel * dt;
+      // Fixed small sub-steps: one big step per frame is unstable for this
+      // stiff spring once frames slow down (e.g. ~33ms while the smoke runs),
+      // and the arrow spun wildly. 4ms steps keep it stable at any frame rate.
+      while (dt > 0) {
+        const h = Math.min(dt, 0.004);
+        const force = SPRING_K * (springTarget - springPos) - SPRING_D * springVel;
+        springVel  += force * h;
+        springPos  += springVel * h;
+        dt -= h;
+      }
       currentDeg  = springPos;
       if (Math.abs(springTarget - springPos) < 0.08 && Math.abs(springVel) < 0.8) {
         currentDeg = springTarget; springActive = false;
