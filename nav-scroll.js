@@ -75,6 +75,7 @@
     // min-height: 20px in CSS keeps item layout height identical to vertical mode,
     // so V_STEP stays 27.33px and the class toggle causes no layout jump.
     nav.classList.add('site-nav--horizontal');
+    nav.classList.remove('site-nav--bare');
 
     if (!animate) disableTransitions();
     else          enableTransitions();
@@ -97,6 +98,7 @@
     // Remove class immediately — since item heights are identical in both modes
     // (thanks to min-height: 20px), this causes no visual jump.
     nav.classList.remove('site-nav--horizontal');
+    if (ROW_ONLY) nav.classList.add('site-nav--bare');
 
     if (!animate) disableTransitions();
     else          enableTransitions();
@@ -106,14 +108,26 @@
     horizontal = false;
   }
 
-  // Case studies on phones: the always-on labels beside the vertical menu
-  // would sit over the page title, so the menu starts folded into the row
-  // and stays there. (The homepage, iPads and desktop still fold on scroll.)
+  // Case studies on phones run the other way round. The always-on labels
+  // beside the vertical menu would sit over the page title, so at the top
+  // of the page the menu is the labelled row; as soon as the visitor starts
+  // scrolling down (past ROW_TOP px) it folds back into the vertical squares,
+  // with no labels (.site-nav--bare). Back at the top, the row returns.
+  // (The homepage, iPads and desktop still fold into the row on scroll.)
   const ROW_ONLY = TOUCH && document.documentElement.clientWidth <= PHONE_MAX &&
                    !!document.querySelector('.case-hero');
+  const ROW_TOP = 10;
+  if (ROW_ONLY && !document.getElementById('nav-bare-css')) {
+    const css = document.createElement('style');
+    css.id = 'nav-bare-css';
+    css.textContent = '.site-nav--bare .site-nav__label { opacity: 0 !important; }';
+    document.head.appendChild(css);
+  }
+  const wantRow = () => ROW_ONLY ? window.scrollY <= ROW_TOP : window.scrollY > THRESHOLD;
 
   // ── Initialise without animation if page loads mid-scroll ──────
-  if (ROW_ONLY || window.scrollY > THRESHOLD) {
+  if (ROW_ONLY && !wantRow()) nav.classList.add('site-nav--bare');
+  if (wantRow()) {
     disableTransitions();
     setHorizontal(false);   // already hides the logo — no second assignment needed
     requestAnimationFrame(enableTransitions);
@@ -133,7 +147,7 @@
 
   // ── Scroll listener ────────────────────────────────────────────
   window.addEventListener('scroll', () => {
-    const past = ROW_ONLY || window.scrollY > THRESHOLD;
+    const past = wantRow();
     if      (past && !horizontal) setHorizontal(true);
     else if (!past && horizontal) setVertical(true);
   }, { passive: true });
