@@ -1337,3 +1337,6 @@ main img, main video { max-width: 100%; }
 @media (hover: none) and (pointer: coarse) and (max-width: 767px) {
   body:has(.case-hero) { padding-top: var(--case-pushdown, 50px); }
 }
+
+/* No grey flash over links and images when tapped on phones. */
+* { -webkit-tap-highlight-color: transparent; }
