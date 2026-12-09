@@ -793,7 +793,7 @@
     r_amp: 6.5, r_wave: 430, r_speed: 40, r_chaos: 95,
     dr_amt: 17, dr_x: 86, dr_path: 490, dr_tilt: 16, dr_sparkle: 12,
     dr_scatter: 37, dr_weight: 1.4, dr_glow: 0, dr_persp: 52,
-    sm_hue: 332, sm_ink: 0, sm_amt: 60, sm_rate: 143, sm_trail: 37,
+    sm_hue: 332, sm_ink: 0, sm_amt: 48, sm_rate: 143, sm_trail: 37,
     sm_speed: 112, sm_turb: 60, sm_scale: 180, sm_drift: 100, sm_size: 21,
     sm_grow: 7, sm_life: 2.6, sm_soft: 51, sm_wisp: 54,
     sm_pull: 0, sm_time: 1
