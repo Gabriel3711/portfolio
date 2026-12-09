@@ -708,6 +708,7 @@
       .wk-stack__item p {
         font-family: 'Darker Grotesque', sans-serif; font-weight: calc(var(--desc-weight) + 200);
         font-size: 26px; line-height: 130%; color: #6E6F68;
+        margin-top: -6px;   /* 6px closer to the logo than the 18px stack gap */
       }
       /* Footer: stays on the right, allowed to wrap, clear of the corner toggle. */
       footer.footer { padding-left: 24px; padding-right: calc(var(--nav-right) + 27.117px + 24px); }
@@ -831,6 +832,7 @@
       top: 0;
       bottom: -52.427px;
     }
+    @media (hover: none) and (pointer: coarse) and (max-width: 767px) { body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 80px; background: #FFFFFD; z-index: 199; pointer-events: none; opacity: 0; transition: opacity 300ms cubic-bezier(.4,0,.2,1); } body:has(.site-nav--horizontal)::before { opacity: 1; } } /* phones: light grey bar behind the horizontal menu */
   </style>
 </head>
 <body>
@@ -1457,7 +1459,7 @@
 <script src="nav-scroll.js?v=8"></script>
 <!-- nav-contrast.js is not loaded on the homepage, so the squares stay grey here. Case-study pages still use it. -->
 <script src="cursor.js?v=35"></script>
-<script src="contact.js?v=2"></script>
+<script src="contact.js?v=3"></script>
 <script src="liquid-bg.js?v=11"></script>
 <script>
   // The page background: the Liquid Lens field, full-page and scrolling with

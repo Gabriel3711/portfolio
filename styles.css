@@ -1340,3 +1340,5 @@ main img, main video { max-width: 100%; }
 
 /* No grey flash over links and images when tapped on phones. */
 * { -webkit-tap-highlight-color: transparent; }
+
+@media (hover: none) and (pointer: coarse) and (max-width: 767px) { body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 80px; background: #FFFFFD; z-index: 199; pointer-events: none; opacity: 0; transition: opacity 300ms cubic-bezier(.4,0,.2,1); } body:has(.site-nav--horizontal)::before { opacity: 1; } } /* phones: light grey bar behind the horizontal menu */

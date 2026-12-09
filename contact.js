@@ -28,7 +28,7 @@
   // Point this at a form service (Formspree, Basin, a Worker, anything that
   // accepts a JSON or form POST) and Send will submit to it directly, the
   // visitor never leaving the page.
-  var ENDPOINT = '';
+  var ENDPOINT = 'https://formspree.io/f/xwlbveqb';
 
   var TO = 'gabrielgglasser@gmail.com';
 
@@ -128,29 +128,41 @@
     if (!panel.checkValidity()) { panel.reportValidity(); return; }
 
     var data = new FormData(panel);
+    data.append('_subject', 'Portfolio enquiry' +
+      (data.get('name') ? ' — ' + data.get('name') : ''));
 
-    if (ENDPOINT) {
-      // Fire and forget. The dissolve is already running by the time a response
-      // could arrive, and there is nowhere left to show an error — so the
-      // failure path is the console, deliberately, rather than a state the
-      // panel would have to come back from.
-      fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: data
-      }).catch(function (err) {
-        console.warn('Contact form POST failed:', err);
-      });
-    } else {
-      var subject = 'Portfolio enquiry' +
-        (data.get('name') ? ' — ' + data.get('name') : '');
+    function viaMail() {
       var body = data.get('message') + '\n\n' + data.get('email');
       window.location.href = 'mailto:' + TO +
-        '?subject=' + encodeURIComponent(subject) +
+        '?subject=' + encodeURIComponent(data.get('_subject')) +
         '&body=' + encodeURIComponent(body);
     }
 
-    dissolve();
+    if (!ENDPOINT) { viaMail(); dissolve(); return; }
+
+    // Wait for the form service to confirm before playing the dissolve, so the
+    // "sent" animation only ever means the message really arrived. If it
+    // fails (offline, service down), fall back to the visitor's mail app with
+    // the message filled in, so nothing they typed is lost.
+    var btn = panel.querySelector('.contact-panel__send');
+    var label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: data
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      dissolve();
+    }).catch(function (err) {
+      console.warn('Contact form POST failed, falling back to mailto:', err);
+      viaMail();
+      dissolve();
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = label;
+    });
   });
 
   // Hand the panel to the grid.
