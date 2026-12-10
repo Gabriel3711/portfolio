@@ -689,6 +689,8 @@
     }
     .wk-copy img { display: block; width: auto; margin-bottom: 18px; }
     .wk-sub { font-weight: 700; color: #3BA6FF; }
+    /* Thin light-gray frame on the desktop screenshot (drawn ~0.9x at focus, so ~1.5px on screen). */
+    img.wk-media--wide { box-sizing: border-box; border: 1.7px solid #D9D9D6; border-radius: 14px; }
     /* Same type as the line beside the name (size, line spacing, colour,
        blur, smoothing), but at weight 500. */
     .wk-copy p {
@@ -906,7 +908,7 @@
     'use strict';
     var PROJECTS = [
       { name: "Orthini: Surgeon's Portal", href: 'surgeons-portal.html', desc: "<b class=\"wk-sub\">Surgeon's Portal:</b> shows surgeons which recovering patients need attention, and why.",
-        logo: 'images/OrthiniLogoNew.png', logoH: 132.50, img: 'images/portal-home-tile.webp',
+        logo: 'images/OrthiniLogoNew.png', logoH: 132.50, img: 'images/portal-home-tile.webp?v=2',
         ar: '2000 / 1293', clip: 'inset(0 round 14px)', start: 0, w: 1.8, grow: 1.44, back: 0.55, res: 2.2 },
       { name: 'Orthini: Patient App', href: 'orthini.html', desc: '<b class="wk-sub">Patient App:</b> a mobile app for knee replacement patients.',
         logo: 'images/OrthiniLogoNew.png', logoH: 132.50, src: 'images/orthini-exercise-mode.mp4',
