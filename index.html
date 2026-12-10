@@ -688,6 +688,7 @@
       text-decoration: none; will-change: opacity, filter, transform;
     }
     .wk-copy img { display: block; width: auto; margin-bottom: 18px; }
+    .wk-sub { font-weight: 700; color: #3BA6FF; }
     /* Same type as the line beside the name (size, line spacing, colour,
        blur, smoothing), but at weight 500. */
     .wk-copy p {
@@ -707,6 +708,7 @@
       .wk-stack { display: flex; flex-direction: column; gap: 4rem; }
       .wk-stack__item { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; text-decoration: none; }
       .wk-stack__item video, .wk-stack__item img.wk-media { width: 196px; height: auto; }
+      .wk-stack__item img.wk-media--wide { width: min(100%, 420px); }
       .wk-stack__item img { height: 56px; width: auto; }
       .wk-stack__item p {
         font-family: 'Darker Grotesque', sans-serif; font-weight: calc(var(--desc-weight) + 200);   /* 500 */
@@ -903,12 +905,12 @@
   (function () {
     'use strict';
     var PROJECTS = [
-      { name: 'Orthini: Patient App', href: 'orthini.html', desc: 'Patient App: a mobile app for knee replacement patients.',
+      { name: "Orthini: Surgeon's Portal", href: 'surgeons-portal.html', desc: "<b class=\"wk-sub\">Surgeon's Portal:</b> shows surgeons which recovering patients need attention, and why.",
+        logo: 'images/OrthiniLogoNew.png', logoH: 132.50, img: 'images/portal-tile.webp',
+        ar: '2200 / 1423', clip: 'inset(0 round 14px)', start: 0, w: 1.8, grow: 1.44, back: 0.55, res: 2.2 },
+      { name: 'Orthini: Patient App', href: 'orthini.html', desc: '<b class="wk-sub">Patient App:</b> a mobile app for knee replacement patients.',
         logo: 'images/OrthiniLogoNew.png', logoH: 132.50, src: 'images/orthini-exercise-mode.mp4',
         ar: '418 / 860', clip: 'inset(4.1px 6.3px 3.6px 6.3px round 21px)', start: 0 },
-      { name: "Orthini: Surgeon's Portal", href: 'surgeons-portal.html', desc: "Surgeon's Portal: shows surgeons which recovering patients need attention, and why.",
-        logo: 'images/OrthiniLogoNew.png', logoH: 132.50, img: 'images/portal-tile.webp',
-        ar: '600 / 1145', clip: 'inset(0 round 16px)', start: 0 },
       { name: 'Eos', href: 'eos.html', desc: 'Flight search, booking, and check-in for a fictional airline.',
         logo: 'images/EosLogoBlue.png', logoH: 80.68, src: 'images/EosFinalDesignVideo_Booking.mp4',
         ar: '416 / 842', clip: 'inset(3.7px 3.7px 5.9px 4.8px round 37px)', start: 0 },
@@ -930,7 +932,7 @@
         // A still image in place of a recording (the desktop portal has no
         // phone video). Given no-op play/pause so the loop treats it the same.
         var im = document.createElement('img');
-        im.src = p.img; im.alt = p.name; im.className = 'wk-media';
+        im.src = p.img; im.alt = p.name; im.className = 'wk-media' + (p.w ? ' wk-media--wide' : '');
         im.style.aspectRatio = p.ar; im.style.clipPath = p.clip;
         im.paused = true; im.play = function () { return Promise.resolve(); }; im.pause = function () {};
         return im;
@@ -953,7 +955,13 @@
       var a = document.createElement('a');
       a.className = 'wk-phone'; a.href = p.href; a.tabIndex = -1;
       var v = makeVideo(p); a.appendChild(v); stage.appendChild(a);
-      return { el: a, v: v, h: 223.11 * ratio(p.ar) };
+      // A desktop screen is wider than a phone: w scales its width, and the
+      // loop keeps its right edge where a phone's would be so the text clears it.
+      // res: the element is laid out res× larger and scaled down by the same
+      // amount, so a large still is rasterised sharp instead of upscaled.
+      var w = 223.11 * (p.w || 1), k = p.res || 1;
+      a.style.width = (w * k) + 'px';
+      return { el: a, v: v, w: w, k: k, h: w * ratio(p.ar) };
     });
     var copies = PROJECTS.map(function (p) {
       var c = document.createElement('a');
@@ -1092,26 +1100,44 @@
           textHost.style.transform = 'scale(' + S.toFixed(4) + ')';
           var room = (W - M - textLeft) / S;
           copies.forEach(function (c) { c._fit(room); });
-          var OX = [0, -0.8 * phW0 - GAP * S, -1.35 * phW0 - 2 * GAP * S];
           var OY = [0, -0.26 * phH0 - LIFT, -0.37 * phH0 - LIFT];
 
-          phones.forEach(function (ph, i) {
-            var o = i - focus, d = Math.abs(o), sc, ox, oy, op;
+          // Per-item size: a project can grow when focused (grow) and shrink
+          // while queued (back). Items are then laid out right to left with a
+          // fixed gap between their visible edges, so wide screens never overlap.
+          var st = phones.map(function (ph, i) {
+            var p = PROJECTS[i], o = i - focus, d = Math.abs(o), sc, oy, op;
+            var fac = o <= 0 ? (p.grow || 1) : lerp(p.grow || 1, p.back || 1, Math.min(1, o));
             if (o >= 0) {
               var a0 = Math.min(2, Math.floor(o)), a1 = Math.min(2, a0 + 1), fo = Math.min(1, o - a0);
-              sc = SC0 * S * lerp(SZ[a0], SZ[a1], fo);
-              ox = lerp(OX[a0], OX[a1], fo);
+              sc = SC0 * S * lerp(SZ[a0], SZ[a1], fo) * fac;
               oy = lerp(OY[a0], OY[a1], fo);
               op = o <= 2 ? lerp(OP[a0], OP[a1], fo) : Math.max(0, OP[2] * (3 - o));
             } else {
-              sc = SC0 * S; ox = 0; oy = 0.75 * H * d; op = Math.max(0, 1 - d);
+              sc = SC0 * S * fac; oy = 0.75 * H * d; op = Math.max(0, 1 - d);
             }
+            return { o: o, d: d, sc: sc, oy: oy, op: op, vw: ph.w * sc };
+          });
+          // The focused item's right edge sits where a phone's would (R0), so
+          // the text beside it never moves. Queued items chain to its left.
+          var R0 = cx + phW0 / 2, G = GAP * S;
+          var j = Math.max(0, Math.min(n - 1, Math.floor(focus + 1e-6)));
+          for (var q = 0; q <= j; q++) st[q].right = R0;
+          var edge = R0 - st[j].vw;
+          for (q = j + 1; q < n; q++) {
+            st[q].right = q === j + 1 ? lerp(R0, edge - G, Math.min(1, st[q].o)) : edge - G;
+            edge = st[q].right - st[q].vw;
+          }
+
+          phones.forEach(function (ph, i) {
+            var s = st[i], o = s.o, d = s.d, sc = s.sc, oy = s.oy, op = s.op;
+            var x = s.right - s.vw / 2 - ph.w * ph.k / 2;
             var drift = reduce ? 0 : Math.sin(t * 0.0005 + i * 2.1) * 7 * Math.max(0, 1 - d);
             var blur = d <= 1 ? d * 8 : Math.min(26, 8 + (d - 1) * 14);
             var g = Math.min(1, d);
             var grey = d <= 1 ? 0.5 * d : Math.min(1, 0.5 + 0.5 * (d - 1));
-            ph.el.style.transform = 'translate(' + (cx + ox - 111.55) + 'px,' + (cy + oy - ph.h / 2 + drift) + 'px) scale(' + sc + ')';
-            ph.el.style.filter = 'blur(' + blur.toFixed(2) + 'px) grayscale(' + grey.toFixed(3) + ') contrast(' + (1 - 0.25 * g).toFixed(3) + ')';
+            ph.el.style.transform = 'translate(' + x + 'px,' + (cy + oy - ph.h * ph.k / 2 + drift) + 'px) scale(' + (sc / ph.k) + ')';
+            ph.el.style.filter = 'blur(' + (blur * ph.k).toFixed(2) + 'px) grayscale(' + grey.toFixed(3) + ') contrast(' + (1 - 0.25 * g).toFixed(3) + ')';
             ph.el.style.opacity = op.toFixed(3);
             ph.el.style.zIndex = String(100 - Math.round(d * 10));
             // Only the focused phone is a live link.
