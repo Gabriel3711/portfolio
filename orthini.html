@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Orthini Case Study — Gabriel Glasser</title>
+  <title>Orthini: Patient App Case Study — Gabriel Glasser</title>
   <meta name="description" content="A mobile app for a wearable-augmented knee replacement recovery platform. A product design case study by Gabriel Glasser." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Orthini Case Study — Gabriel Glasser" />
+  <meta property="og:title" content="Orthini: Patient App Case Study — Gabriel Glasser" />
   <meta property="og:description" content="A mobile app for a wearable-augmented knee replacement recovery platform. A product design case study by Gabriel Glasser." />
   <meta property="og:image" content="https://gabrielg.xyz/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -344,7 +344,13 @@
     .case-hero { border-bottom-color: transparent; }
     .case-section + .case-section { border-top-color: transparent; }
     .footer { border-top-color: transparent; }
-  </style>
+  
+    /* Cross-links between the two Orthini case studies */
+    .orthini-xlink { font-family: 'Darker Grotesque', sans-serif; font-weight: 500; font-size: 22px; line-height: 120%; color: #878787; margin: 14px 0 0; }
+    .orthini-xlink a, .orthini-next a { color: #3BA6FF; text-decoration: none; font-weight: 600; }
+    .orthini-xlink a:hover, .orthini-next a:hover { text-decoration: underline; }
+    .case-section .orthini-next { font-family: 'Darker Grotesque', sans-serif !important; font-weight: 600 !important; font-size: 32px !important; line-height: 110% !important; letter-spacing: 0 !important; }
+</style>
 </head>
 <body>
 <!-- Brand logo. Sized off the nav, not off itself: its top edge is the top edge
@@ -379,6 +385,7 @@
           <div style="display:flex; flex-direction:column; align-items:flex-start; gap:0;">
             <h1 class="case-hero__title case-hero__title--logo fade-in" style="line-height:0; margin:0 0 14px;"><img src="images/OrthiniLogoNew.png" alt="Orthini" style="display:block; width:300.63px; max-width:100%; height:auto;"></h1>
             <p class="case-hero__tagline fade-in" style="margin-top:-4px;">A mobile app for a wearable-augmented knee replacement recovery platform.</p>
+            <p class="orthini-xlink fade-in">This is one half of Orthini. <a href="surgeons-portal.html">See the Surgeon’s Portal →</a></p>
           </div>
           <div class="case-hero__meta fade-in">
             <div class="meta-item">
@@ -575,6 +582,12 @@
         <div class="case-section__label" style="margin-left:-10%; margin-right:auto;">What I Learned</div>
         <p style="margin-left:-10%; margin-right:auto;">This project taught me the difference between designing for a task and designing for a state of mind — most products are for someone neutral, not someone in pain, scared, or unsure their effort is working. I'd assumed compliance was mostly a habit problem; the research made clear it was emotional, which is why the exercise mode became the central feature and the interface needed to feel supportive, not just clinical.</p>
         <p style="margin-left:-10%; margin-right:auto;">Working this closely with a real hardware team taught me a different constraint: knowing what was feasible versus aspirational, and staying willing to rethink the experience as that line moved.</p>
+      </section>
+
+      <!-- NEXT -->
+      <section class="case-section fade-in">
+        <div class="case-section__label" style="margin-left:-10%; margin-right:auto;">Next: the other side of Orthini</div>
+        <p class="orthini-next" style="margin-left:-10%; margin-right:auto;"><a href="surgeons-portal.html">Orthini: Surgeon’s Portal →</a></p>
       </section>
 
       <!-- Hover-to-play for the Final Design clips. This lives after the last

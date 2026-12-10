@@ -666,7 +666,7 @@
     }
 
     /* ── Work: depth-of-field carousel ── */
-    .wk { position: relative; z-index: 1; height: 420vh; }
+    .wk { position: relative; z-index: 1; height: 580vh; }   /* 4 projects: ~160vh per step */
     .wk__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
     .wk__kicker {
       position: absolute; top: 70px; right: 0; z-index: 200; margin: 0;
@@ -681,7 +681,7 @@
       position: absolute; left: 0; top: 0; width: 223.11px; display: block;
       transform-origin: 50% 50%; will-change: transform, filter, opacity;
     }
-    .wk-phone video { display: block; width: 100%; height: auto; }
+    .wk-phone video, .wk-phone .wk-media { display: block; width: 100%; height: auto; }
     .wk__text { position: absolute; left: 56%; top: 52%; width: min(340px, 30vw); transform-origin: 0 0; }
     .wk-copy {
       position: absolute; left: 0; top: 0; width: 100%; display: block;
@@ -706,7 +706,7 @@
       .wk-phone, .wk__text { display: none; }
       .wk-stack { display: flex; flex-direction: column; gap: 4rem; }
       .wk-stack__item { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; text-decoration: none; }
-      .wk-stack__item video { width: 196px; height: auto; }
+      .wk-stack__item video, .wk-stack__item img.wk-media { width: 196px; height: auto; }
       .wk-stack__item img { height: 56px; width: auto; }
       .wk-stack__item p {
         font-family: 'Darker Grotesque', sans-serif; font-weight: calc(var(--desc-weight) + 200);   /* 500 */
@@ -903,9 +903,12 @@
   (function () {
     'use strict';
     var PROJECTS = [
-      { name: 'Orthini', href: 'orthini.html', desc: 'A mobile app for knee replacement patients.',
+      { name: 'Orthini: Patient App', href: 'orthini.html', desc: 'Patient App: a mobile app for knee replacement patients.',
         logo: 'images/OrthiniLogoNew.png', logoH: 132.50, src: 'images/orthini-exercise-mode.mp4',
         ar: '418 / 860', clip: 'inset(4.1px 6.3px 3.6px 6.3px round 21px)', start: 0 },
+      { name: "Orthini: Surgeon's Portal", href: 'surgeons-portal.html', desc: "Surgeon's Portal: shows surgeons which recovering patients need attention, and why.",
+        logo: 'images/OrthiniLogoNew.png', logoH: 132.50, img: 'images/portal-tile.webp',
+        ar: '600 / 1145', clip: 'inset(0 round 16px)', start: 0 },
       { name: 'Eos', href: 'eos.html', desc: 'Flight search, booking, and check-in for a fictional airline.',
         logo: 'images/EosLogoBlue.png', logoH: 80.68, src: 'images/EosFinalDesignVideo_Booking.mp4',
         ar: '416 / 842', clip: 'inset(3.7px 3.7px 5.9px 4.8px round 37px)', start: 0 },
@@ -923,6 +926,15 @@
 
     function ratio(ar) { ar = ar.split('/'); return ar[1] / ar[0]; }
     function makeVideo(p) {
+      if (p.img) {
+        // A still image in place of a recording (the desktop portal has no
+        // phone video). Given no-op play/pause so the loop treats it the same.
+        var im = document.createElement('img');
+        im.src = p.img; im.alt = p.name; im.className = 'wk-media';
+        im.style.aspectRatio = p.ar; im.style.clipPath = p.clip;
+        im.paused = true; im.play = function () { return Promise.resolve(); }; im.pause = function () {};
+        return im;
+      }
       var v = document.createElement('video');
       v.src = p.src; v.muted = true; v.playsInline = true; v.preload = 'metadata';
       v.style.aspectRatio = p.ar; v.style.clipPath = p.clip;
